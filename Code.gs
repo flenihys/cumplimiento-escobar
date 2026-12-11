@@ -14,7 +14,7 @@
  */
 
 // ===================== CONFIGURACIÓN =====================
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 const CARPETA_RAIZ_ID = '1zhGKQ03UQ300YvbeFsWZ3W9Ie2YHyLOQ';   // carpeta "Cumplimiento tecnico" en Drive
 const SHEETS_ID_MANUAL = '';                                  // opcional: ID de la planilla, si instalar() no la encuentra sola
 const NOMBRE_SHEETS = 'Cumplimiento técnico - FLENI Escobar (base de datos)';
@@ -367,18 +367,23 @@ function vincular_(r) {
   const t = leer_('Temas').find(x => x.id === reg.tema_id) || { carpeta: '', tema: reg.tema_id };
   let link, nombre, ruta;
   if (r.archivo) {
-    ruta = destino_(t, String(reg.fecha || reg.anio).slice(0, 4));
-    const s = subir_(r.archivo, ruta, (reg.fecha || reg.anio) + ' ' + t.tema);
+    const f0 = r.fecha || reg.fecha || reg.anio;
+    ruta = destino_(t, String(f0).slice(0, 4));
+    const s = subir_(r.archivo, ruta, f0 + ' ' + t.tema);
     link = 'file:' + s.id; nombre = s.nombre;
   } else if (r.drive_id) {
     const p = archivoPermitido_(r.drive_id);
     link = 'file:' + p.file.getId(); nombre = p.file.getName(); ruta = rutaRel_(p.carpeta);
   } else throw new Error('Elegí un archivo.');
+  if (r.fecha && !fechaOk_(r.fecha)) throw new Error('Fecha inválida.');
+  if (r.fecha && r.fecha > hoy_()) throw new Error('La fecha no puede ser futura.');
   return conLock_(() => {
     const cambios = { link: link, archivo: nombre, ruta: ruta };
-    if (reg.tipo === 'Realizado sin documento') cambios.tipo = 'Realizado';
+    if (reg.tipo !== 'Realizado') cambios.tipo = 'Realizado';          // "sin documento" o "no realizado" pasan a realizado
+    if (r.fecha) { cambios.fecha = r.fecha; cambios.anio = ''; }
+    if ('observaciones' in r) cambios.observaciones = String(r.observaciones || '');
     actualizar_('Registros', 'n', reg.n, cambios);
-    log_(u.nombre, 'Cambió documento', reg.tema_id + ' · registro ' + reg.n + ' · ' + nombre);
+    log_(u.nombre, reg.tipo === 'Realizado' ? 'Cambió documento' : 'Cargó documento (antes: ' + reg.tipo + ')', reg.tema_id + ' · registro ' + reg.n + ' · ' + nombre);
     if (r.cid) cache_().put('cid:' + r.cid, String(reg.n), 21600);
     return { n: reg.n };
   });

@@ -171,7 +171,7 @@ table.t td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:to
 // ============ CONFIGURACIÓN ============
 // La dirección del servidor se configura en config.js (más fácil de editar en GitHub).
 const API_URL = String(window.API_URL || '');
-const VERSION_APP = '2.1.0';
+const VERSION_APP = '2.1.1';
 const APIURL = () => (new URLSearchParams(location.search).get('api')) || localStorage.getItem('cumpl_api') || (API_URL.indexOf('http') === 0 ? API_URL : '');
 
 // ============ UTILIDADES ============
@@ -702,7 +702,7 @@ RUTAS.tema = async (main, a) => {
         ${r.observaciones ? `<div class="small">✎ ${h(r.observaciones)}</div>` : ''}
         <div class="row" style="margin-top:6px">
           ${r.link ? `<button class="btn sm sec" data-ver="${h(r.link)}">${r.link.indexOf('folder:') === 0 ? '📁 Ver archivos' : '📄 Ver'}</button>` : r.tipo !== 'No realizado' ? '<span class="small" style="color:var(--doc);font-weight:700">Sin documento</span>' : ''}
-          ${r.tipo !== 'No realizado' ? `<button class="btn sm ghost" data-vinc="${r.n}">${r.link ? 'Cambiar documento' : 'Vincular documento'}</button>` : ''}
+          <button class="btn sm ${r.link ? 'ghost' : 'sec'}" data-vinc="${r.n}">${r.link ? 'Cambiar documento' : r.tipo === 'No realizado' ? '📎 Apareció: cargar documento' : '📎 Cargar documento'}</button>
           ${esAdmin() ? `<button class="btn sm ghost" data-edit="${r.n}">Editar</button>` : ''}
         </div></div>`).join('') || (cola.length ? '' : '<div class="muted">Sin registros todavía.</div>')}
     </div>
@@ -725,16 +725,26 @@ RUTAS.tema = async (main, a) => {
   main.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editarRegistro(R.find(r => String(r.n) === b.dataset.edit)));
 };
 function vincularDoc(t, r) {
-  const st = { fotos: [] };
-  modal((r.link ? 'Cambiar' : 'Vincular') + ' documento', `<div class="small muted">${h(t.tema)} · ${r.fecha ? fmtD(r.fecha) : r.anio}</div><div data-dp style="margin-top:10px"></div>
+  const st = { fotos: [] }, cambiaTipo = r.tipo !== 'Realizado';
+  modal(r.link ? 'Cambiar documento' : 'Cargar documento', `<div class="small muted">${h(t.tema)} · ${r.fecha ? fmtD(r.fecha) : 'año ' + h(r.anio)} · ${h(r.tipo)}</div>
+    ${cambiaTipo ? '<div class="sel small">Al guardar, este registro pasa a <b>Realizado</b> con el documento que elijas.</div>' : ''}
+    <div data-dp style="margin-top:10px"></div>
+    <label class="f">Fecha de ejecución ${r.fecha ? '' : '(si la sabés, reemplaza al año)'}</label>
+    <input class="i" type="date" data-fe max="${hoyISO()}" value="${h(String(r.fecha || '').slice(0, 10))}">
+    <label class="f">Observaciones</label><textarea class="i" data-ob>${h(cambiaTipo ? '' : r.observaciones)}</textarea>
+    ${cambiaTipo && r.observaciones ? `<div class="small muted">Observación anterior: "${h(r.observaciones)}". Si la dejás vacía, se reemplaza.</div>` : ''}
     <button class="btn acc block" style="margin-top:14px" data-ok disabled>Guardar</button>`, (mb, cerrar) => {
     const ok = mb.querySelector('[data-ok]');
     docPicker(mb.querySelector('[data-dp]'), st, { carpeta: t.carpeta, onChange: () => ok.disabled = !tieneDoc(st) });
     ok.onclick = async () => {
+      const fe = mb.querySelector('[data-fe]').value, ob = mb.querySelector('[data-ob]').value.trim();
+      if (fe && fe > hoyISO()) return toast('La fecha no puede ser futura.', true);
       ok.disabled = true; ok.textContent = 'Preparando…';
       try {
-        const p = await docPayload(st, (r.fecha || r.anio) + ' ' + t.tema);
-        await encolar('vincular', Object.assign({ n: r.n }, p), 'Documento de ' + t.tema);
+        const p = await docPayload(st, (fe || r.fecha || r.anio) + ' ' + t.tema);
+        const extra = { n: r.n, observaciones: ob };
+        if (fe && fe !== String(r.fecha || '').slice(0, 10)) extra.fecha = fe;
+        await encolar('vincular', Object.assign(extra, p), 'Documento de ' + t.tema + ' · ' + (fe ? fmtD(fe) : r.anio || fmtD(r.fecha)));
         cerrar(); toast('Listo. Se envía en segundo plano.');
       } catch (e) { toast(e.message, true); ok.disabled = false; ok.textContent = 'Guardar'; }
     };
