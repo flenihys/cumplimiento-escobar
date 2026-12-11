@@ -141,6 +141,12 @@ table.t td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:to
 .lab b{display:block;font-size:13px}
 .lab span{font-size:11px;color:#555}
 .printonly{display:none}
+.visor{background:#e9ebe4;border-radius:12px;padding:8px;margin-top:10px;max-height:62vh;overflow:auto}
+.visor canvas,.visor img{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.15);margin:0 auto 8px}
+.visor .pg{font-size:11px;color:var(--mut);text-align:center;margin:-4px 0 8px}
+.thumb img{cursor:zoom-in}
+.sel b,.li .nm b{overflow-wrap:anywhere}
+.sel .btn{flex:none}
 @media print{
   header.top,nav.bot,nav.side,.noprint,.fab,.toast{display:none!important}
   main{margin:0!important;padding:0!important}
@@ -165,7 +171,7 @@ table.t td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:to
 // ============ CONFIGURACIÓN ============
 // La dirección del servidor se configura en config.js (más fácil de editar en GitHub).
 const API_URL = String(window.API_URL || '');
-const VERSION_APP = '2.0.0';
+const VERSION_APP = '2.1.0';
 const APIURL = () => (new URLSearchParams(location.search).get('api')) || localStorage.getItem('cumpl_api') || (API_URL.indexOf('http') === 0 ? API_URL : '');
 
 // ============ UTILIDADES ============
@@ -384,11 +390,12 @@ function docPicker(el, st, opciones) {
         <label class="btn sec"><b>📄</b>Archivo PDF<input type="file" accept="application/pdf,.pdf" class="hidden" data-in="pdf"></label>
         ${opciones.sinDrive ? '' : `<button class="btn sec" type="button" data-act="drive"><b>☁️</b>Elegir de Drive</button>`}
       </div>
-      ${f.length ? `<div class="small muted" style="margin-top:10px">${f.length} foto(s): se unen en un solo PDF en este orden. Podés sumar más hojas con "Sacar foto".</div>
+      ${f.length ? `<div class="row" style="margin-top:10px"><div class="small muted grow">${f.length} foto(s): se unen en un solo PDF en este orden. Podés sumar más hojas con "Sacar foto". Tocá una foto para verla grande.</div>
+        <button class="btn sm sec" type="button" data-act="prevpdf">👁 Ver cómo queda el PDF</button></div>
         <div class="thumbs">${f.map((x, i) => `<div class="thumb"><img src="${x.url}" alt=""><span class="n">${i + 1}</span><div class="acts">
           <button type="button" data-mv="${i}" data-d="-1" aria-label="Mover antes">◀</button><button type="button" data-rm="${i}" aria-label="Quitar">✕</button><button type="button" data-mv="${i}" data-d="1" aria-label="Mover después">▶</button></div></div>`).join('')}</div>` : ''}
-      ${st.pdf ? `<div class="sel">📄<div class="grow"><b>${h(st.pdf.name)}</b><div class="small muted">${Math.round(st.pdf.size / 1024)} KB</div></div><button class="btn sm ghost" type="button" data-act="qpdf">Quitar</button></div>` : ''}
-      ${st.drive ? `<div class="sel">☁️<div class="grow"><b>${h(st.drive.nombre)}</b><div class="small muted">${h(st.drive.ruta || 'Cumplimiento tecnico')}</div></div><button class="btn sm ghost" type="button" data-act="qdrive">Quitar</button></div>` : ''}`;
+      ${st.pdf ? `<div class="sel">📄<div class="grow"><b>${h(st.pdf.name)}</b><div class="small muted">${Math.round(st.pdf.size / 1024)} KB</div></div><button class="btn sm sec" type="button" data-act="vpdf">👁 Ver</button><button class="btn sm ghost" type="button" data-act="qpdf">Quitar</button></div>` : ''}
+      ${st.drive ? `<div class="sel">☁️<div class="grow"><b>${h(st.drive.nombre)}</b><div class="small muted">${h(st.drive.ruta || 'Cumplimiento tecnico')}</div></div><button class="btn sm sec" type="button" data-act="vdrive">👁 Ver</button><button class="btn sm ghost" type="button" data-act="qdrive">Quitar</button></div>` : ''}`;
     el.querySelectorAll('input[type=file]').forEach(inp => inp.onchange = () => {
       const files = [...inp.files]; if (!files.length) return;
       if (inp.dataset.in === 'pdf') { st.pdf = files[0]; st.fotos = []; st.drive = null; }
@@ -398,6 +405,10 @@ function docPicker(el, st, opciones) {
     el.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const i = +b.dataset.mv, j = i + +b.dataset.d; if (j < 0 || j >= st.fotos.length) return; [st.fotos[i], st.fotos[j]] = [st.fotos[j], st.fotos[i]]; pintar(); });
     el.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { st.fotos.splice(+b.dataset.rm, 1); pintar(); if (opciones.onChange) opciones.onChange(); });
     const q = (s, fn) => { const b = el.querySelector(s); if (b) b.onclick = fn; };
+    q('[data-act=vpdf]', () => mostrarDoc(st.pdf, st.pdf.name, 'Vista previa'));
+    q('[data-act=vdrive]', () => verDoc('file:' + st.drive.id, 'Vista previa'));
+    q('[data-act=prevpdf]', async () => { const b = el.querySelector('[data-act=prevpdf]'); b.disabled = true; b.textContent = 'Armando…'; try { mostrarDoc(await fotosAPdf(st.fotos), 'Vista previa.pdf', 'Así queda el PDF'); } catch (e) { toast(e.message, true); } finally { b.disabled = false; b.textContent = '👁 Ver cómo queda el PDF'; } });
+    el.querySelectorAll('.thumb img').forEach((im, i) => im.onclick = () => mostrarDoc(st.fotos[i].blob, 'Foto ' + (i + 1), 'Foto ' + (i + 1)));
     q('[data-act=qpdf]', () => { st.pdf = null; pintar(); if (opciones.onChange) opciones.onChange(); });
     q('[data-act=qdrive]', () => { st.drive = null; pintar(); if (opciones.onChange) opciones.onChange(); });
     q('[data-act=drive]', () => {
@@ -433,9 +444,10 @@ function drivePicker(o) {
           (o.soloCarpeta && !q ? `<button class="btn acc block" data-elegir>Elegir esta carpeta${rutaActual ? ': ' + h(rutaActual) : ''}</button>` : '') +
           `<div class="list" style="margin-top:8px">` +
           r.carpetas.map(c => `<div class="li" data-f="${c.id}">📁<div class="nm"><b>${h(c.nombre)}</b>${c.ruta ? `<span>${h(c.ruta)}</span>` : ''}</div>›</div>`).join('') +
-          (o.soloCarpeta ? '' : r.archivos.map(a => `<div class="li" data-a="${a.id}">${/pdf/.test(a.mime) ? '📄' : /image/.test(a.mime) ? '🖼️' : '📎'}<div class="nm"><b>${h(a.nombre)}</b><span>${h(a.ruta ? a.ruta + ' · ' : '')}${fmtD(a.fecha)} · ${a.kb} KB</span></div></div>`).join('')) +
+          (o.soloCarpeta ? '' : (r.archivos.length ? '<div class="small muted" style="padding:8px 12px">Tocá 👁 para ver el archivo antes de elegirlo.</div>' : '') + r.archivos.map(a => `<div class="li" data-a="${a.id}">${/pdf/.test(a.mime) ? '📄' : /image/.test(a.mime) ? '🖼️' : '📎'}<div class="nm"><b>${h(a.nombre)}</b><span>${h(a.ruta ? a.ruta + ' · ' : '')}${fmtD(a.fecha)} · ${a.kb} KB</span></div><button class="btn sm ghost" type="button" data-pv="${a.id}" aria-label="Vista previa">👁</button></div>`).join('')) +
           (!r.carpetas.length && (o.soloCarpeta || !r.archivos.length) ? '<div class="li muted">Vacío</div>' : '') + `</div>`;
         body.querySelectorAll('[data-f]').forEach(x => x.onclick = () => abrir(x.dataset.f || null));
+        body.querySelectorAll('[data-pv]').forEach(x => x.onclick = ev => { ev.stopPropagation(); verDoc('file:' + x.dataset.pv, 'Vista previa'); });
         body.querySelectorAll('[data-a]').forEach(x => x.onclick = () => { const a = r.archivos.find(y => y.id === x.dataset.a); cerrar(); o.onFile({ id: a.id, nombre: a.nombre, ruta: a.ruta }); });
         const el = body.querySelector('[data-elegir]'); if (el) el.onclick = () => { cerrar(); o.onFolder(rutaActual); };
       } catch (e) { body.innerHTML = `<div class="err">${h(e.message)}</div>`; }
@@ -444,6 +456,55 @@ function drivePicker(o) {
     let ini = null;
     abrir(ini);
   });
+}
+
+// ============ VISTA PREVIA (PDF e imágenes) ============
+let PDFJS = null;
+function cargarPdfJs() {
+  if (!PDFJS) PDFJS = new Promise((ok, ko) => {
+    if (window.pdfjsLib) return ok(window.pdfjsLib);
+    const sc = document.createElement('script'); sc.src = 'pdfjs/pdf.min.js';
+    sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdfjs/pdf.worker.min.js'; ok(window.pdfjsLib); };
+    sc.onerror = () => { PDFJS = null; ko(new Error('No se pudo cargar el visor de PDF.')); };
+    document.head.appendChild(sc);
+  });
+  return PDFJS;
+}
+async function dibujarPdf(cont, blob, aviso) {
+  const lib = await cargarPdfJs();
+  const pdf = await lib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }).promise;
+  const n = Math.min(pdf.numPages, 30);
+  for (let i = 1; i <= n; i++) {
+    if (!cont.isConnected) return;
+    aviso.textContent = 'Página ' + i + ' de ' + pdf.numPages + '…';
+    const page = await pdf.getPage(i), v1 = page.getViewport({ scale: 1 });
+    const ancho = Math.max(280, cont.clientWidth - 16), esc = Math.min(3, ancho / v1.width * (window.devicePixelRatio || 1));
+    const vp = page.getViewport({ scale: esc }), c = document.createElement('canvas');
+    c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    cont.appendChild(c);
+    await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    const et = document.createElement('div'); et.className = 'pg'; et.textContent = i + ' / ' + pdf.numPages; cont.appendChild(et);
+  }
+  aviso.textContent = pdf.numPages + ' página(s)' + (pdf.numPages > n ? ' · se muestran las primeras ' + n : '');
+}
+// Muestra un archivo (PDF o imagen) dentro de la app, con Abrir / Descargar / Compartir.
+function mostrarDoc(blob, nombre, titulo) {
+  const mime = blob.type || (/\.pdf$/i.test(nombre) ? 'application/pdf' : ''), img = /^image\//.test(mime), pdf = /pdf/.test(mime);
+  const url = URL.createObjectURL(blob);
+  const cerrar = modal(titulo || 'Vista previa', `<div class="sel">${img ? '🖼️' : '📄'}<div class="grow"><b>${h(nombre)}</b><div class="small muted" data-av>${Math.round(blob.size / 1024)} KB</div></div></div>
+    <div class="visor" data-v>${img ? `<img src="${url}" alt="">` : pdf ? '' : '<div class="muted small" style="padding:10px">No hay vista previa para este tipo de archivo. Usá Abrir o Descargar.</div>'}</div>
+    <div class="row" style="margin-top:12px"><a class="btn acc grow" href="${url}" target="_blank" rel="noopener">Abrir</a>
+    <a class="btn sec grow" href="${url}" download="${h(nombre)}">Descargar</a>
+    ${navigator.canShare ? '<button class="btn ghost grow" data-share>Compartir</button>' : ''}</div>`, (mb, c, bg) => {
+    bg._onclose = () => setTimeout(() => URL.revokeObjectURL(url), 60000);
+    const sh = mb.querySelector('[data-share]');
+    if (sh) sh.onclick = () => { const f = new File([blob], nombre, { type: mime }); if (navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: nombre }).catch(() => {}); else toast('Este teléfono no permite compartir este archivo.', true); };
+    if (pdf) {
+      const av = mb.querySelector('[data-av]'), v = mb.querySelector('[data-v]');
+      dibujarPdf(v, blob, av).catch(e => { v.innerHTML = '<div class="muted small" style="padding:10px">No se pudo mostrar la vista previa (' + h(e.message || e) + '). Probá con Abrir.</div>'; });
+    }
+  });
+  return cerrar;
 }
 
 // ============ VER DOCUMENTOS ============
@@ -459,14 +520,7 @@ async function verDoc(ref, titulo) {
         mb.querySelectorAll('[data-id]').forEach(x => x.onclick = () => { cerrar(); verDoc('file:' + x.dataset.id, x.querySelector('b').textContent); });
         return;
       }
-      const blob = b64ToBlob(r.b64, r.mime), url = URL.createObjectURL(blob), img = /^image\//.test(r.mime);
-      mb.innerHTML = `<div class="sel">📄<div class="grow"><b>${h(r.nombre)}</b><div class="small muted">${Math.round(blob.size / 1024)} KB</div></div></div>
-        ${img ? `<img src="${url}" style="width:100%;border-radius:10px;margin-top:10px" alt="">` : ''}
-        <div class="row" style="margin-top:12px"><a class="btn acc grow" href="${url}" target="_blank" rel="noopener">Abrir</a>
-        <a class="btn sec grow" href="${url}" download="${h(r.nombre)}">Descargar</a>
-        ${navigator.canShare ? '<button class="btn ghost grow" data-share>Compartir</button>' : ''}</div>`;
-      const sh = mb.querySelector('[data-share]');
-      if (sh) sh.onclick = async () => { const file = new File([blob], r.nombre, { type: r.mime }); if (navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: r.nombre }).catch(() => {}); else toast('Este teléfono no permite compartir este archivo.', true); };
+      cerrar(); mostrarDoc(b64ToBlob(r.b64, r.mime), r.nombre, titulo || 'Documento');
     } catch (e) { mb.innerHTML = `<div class="err">${h(e.red ? 'Para ver documentos hace falta conexión.' : e.message)}</div>`; }
   });
 }
