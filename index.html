@@ -227,6 +227,85 @@ html.big .err{font-size:19px}
 .modolect button.on i{background:var(--ink);box-shadow:inset 0 0 0 3px #fff}
 .modolect b{display:block} .modolect span{display:block;font-size:.85em;color:var(--mut)}
 .bigswitch{display:block;margin:14px auto 0;background:none;border:2px solid var(--ink);border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;color:var(--ink);cursor:pointer;min-height:48px}
+
+/* ===== DOCUMENTO ABIERTO MIENTRAS SE CARGA (al costado en PC, arriba en el celular) ===== */
+.cargawrap{display:flex;flex-direction:column}
+.cargawrap .cform{min-width:0}
+.docdock{order:-1;position:sticky;top:var(--hdr,56px);z-index:6;margin:-14px -14px 12px;background:#e9ebe4;border-bottom:2px solid var(--ink);display:flex;flex-direction:column}
+.docdock .dbar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:nowrap}
+.docdock .dbar .btn.sm{padding:6px 8px}
+html.big .docdock .dbar{flex-wrap:wrap}
+.docdock .dnm{min-width:0;flex:1 1 0}
+.docdock .dnm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.docdock .dz{min-width:44px;text-align:center;font-weight:700;font-size:13px}
+.docdock .dzoom{display:flex;align-items:center;gap:4px}
+.docdock .dview{overflow:auto;height:34vh;padding:8px;-webkit-overflow-scrolling:touch}
+.docdock[data-modo=grande] .dview{height:66vh}
+.docdock .dpages{margin:0 auto;width:100%}
+.docdock .dpages canvas,.docdock .dpages img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);border-radius:3px;margin:0 auto 8px}
+.docdock .dpages .pg{font-size:11px;color:var(--mut);text-align:center;margin:-4px 0 8px}
+.docdock[data-modo=oculto] .dview,.docdock[data-modo=oculto] .dzoom,
+.docdock[data-modo=abierto] .dachi,.docdock[data-modo=abierto] .dver,
+.docdock[data-modo=grande] .dagr,.docdock[data-modo=grande] .dver,
+.docdock[data-modo=oculto] .dagr,.docdock[data-modo=oculto] .dachi,.docdock[data-modo=oculto] .docu{display:none}
+.docdock .solopc{display:none}
+@media (min-width:900px){
+  main>.wrap:has(.cargawrap.condoc){max-width:none}
+  .cargawrap.condoc{flex-direction:row;align-items:flex-start;gap:20px}
+  .cargawrap.condoc .cform{flex:1;max-width:760px}
+  .docdock{order:2;width:48%;flex:none;margin:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;top:calc(var(--hdr,56px) + 14px);height:calc(100vh - var(--hdr,56px) - 28px)}
+  .docdock .dview{height:auto;flex:1;padding:14px}
+  .docdock .solomovil{display:none}
+  .docdock .solopc{display:inline-flex}
+  .docdock[data-modo=oculto]{display:none}
+}
+html.big .docdock .dnm b{font-size:18px}
+html.big .docdock .dz{font-size:17px}
+
+/* ===== PLAN 12 MESES ===== */
+.plan-top{display:flex;gap:12px;margin-bottom:12px;align-items:stretch}
+.pvenc{flex:none;display:flex;align-items:center;gap:10px;text-align:left;background:var(--badb);border:2px solid var(--bad);border-radius:12px;padding:10px 14px;color:#6e120c;font:inherit;cursor:pointer;width:100%}
+.pvenc b{font-size:28px;line-height:1} .pvenc span{flex:1;font-weight:800} .pvenc small{font-weight:800;font-size:14px}
+.pvenc.on{box-shadow:0 0 0 3px var(--ink) inset}
+.pdet{flex:1;margin:0;display:flex;gap:16px;align-items:center}
+.pdh{flex:none;width:190px} .pdh b{display:block;font-size:20px}
+.pchips{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px}
+.pchip{background:var(--sea2);border:1px solid #9fcfdd;border-radius:14px;padding:4px 10px;font-size:12.5px;font-weight:700;text-decoration:none}
+.pchip.v{background:var(--badb);border-color:var(--bad);color:#6e120c}
+.pmeses{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.pmeses::-webkit-scrollbar{display:none}
+.pmeses button{flex:none;min-width:74px;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.pmeses button small{display:block;font-size:12px;font-weight:700}
+.pmeses button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pdia{flex:none;width:46px;text-align:center;border:1.5px solid var(--ink);border-radius:10px;padding:4px 0}
+.pdia b{display:block;font-size:18px;line-height:1.1} .pdia span{font-size:11px;font-weight:700}
+.pdia.v{border-color:var(--bad);color:var(--bad);background:var(--badb)}
+.pgrid{max-height:none}
+.pgrid table.t th.pm{text-align:center;cursor:pointer;white-space:nowrap} .pgrid th.pm small{display:block;font-weight:700}
+.pgrid th.pm.on{background:var(--sea);color:var(--ink)}
+.pgrid th.pv{background:var(--bad);text-align:center}
+.pgrid td.pv{background:#fff6f5;color:var(--bad);font-weight:800;text-align:center;font-size:16px;vertical-align:middle}
+.pgrid td.pc{text-align:center;vertical-align:middle;border-left:1px solid #f1f2ea;min-width:46px}
+.pgrid td.pc.on{background:var(--sea2)}
+.pgrid td.pc i{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;border-radius:8px;background:var(--ink);color:#fff;font-style:normal;font-size:12px;font-weight:800;box-sizing:border-box}
+.pgrid td.pc i:not(:empty){min-width:24px;height:24px;border-radius:12px;padding:0 7px}
+.pgrid td a{text-decoration:none}
+.plan-pc{display:none!important}
+@media (min-width:900px){
+  .plan-pc{display:flex!important} .pgrid.plan-pc{display:block!important} .btn.plan-pc{display:inline-flex!important}
+  .plan-cel{display:none!important}
+  .pvenc{width:210px;flex-direction:column;align-items:flex-start;gap:2px}
+}
+html.big .pchip{font-size:16px} html.big .pmeses button{min-width:96px;min-height:64px;font-size:18px} html.big .pmeses button small{font-size:15px}
+@media (max-width:899px){.planhead>.grow,.planhead>select,.planhead>.seg{flex:1 1 100%;width:100%!important}}
+html.big .plan-cel .li{flex-wrap:nowrap} html.big .plan-cel .li .nm{order:0;flex:1 1 0}
+html.big .pdia{width:58px} html.big .pdia b{font-size:22px} html.big .pdia span{font-size:14px}
+
+/* ===== ACTUALIZACIÓN OBLIGATORIA ===== */
+.updlock{position:fixed;inset:0;z-index:200;background:rgba(19,36,46,.92);display:flex;align-items:center;justify-content:center;padding:20px}
+.updbox{background:#fff;border-radius:18px;padding:24px 20px;max-width:420px;width:100%;text-align:center}
+.updbox .logo{margin:0 auto 12px;background:var(--acc)}
+.updbox h1{margin:0 0 8px}
 @media print{
   header.top,nav.bot,nav.side,.noprint,.fab,.toast{display:none!important}
   main{margin:0!important;padding:0!important}
@@ -236,6 +315,7 @@ html.big .err{font-size:19px}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .tw{max-height:none;overflow:visible}
   table.t th{position:static}
+  .plan-cel{display:none!important} .pgrid.plan-pc{display:block!important} .plan-top{display:none!important}
 }
 </style>
 </head>
@@ -251,7 +331,7 @@ html.big .err{font-size:19px}
 // ============ CONFIGURACIÓN ============
 // La dirección del servidor se configura en config.js (más fácil de editar en GitHub).
 const API_URL = String(window.API_URL || '');
-const VERSION_APP = '2.3.0';
+const VERSION_APP = '2.5.0';
 // Modo de lectura: 'normal' o 'grande'. Lo elige cada persona y queda en el dispositivo.
 function modoLectura() { try { return localStorage.getItem('cumpl_modo') === 'grande' ? 'grande' : 'normal'; } catch (e) { return 'normal'; } }
 function setModoLectura(m) { try { localStorage.setItem('cumpl_modo', m); } catch (e) {} document.documentElement.classList.toggle('big', m === 'grande'); }
@@ -500,10 +580,10 @@ function docPicker(el, st, opciones) {
     el.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const i = +b.dataset.mv, j = i + +b.dataset.d; if (j < 0 || j >= st.fotos.length) return; [st.fotos[i], st.fotos[j]] = [st.fotos[j], st.fotos[i]]; pintar(); });
     el.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { st.fotos.splice(+b.dataset.rm, 1); pintar(); if (opciones.onChange) opciones.onChange(); });
     const q = (s, fn) => { const b = el.querySelector(s); if (b) b.onclick = fn; };
-    q('[data-act=vpdf]', () => mostrarDoc(st.pdf, st.pdf.name, 'Vista previa'));
-    q('[data-act=vdrive]', () => verDoc('file:' + st.drive.id, 'Vista previa'));
+    q('[data-act=vpdf]', () => opciones.ver ? opciones.ver() : mostrarDoc(st.pdf, st.pdf.name, 'Vista previa'));
+    q('[data-act=vdrive]', () => opciones.ver ? opciones.ver() : verDoc('file:' + st.drive.id, 'Vista previa'));
     q('[data-act=prevpdf]', async () => { const b = el.querySelector('[data-act=prevpdf]'); b.disabled = true; b.textContent = 'Armando…'; try { mostrarDoc(await fotosAPdf(st.fotos), 'Vista previa.pdf', 'Así queda el PDF'); } catch (e) { toast(e.message, true); } finally { b.disabled = false; b.textContent = '👁 Ver cómo queda el PDF'; } });
-    el.querySelectorAll('.thumb img').forEach((im, i) => im.onclick = () => mostrarDoc(st.fotos[i].blob, 'Foto ' + (i + 1), 'Foto ' + (i + 1)));
+    el.querySelectorAll('.thumb img').forEach((im, i) => im.onclick = () => opciones.ver ? opciones.ver(i) : mostrarDoc(st.fotos[i].blob, 'Foto ' + (i + 1), 'Foto ' + (i + 1)));
     q('[data-act=sug]', () => { st.nombre = opciones.sugerido(); const n = el.querySelector('[data-nom]'); if (n) n.value = st.nombre; return false; });
     q('[data-act=qpdf]', () => { st.pdf = null; pintar(); if (opciones.onChange) opciones.onChange(); });
     q('[data-act=qdrive]', () => { st.drive = null; pintar(); if (opciones.onChange) opciones.onChange(); });
@@ -525,6 +605,62 @@ async function docPayload(st, nombreBase) {
   if (st.pdf) return { nombre_archivo: base, archivo: { nombre: st.pdf.name, mime: st.pdf.type || 'application/pdf', b64: await blobToB64(st.pdf) } };
   if (st.fotos && st.fotos.length) { const pdf = await fotosAPdf(st.fotos); return { nombre_archivo: base, archivo: { nombre: base + '.pdf', mime: 'application/pdf', b64: await blobToB64(pdf) } }; }
   return {};
+}
+
+
+// ============ DOCUMENTO ABIERTO MIENTRAS SE CARGA ============
+// En PC queda al costado del formulario; en el celular, arriba (se puede agrandar u ocultar).
+function crearDock(el, wrap, E) {
+  E.modo = E.modo || 'abierto'; E.zoom = E.zoom || 100;
+  let tok = 0, urls = [];
+  const hd = document.querySelector('header.top'); if (hd) document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px');
+  el.innerHTML = `<div class="dbar"><div class="dnm"><b data-n></b><div class="small muted" data-i></div></div>
+    <div class="dzoom"><button type="button" class="btn sm ghost" data-z="-25" aria-label="Alejar">−</button><span class="dz" data-zt></span><button type="button" class="btn sm ghost" data-z="25" aria-label="Acercar">+</button></div>
+    <button type="button" class="btn sm ghost solomovil dagr" data-m="grande">Agrandar</button>
+    <button type="button" class="btn sm ghost solomovil dachi" data-m="abierto">Achicar</button>
+    <button type="button" class="btn sm ghost solomovil docu" data-m="oculto">Ocultar</button>
+    <button type="button" class="btn sm solomovil dver" data-m="abierto">Ver documento</button>
+    <a class="btn sm ghost solopc" data-tab target="_blank" rel="noopener">Abrir en pestaña</a>
+    <button type="button" class="btn sm solopc" data-m="oculto" aria-label="Cerrar documento" title="Cerrar">✕</button></div>
+    <div class="dview"><div class="dpages" data-p></div></div>`;
+  const P = el.querySelector('[data-p]'), I = el.querySelector('[data-i]'), tab = el.querySelector('[data-tab]');
+  const aplicar = () => { el.dataset.modo = E.modo; P.style.width = E.zoom + '%'; el.querySelector('[data-zt]').textContent = E.zoom + '%'; wrap.classList.toggle('condoc', !el.classList.contains('hidden') && E.modo !== 'oculto'); };
+  el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { E.modo = b.dataset.m; aplicar(); });
+  el.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { E.zoom = Math.max(50, Math.min(250, E.zoom + +b.dataset.z)); aplicar(); });
+  const libres = () => { urls.forEach(u => setTimeout(() => URL.revokeObjectURL(u), 60000)); urls = []; };
+  return {
+    async mostrar(spec, abrir, irA) {
+      if (abrir) E.modo = 'abierto';
+      const t = ++tok; libres();
+      el.classList.remove('hidden'); aplicar();
+      el.querySelector('[data-n]').textContent = spec.nombre || 'Documento';
+      const cont = document.createElement('div'); P.innerHTML = ''; P.appendChild(cont);
+      I.textContent = 'Cargando…'; tab.style.display = 'none';
+      try {
+        if (spec.fotos) {
+          spec.fotos.forEach((f, i) => { const im = document.createElement('img'); im.src = f.url; im.alt = 'Foto ' + (i + 1); cont.appendChild(im); });
+          I.textContent = spec.fotos.length + ' foto(s) · se unen en un PDF al guardar';
+          if (irA != null && cont.children[irA]) setTimeout(() => cont.children[irA].scrollIntoView({ block: 'start' }), 50);
+          return;
+        }
+        let blob = spec.pdf;
+        if (spec.drive) {
+          if (!spec.drive._blob) { const r = await api('doc', { ref: 'file:' + spec.drive.id }); spec.drive._blob = b64ToBlob(r.b64, r.mime); }
+          blob = spec.drive._blob;
+        }
+        if (t !== tok) return;
+        const u = URL.createObjectURL(blob); urls.push(u); tab.href = u; tab.style.display = '';
+        if (/^image\//.test(blob.type)) { cont.innerHTML = `<img src="${u}" alt="">`; I.textContent = Math.round(blob.size / 1024) + ' KB'; return; }
+        await dibujarPdf(cont, blob, I).catch(() => {
+          if (t !== tok) return;
+          cont.innerHTML = matchMedia('(pointer:coarse)').matches ? '<div class="muted small" style="padding:10px">No se pudo mostrar la vista previa en este teléfono.</div>'
+            : `<iframe src="${u}" style="width:100%;height:70vh;border:0;border-radius:6px;background:#fff" title="Documento"></iframe>`;
+          I.textContent = Math.round(blob.size / 1024) + ' KB';
+        });
+      } catch (e) { if (t === tok) { I.textContent = ''; cont.innerHTML = `<div class="err" style="padding:10px">${h(e.red ? 'Para ver documentos de Drive hace falta conexión.' : e.message)}</div>`; } }
+    },
+    ocultar() { tok++; libres(); P.innerHTML = ''; el.classList.add('hidden'); aplicar(); }
+  };
 }
 
 // ============ NAVEGADOR DE DRIVE ============
@@ -649,7 +785,7 @@ function shell(vista) {
   const nvenc = S.data ? temas().map(estado).filter(e => e.est === 'Vencido').length : 0;
   const ncv = S.data ? S.data.ncs.filter(n => n.estado !== 'Cerrada' && n.compromiso && n.compromiso < HOY()).length : 0;
   const on = v => vista === v ? 'on' : '';
-  const side = [['inicio', '🏠', 'Inicio'], ['temas', '📋', 'Temas'], ['cargar', '➕', 'Cargar renovación'], ['nc', '⚠️', 'No conformidades'],
+  const side = [['inicio', '🏠', 'Inicio'], ['temas', '📋', 'Temas'], ['cargar', '➕', 'Cargar documentos'], ['nc', '⚠️', 'No conformidades'],
     ['matriz', '🗓️', 'Matriz por año'], ['plan', '📅', 'Plan 12 meses'], ['informe', '🖨️', 'Informe gerencia'], ['qr', '📷', 'Escanear QR'], ['etiquetas', '🏷️', 'Etiquetas QR']]
     .concat(esAdmin() ? [['admin', '⚙️', 'Administración']] : []).concat([['mas', '☰', 'Más']]);
   return `
@@ -803,7 +939,7 @@ RUTAS.tema = async (main, a) => {
       <div class="row">${pill(e.est)}<span class="grow small"><b>${h(textoDias(e))}</b>${e.prox ? ' · próxima ' + fmtD(e.prox) : ''}</span></div>
       ${e.last ? `<div class="small muted" style="margin-top:6px">Última: ${e.exacta ? fmtD(e.last.fecha) : 'año ' + h(e.last.anio) + ' (sin fecha exacta)'}</div>` : ''}
       <div class="row" style="margin-top:12px">
-        <a class="btn acc grow" href="#cargar/${encodeURIComponent(sid(t.id))}">➕ Cargar renovación</a>
+        <a class="btn acc grow" href="#cargar/${encodeURIComponent(sid(t.id))}">➕ Cargar documentos</a>
         ${e.last && e.last.link ? `<button class="btn sec grow" data-ver="${h(e.last.link)}">📄 Último documento</button>` : ''}
       </div>
     </div>
@@ -898,14 +1034,14 @@ RUTAS.cargar = (main, a) => {
   if (a[0] && !tema(a[0])) toast('No encontré el tema ' + a[0] + ' en los datos. Tocá ⟳ para sincronizar.', true);
   const C = CARGA, t = tema(C.tema_id);
   if (!t) {
-    main.innerHTML = `<h1>Cargar renovación</h1><div class="small muted">1 · ¿De qué tema?</div>
+    main.innerHTML = `<h1>Cargar documentos</h1><div class="small muted">1 · ¿De qué tema?</div>
       <div class="row" style="margin:10px 0"><input class="i grow" id="q" placeholder="🔍 Buscar tema…"><a class="btn sec" href="#qr">📷 QR</a></div><div class="list" id="tl"></div>`;
     const pintar = () => { const q = $('#q').value.toLowerCase(); $('#tl').innerHTML = temas().filter(t => !q || [t.tema, t.id, t.sector, t.rubro].join(' ').toLowerCase().indexOf(q) >= 0).map(t => { const e = estado(t); return `<a class="li" href="#cargar/${encodeURIComponent(sid(t.id))}">${pill(e.est)}<div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}</span></div>›</a>`; }).join('') || '<div class="li muted">Sin resultados</div>'; };
     $('#q').oninput = pintar; pintar(); setTimeout(() => $('#q').focus(), 50);
     return;
   }
   const e = estado(t);
-  main.innerHTML = `<div class="small muted"><a href="#tema/${encodeURIComponent(sid(t.id))}">‹ ${h(t.tema)}</a></div><h1 style="margin-top:6px">Cargar renovación</h1>
+  main.innerHTML = `<div class="cargawrap" id="cw"><div class="cform"><div class="small muted"><a href="#tema/${encodeURIComponent(sid(t.id))}">‹ ${h(t.tema)}</a></div><h1 style="margin-top:6px">Cargar documentos</h1>
     <div class="card"><div class="row"><div class="grow"><b>${h(t.tema)}</b><div class="small muted">${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}</div></div>${pill(e.est)}<button class="btn sm ghost" id="otro">Cambiar</button></div></div>
     <div class="card"><b>1 · ¿Qué pasó?</b>
       <div class="seg" style="margin-top:10px">${['Realizado', 'Realizado sin documento', 'No realizado'].map(x => `<button type="button" data-tipo="${x}" class="${C.tipo === x ? 'on' : ''}">${x === 'Realizado' ? 'Se hizo, con documento' : x === 'Realizado sin documento' ? 'Se hizo, sin papel' : 'No se hizo'}</button>`).join('')}</div></div>
@@ -923,7 +1059,12 @@ RUTAS.cargar = (main, a) => {
       ${C.tipo === 'Realizado' ? '<div class="small muted" style="margin-top:6px">Cantidad: dejá 1. Usala solo si el documento cubre varios servicios (ej. 6 controles bimestrales).</div>' : ''}
     </div>
     <button class="btn acc block" id="ok">Guardar</button>
-    <p class="small muted" style="text-align:center">Si no hay señal, queda guardado en el teléfono y se envía solo.</p>`;
+    <p class="small muted" style="text-align:center">Si no hay señal, queda guardado en el teléfono y se envía solo.</p></div>
+    <aside class="docdock hidden" id="dock" aria-label="Documento"></aside></div>`;
+  C.dockE = C.dockE || {};
+  const dock = crearDock($('#dock'), $('#cw'), C.dockE);
+  const specDe = d => d.pdf ? { pdf: d.pdf, nombre: d.pdf.name } : d.drive ? { drive: d.drive, nombre: d.drive.nombre } : { fotos: d.fotos, nombre: d.fotos.length === 1 ? '1 foto' : d.fotos.length + ' fotos' };
+  const sync = (abrir, irA) => { if (C.tipo === 'Realizado' && tieneDoc(C.doc)) dock.mostrar(specDe(C.doc), abrir, irA); else dock.ocultar(); };
   const leer = () => {
     C.fecha = $('#fe').value; C.soloAnio = $('#sa').checked; C.anio = +$('#an').value;
     const v = s => { const x = $(s); return x ? x.value.trim() : ''; };
@@ -932,7 +1073,8 @@ RUTAS.cargar = (main, a) => {
   main.querySelectorAll('[data-tipo]').forEach(b => b.onclick = () => { leer(); C.tipo = b.dataset.tipo; RUTAS.cargar(main, [t.id]); });
   $('#otro').onclick = () => { leer(); C.tema_id = ''; ir('cargar'); };
   $('#sa').onchange = () => { $('#anw').classList.toggle('hidden', !$('#sa').checked); $('#fe').disabled = $('#sa').checked; };
-  if (C.tipo === 'Realizado') docPicker($('#dp'), C.doc, { carpeta: t.carpeta, sugerido: () => ((($('#sa') && $('#sa').checked) ? $('#an').value : ($('#fe') && $('#fe').value)) || hoyISO()) + ' ' + t.tema });
+  if (C.tipo === 'Realizado') docPicker($('#dp'), C.doc, { carpeta: t.carpeta, onChange: () => sync(true), ver: i => sync(true, i), sugerido: () => ((($('#sa') && $('#sa').checked) ? $('#an').value : ($('#fe') && $('#fe').value)) || hoyISO()) + ' ' + t.tema });
+  sync(false);
   $('#ok').onclick = async () => {
     leer();
     const reg = { tema_id: t.id, tipo: C.tipo, resultado: C.tipo === 'No realizado' ? '' : C.resultado, proveedor: C.proveedor, certificado: C.certificado, cantidad: C.cantidad > 1 ? C.cantidad : '', observaciones: C.observaciones };
@@ -1068,14 +1210,54 @@ RUTAS.matriz = main => {
 };
 
 // ============ PANTALLA: PLAN 12 MESES ============
+const PLAN = { mes: 0, agr: 'tema', rubro: '' };
+function fechasPlan(t, e, s, f) {
+  if (!e.prox || !(+t.dias > 0)) return [];
+  const out = []; let P = e.prox < HOY() ? HOY() : e.prox;
+  while (P <= f && out.length < 400) { if (P >= s) out.push(P); P = addDays(P, +t.dias); }
+  return out;
+}
 RUTAS.plan = main => {
-  const T = temas().map(t => ({ t: t, e: estado(t) })), d0 = new Date();
-  const meses = Array.from({ length: 12 }, (_, i) => { const s = new Date(d0.getFullYear(), d0.getMonth() + i, 1), f = new Date(d0.getFullYear(), d0.getMonth() + i + 1, 0); return { s: s.getFullYear() + '-' + pad(s.getMonth() + 1) + '-01', f: f.getFullYear() + '-' + pad(f.getMonth() + 1) + '-' + pad(f.getDate()), n: MES[s.getMonth()] + ' ' + s.getFullYear() }; });
-  const venc = T.filter(x => x.e.est === 'Vencido');
-  main.innerHTML = `<h1>Plan de vencimientos</h1><div class="small muted" style="margin-bottom:10px">Lo vencido se reprograma desde hoy. Sirve para pedir cotizaciones con tiempo.</div>
-    ${venc.length ? `<div class="card" style="border-color:var(--bad)"><b style="color:var(--bad)">Vencido hoy (${venc.length})</b><div class="small">${venc.map(x => h(x.t.tema)).join(' · ')}</div></div>` : ''}
-    ${meses.map(m => { const L = T.map(x => ({ x: x, n: ocurrencias(x.t, x.e, m.s, m.f) })).filter(y => y.n > 0);
-      return `<h2>${m.n} <span class="muted">· ${L.reduce((s, y) => s + y.n, 0)}</span></h2><div class="list">${L.map(y => `<a class="li" href="#tema/${encodeURIComponent(y.x.t.id)}"><div class="nm"><b>${h(y.x.t.tema)}</b><span>${h(y.x.t.frecuencia)}${y.n > 1 ? ' · ' + y.n + ' veces' : ''}${y.x.t.proveedor ? ' · ' + h(y.x.t.proveedor) : ''}</span></div></a>`).join('') || '<div class="li muted">Nada</div>'}</div>`; }).join('')}`;
+  const d0 = new Date(), MC = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const meses = Array.from({ length: 12 }, (_, i) => { const a = new Date(d0.getFullYear(), d0.getMonth() + i, 1), b = new Date(d0.getFullYear(), d0.getMonth() + i + 1, 0);
+    return { s: a.getFullYear() + '-' + pad(a.getMonth() + 1) + '-01', f: b.getFullYear() + '-' + pad(b.getMonth() + 1) + '-' + pad(b.getDate()), c: MC[a.getMonth()] + ' ' + String(a.getFullYear()).slice(2), l: MES[a.getMonth()][0].toUpperCase() + MES[a.getMonth()].slice(1) + ' ' + a.getFullYear(), m: MC[a.getMonth()].toUpperCase() }; });
+  const rubros = [...new Set(temas().map(t => t.rubro).filter(Boolean))];
+  const T = temas().filter(t => !PLAN.rubro || t.rubro === PLAN.rubro).map(t => { const e = estado(t); return { t: t, e: e, venc: e.est === 'Vencido', f: meses.map(m => fechasPlan(t, e, m.s, m.f)) }; });
+  const conPlan = T.filter(x => x.f.some(f => f.length)), sinReg = T.filter(x => x.e.est === 'Sin registro').length;
+  const venc = T.filter(x => x.venc), sel = PLAN.mes;
+  const tot = i => conPlan.reduce((s, x) => s + x.f[i].length, 0);
+  const filas = PLAN.agr === 'tema' ? conPlan.map(x => ({ n: x.t.tema, sub: [x.t.rubro, x.t.frecuencia, x.t.proveedor].filter(Boolean).join(' · '), venc: x.venc ? 1 : 0, c: x.f.map(f => f.length), fe: x.f, href: '#tema/' + encodeURIComponent(sid(x.t.id)) }))
+    : Object.values(conPlan.reduce((P, x) => { const k = x.t.proveedor || 'Sin proveedor asignado', o = P[k] = P[k] || { n: k, temas: [], venc: 0, c: Array(12).fill(0), fe: meses.map(() => []) }; o.temas.push(x.t.tema); o.venc += x.venc ? 1 : 0; x.f.forEach((f, i) => { o.c[i] += f.length; o.fe[i] = o.fe[i].concat(f); }); return P; }, {}))
+      .sort((a, b) => a.n.localeCompare(b.n, 'es')).map(o => Object.assign(o, { sub: o.temas.join(' · ') }));
+  const itemsMes = i => conPlan.flatMap(x => x.f[i].map(f => ({ x: x, f: f }))).sort((a, b) => a.f.localeCompare(b.f));
+  const detalle = sel < 0 ? venc.map(x => ({ x: x, f: null })) : itemsMes(sel);
+  const titSel = sel < 0 ? 'Vencidos hoy' : meses[sel].l;
+  const chip = it => `<a class="pchip ${it.f ? '' : 'v'}" href="#tema/${encodeURIComponent(sid(it.x.t.id))}">${h(it.x.t.tema)} · ${it.f ? it.f.slice(8, 10) + '/' + it.f.slice(5, 7) : 'vencido'}</a>`;
+  main.innerHTML = `<div class="row planhead" style="align-items:flex-end;margin-bottom:12px"><div class="grow"><h1 style="margin:0">Plan de vencimientos · próximos 12 meses</h1>
+      <div class="small muted">Qué hay que hacer cada mes, para pedir cotizaciones y turnos con tiempo. Lo vencido se reprograma para este mes.</div></div>
+    <select class="i noprint" id="pr" style="width:auto;min-width:180px"><option value="">Todos los rubros</option>${rubros.map(r => `<option ${PLAN.rubro === r ? 'selected' : ''}>${h(r)}</option>`).join('')}</select>
+    <div class="seg noprint" style="min-width:230px">${[['tema', 'Por tema'], ['prov', 'Por proveedor']].map(a => `<button type="button" data-agr="${a[0]}" class="${PLAN.agr === a[0] ? 'on' : ''}">${a[1]}</button>`).join('')}</div>
+    <button class="btn sec noprint plan-pc" onclick="window.print()">🖨️ Imprimir</button></div>
+    <div class="printonly"><b>Plan de vencimientos · FLENI Escobar</b> · ${h(PLAN.rubro || 'Todos los rubros')} · emitido ${fmtD(HOY())}</div>
+    <div class="plan-top">
+      <button type="button" class="pvenc ${sel < 0 ? 'on' : ''}" data-mes="-1"><b>${venc.length}</b><span>vencido${venc.length === 1 ? '' : 's'} hoy</span><small>Ver</small></button>
+      <div class="card pdet plan-pc"><div class="pdh"><div class="small muted">${sel < 0 ? 'Elegido' : 'Mes elegido'}</div><b>${h(titSel)}</b><div>${detalle.length} ${sel < 0 ? 'tema(s)' : 'tarea(s)'}</div></div>
+        <div class="pchips">${detalle.map(chip).join('') || '<span class="muted">Nada para este mes.</span>'}</div></div>
+    </div>
+    <div class="pmeses plan-cel">${meses.map((m, i) => `<button type="button" data-mes="${i}" class="${i === sel ? 'on' : ''}">${m.c}<small>${tot(i)} tarea${tot(i) === 1 ? '' : 's'}</small></button>`).join('')}</div>
+    <div class="plan-cel"><div class="row" style="margin:4px 0 8px"><h2 class="grow" style="margin:0;text-transform:none;letter-spacing:0;color:var(--ink);font-size:19px">${h(titSel)}</h2><span class="muted" style="font-weight:700">${detalle.length} ${sel < 0 ? 'tema(s)' : 'tarea(s)'}</span></div>
+      <div class="list">${detalle.map(it => `<a class="li" href="#tema/${encodeURIComponent(sid(it.x.t.id))}"><div class="pdia ${it.f ? '' : 'v'}">${it.f ? `<b>${it.f.slice(8, 10)}</b><span>${meses[sel].m}</span>` : '<b>!</b><span>VENC</span>'}</div><div class="nm"><b>${h(it.x.t.tema)}</b><span>${h([it.x.t.frecuencia, it.x.t.proveedor].filter(Boolean).join(' · '))}${it.f ? '' : ' · ' + h(textoDias(it.x.e))}</span></div>›</a>`).join('') || '<div class="li muted">Nada para este mes.</div>'}</div></div>
+    <div class="tw pgrid plan-pc"><table class="t"><thead><tr><th style="min-width:240px">${PLAN.agr === 'tema' ? 'Tema' : 'Proveedor (para pedir cotización)'}</th><th class="pv">Vencido</th>
+      ${meses.map((m, i) => `<th class="pm ${i === sel ? 'on' : ''}" data-mes="${i}">${m.c}<small>${tot(i)}</small></th>`).join('')}</tr></thead><tbody>
+      ${filas.map(f => `<tr>${f.href ? `<td><a href="${f.href}"><b>${h(f.n)}</b></a><div class="small muted">${h(f.sub)}</div></td>` : `<td><b>${h(f.n)}</b><div class="small muted">${h(f.sub)}</div></td>`}
+        <td class="pv">${f.venc ? '●' + (f.venc > 1 ? ' ' + f.venc : '') : ''}</td>
+        ${f.c.map((c, i) => `<td class="pc ${i === sel ? 'on' : ''}" title="${f.fe[i].map(fmtD).join(', ')}">${c ? `<i>${c > 1 ? c : ''}</i>` : ''}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="14" class="muted">No hay tareas programadas${PLAN.rubro ? ' para este rubro' : ''}.</td></tr>`}
+    </tbody></table></div>
+    ${sinReg ? `<p class="small muted">${sinReg} tema(s) sin ningún registro no aparecen en el plan: cargá su último documento para que el sistema calcule la próxima fecha.</p>` : ''}`;
+  main.querySelectorAll('[data-mes]').forEach(b => b.onclick = () => { PLAN.mes = +b.dataset.mes; RUTAS.plan(main); });
+  main.querySelectorAll('[data-agr]').forEach(b => b.onclick = () => { PLAN.agr = b.dataset.agr; RUTAS.plan(main); });
+  $('#pr').onchange = () => { PLAN.rubro = $('#pr').value; RUTAS.plan(main); };
+  const on = main.querySelector('.pmeses .on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
 };
 
 // ============ PANTALLA: INFORME ============
@@ -1140,7 +1322,7 @@ RUTAS.etiquetas = main => {
   const sel = new Set(LS.get('cumpl_etq', T.filter(t => t.activo !== 'No').map(t => t.id)));
   const qr = txt => { const q = qrcode(0, 'M'); q.addData(txt); q.make(); return q.createSvgTag({ cellSize: 3, margin: 2, scalable: true }); };
   const pintar = () => {
-    $('#lbl').innerHTML = T.filter(t => sel.has(t.id)).map(t => `<div class="lab">${qr(base + '#tema/' + encodeURIComponent(sid(t.id)))}<div><b>${h(t.tema)}</b><span>${h(t.sector && t.sector !== 'General' ? t.sector + ' · ' : '')}${h(t.id)}</span><br><span>Escaneá para ver el estado y cargar la renovación</span></div></div>`).join('');
+    $('#lbl').innerHTML = T.filter(t => sel.has(t.id)).map(t => `<div class="lab">${qr(base + '#tema/' + encodeURIComponent(sid(t.id)))}<div><b>${h(t.tema)}</b><span>${h(t.sector && t.sector !== 'General' ? t.sector + ' · ' : '')}${h(t.id)}</span><br><span>Escaneá para ver el estado y cargar documentos</span></div></div>`).join('');
   };
   main.innerHTML = `<div class="noprint"><h1>Etiquetas QR</h1><div class="small muted">Elegí los temas, imprimí y pegá cada etiqueta en el equipo (tablero, grupo electrógeno, tanque…). Al escanearla se abre la ficha del tema.</div>
     <details class="card" style="margin-top:10px"><summary><b>Elegir temas (${sel.size})</b></summary><div style="margin-top:8px">${T.map(t => `<label style="display:flex;gap:8px;padding:5px 0"><input type="checkbox" data-id="${h(t.id)}" ${sel.has(t.id) ? 'checked' : ''}> ${h(t.tema)}</label>`).join('')}</div></details>
@@ -1181,7 +1363,7 @@ RUTAS.admin = (main, a) => {
     <label class="f">Nombre (el que se usa en "Avisar a")</label><input class="i" id="un" value="${h(u ? u.nombre : '')}">
     <label class="f">Rol</label><select class="i" id="ur"><option ${u && u.rol === 'Carga' ? 'selected' : ''}>Carga</option><option ${u && u.rol === 'Administrador' ? 'selected' : ''}>Administrador</option></select>
     <label class="f">Activo</label><select class="i" id="uac"><option>Sí</option><option ${u && u.activo === 'No' ? 'selected' : ''}>No</option></select>
-    <div class="small muted" style="margin-top:6px">Carga: ve todo, carga renovaciones, cambia documentos y abre no conformidades. Administrador: además edita temas, corrige registros, cierra no conformidades y gestiona usuarios.</div>
+    <div class="small muted" style="margin-top:6px">Carga: ve todo, carga documentos, cambia documentos y abre no conformidades. Administrador: además edita temas, corrige registros, cierra no conformidades y gestiona usuarios.</div>
     <div class="row" style="margin-top:14px"><button class="btn acc grow" id="ug">Guardar</button>${u ? '<button class="btn ghost" id="urs">Resetear clave</button>' : ''}</div>`, (mb, cerrar) => {
     mb.querySelector('#ug').onclick = async () => { try { await api('guardar_usuario', { mail: u ? u.mail : mb.querySelector('#um').value, nombre: mb.querySelector('#un').value.trim(), rol: mb.querySelector('#ur').value, activo: mb.querySelector('#uac').value }); cerrar(); toast('Usuario guardado.'); sincronizar(true); } catch (e) { toast(e.message, true); } };
     const rs = mb.querySelector('#urs'); if (rs) rs.onclick = async () => { if (!confirm('La persona va a tener que crear una clave nueva con el código por mail. ¿Seguir?')) return; try { await api('reset_clave', { mail: u.mail }); cerrar(); toast('Clave reseteada.'); sincronizar(true); } catch (e) { toast(e.message, true); } };
@@ -1230,19 +1412,27 @@ function temaForm(main, t) {
   };
 }
 
-// ============ AVISO DE VERSIÓN NUEVA ============
+// ============ VERSIÓN NUEVA: ACTUALIZACIÓN OBLIGATORIA ============
+// Cuando se detecta una versión nueva, la app se bloquea hasta que la persona toca "Actualizar ahora".
+// Lo que esté sin enviar queda guardado en el teléfono (la cola no se borra al actualizar).
 async function avisoVersion() {
-  if (document.querySelector('.upd')) return;
-  const d = document.createElement('div'); d.className = 'upd';
-  d.innerHTML = '<div class="grow">Hay una versión nueva de la app.</div><button>Actualizar ahora</button>';
-  d.querySelector('button').onclick = async () => {
-    const n = (await DB.all()).length;
-    if (S.sync) { toast('Esperá a que termine de sincronizar.'); return; }
-    d.querySelector('button').textContent = 'Actualizando…';
-    if (n) toast('Tus ' + n + ' carga(s) sin enviar quedan guardadas.');
-    setTimeout(() => location.reload(), n ? 900 : 50);
-  };
+  if (document.querySelector('.updlock')) return;
+  const d = document.createElement('div'); d.className = 'updlock'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'updt');
+  const n = (await DB.all()).length;
+  d.innerHTML = `<div class="updbox"><div class="logo">⟳</div><h1 id="updt">Hay una versión nueva</h1>
+    <p>Para seguir usando la app tenés que actualizarla. Tarda unos segundos.</p>
+    ${n ? `<p class="small">Tus ${n} carga(s) sin enviar quedan guardadas y se envían después.</p>` : ''}
+    ${location.hash.indexOf('#cargar') === 0 || location.hash.indexOf('#nc/') === 0 ? '<p class="small" style="color:var(--bad);font-weight:700">Si estabas completando una carga sin guardar, vas a tener que volver a elegir el documento.</p>' : ''}
+    <button class="btn acc block" id="updok">Actualizar ahora</button></div>`;
   document.body.appendChild(d);
+  document.querySelectorAll('.modal-bg').forEach(m => m.remove());
+  const b = d.querySelector('#updok'); b.focus();
+  b.onclick = async () => {
+    b.disabled = true;
+    if (S.sync) { b.textContent = 'Terminando de enviar…'; let k = 0; while (S.sync && k++ < 60) await new Promise(r => setTimeout(r, 500)); }
+    b.textContent = 'Actualizando…';
+    setTimeout(() => location.reload(), 150);
+  };
 }
 
 // ============ ARRANQUE ============
@@ -1251,10 +1441,13 @@ async function avisoVersion() {
   render();
   if (S.ses) sincronizar(true);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    const habiaSW = !!navigator.serviceWorker.controller;   // en la primera instalación no hay que avisar nada
     navigator.serviceWorker.register('sw.js').then(reg => {
-      reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if ((w.state === 'installed' || w.state === 'activated') && navigator.serviceWorker.controller) avisoVersion(); }); });
+      reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'activated' && habiaSW) avisoVersion(); }); });
       // el teléfono casi nunca cierra la app: busca versiones nuevas cada vez que vuelve a primer plano
       document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+      setInterval(() => { if (!document.hidden) reg.update().catch(() => {}); }, 30 * 60 * 1000);
+      if (reg.waiting && habiaSW) avisoVersion();
     }).catch(() => {});
   }
 })();
