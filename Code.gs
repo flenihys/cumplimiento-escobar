@@ -14,7 +14,7 @@
  */
 
 // ===================== CONFIGURACIÓN =====================
-const VERSION = '2.1.1';
+const VERSION = '2.1.5';
 const CARPETA_RAIZ_ID = '1zhGKQ03UQ300YvbeFsWZ3W9Ie2YHyLOQ';   // carpeta "Cumplimiento tecnico" en Drive
 const SHEETS_ID_MANUAL = '';                                  // opcional: ID de la planilla, si instalar() no la encuentra sola
 const NOMBRE_SHEETS = 'Cumplimiento técnico - FLENI Escobar (base de datos)';
@@ -91,7 +91,14 @@ function ss_() {
   return SS_;
 }
 function hoja_(n) { const sh = ss_().getSheetByName(n); if (!sh) throw new Error('Falta la hoja ' + n + ' en la planilla.'); return sh; }
-function encab_(sh) { const c = sh.getLastColumn(); return c ? sh.getRange(1, 1, 1, c).getValues()[0].map(h => String(h).trim()) : []; }
+function encab_(sh) {
+  const c = sh.getLastColumn();
+  const H = c ? sh.getRange(1, 1, 1, c).getValues()[0].map(h => String(h).trim()) : [];
+  // Si el encabezado de la columna clave (ej. "id" en Temas) se borró o cambió, se toma la columna A como clave.
+  const k = HOJAS[sh.getName()] && HOJAS[sh.getName()][0];
+  if (k && H.length && H.indexOf(k) < 0 && HOJAS[sh.getName()].indexOf(H[0]) < 0) H[0] = k;
+  return H;
+}
 function norm_(v) {
   if (v instanceof Date) {
     const hm = Utilities.formatDate(v, ZONA, 'HH:mm');
@@ -265,8 +272,8 @@ function datos_(token) {
     version: VERSION,
     user: publico_(u),
     hoy: hoy_(),
-    temas: leer_('Temas'),
-    regs: leer_('Registros'),
+    temas: leer_('Temas').map(t => Object.assign(t, { id: String(t.id).trim() })),
+    regs: leer_('Registros').map(r => Object.assign(r, { tema_id: String(r.tema_id).trim() })),
     ncs: leer_('NoConformidades'),
     users: leer_('Usuarios').filter(x => adm || x.activo !== 'No').map(x => adm
       ? { mail: x.mail, nombre: x.nombre, rol: x.rol, activo: x.activo || 'Sí', clave: x.hash ? 'Creada' : 'Pendiente', bloqueada: (+x.bloqueo_hasta || 0) > Date.now() }
@@ -329,7 +336,7 @@ function subir_(archivo, ruta, nombreBase) {
 function guardarRegistro_(r) {
   const u = sesion_(r.token), reg = r.reg || {};
   if (r.cid) { const prev = cache_().get('cid:' + r.cid); if (prev) return { n: +prev, repetido: true }; }
-  const t = leer_('Temas').find(x => x.id === reg.tema_id);
+  const t = leer_('Temas').find(x => String(x.id).trim() === String(reg.tema_id).trim());
   if (!t) throw new Error('Tema inexistente.');
   if (TIPOS.indexOf(reg.tipo) < 0) throw new Error('Tipo inválido.');
   if (reg.fecha && !fechaOk_(reg.fecha)) throw new Error('Fecha inválida.');
@@ -364,7 +371,7 @@ function vincular_(r) {
   if (r.cid) { const prev = cache_().get('cid:' + r.cid); if (prev) return { n: +prev, repetido: true }; }
   const reg = leer_('Registros').find(x => String(x.n) === String(r.n));
   if (!reg) throw new Error('Registro inexistente.');
-  const t = leer_('Temas').find(x => x.id === reg.tema_id) || { carpeta: '', tema: reg.tema_id };
+  const t = leer_('Temas').find(x => String(x.id).trim() === String(reg.tema_id).trim()) || { carpeta: '', tema: reg.tema_id };
   let link, nombre, ruta;
   if (r.archivo) {
     const f0 = r.fecha || reg.fecha || reg.anio;
@@ -441,6 +448,7 @@ function listar_(r) {
     return out;
   }
   let f = raiz;
+  if (!r.folder_id && r.ruta) f = carpeta_(r.ruta, false) || raiz;   // arranca en la carpeta del tema, si existe
   if (r.folder_id) { f = DriveApp.getFolderById(r.folder_id); if (rutaRel_(f) === null) throw new Error('Esa carpeta no está dentro de la carpeta de cumplimiento.'); }
   const rel = rutaRel_(f), ruta = [{ id: CARPETA_RAIZ_ID, nombre: 'Cumplimiento tecnico' }];
   if (rel) {
@@ -545,7 +553,7 @@ function guardarConfig_(r) {
 function fechaEf_(r, hoy) { return r.fecha ? r.fecha : (r.anio + '-07-01' < hoy ? r.anio + '-07-01' : hoy); }
 function estadoTema_(t, regs, hoy) {
   if (!(+t.dias > 0) || t.activo === 'No') return null;
-  const L = regs.filter(r => r.tema_id === t.id && String(r.tipo).indexOf('Realizado') === 0 && (r.fecha || r.anio));
+  const L = regs.filter(r => String(r.tema_id).trim() === String(t.id).trim() && String(r.tipo).indexOf('Realizado') === 0 && (r.fecha || r.anio));
   L.sort((a, b) => fechaEf_(b, hoy).localeCompare(fechaEf_(a, hoy)) || (b.fecha ? 1 : 0) - (a.fecha ? 1 : 0) || (+b.n || 0) - (+a.n || 0));
   const last = L[0];
   if (!last) return { t: t, est: 'Sin registro' };
@@ -558,6 +566,12 @@ function estadoTema_(t, regs, hoy) {
 }
 
 // ===================== AVISOS POR MAIL =====================
+// "Omar" en avisar_a coincide con el usuario "Omar Russo" (y al revés); también por mail.
+function coincide_(lista, u) {
+  const nom = String(u.nombre || '').trim().toLowerCase(), mail = String(u.mail || '').trim().toLowerCase(), pri = nom.split(/\s+/)[0];
+  return String(lista || '').toLowerCase().split(/[;,\n]/).map(x => x.trim()).filter(Boolean)
+    .some(tk => tk === mail || tk === nom || tk === pri || nom.indexOf(tk) === 0 || tk.indexOf(nom) === 0);
+}
 const DIAS_SEM = ['', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 function WD_() { return [null, ScriptApp.WeekDay.MONDAY, ScriptApp.WeekDay.TUESDAY, ScriptApp.WeekDay.WEDNESDAY, ScriptApp.WeekDay.THURSDAY,
   ScriptApp.WeekDay.FRIDAY, ScriptApp.WeekDay.SATURDAY, ScriptApp.WeekDay.SUNDAY]; }
@@ -597,9 +611,9 @@ function enviarAvisos() {
   let enviados = 0;
   users.forEach(u => {
     const adm = u.rol === 'Administrador', nom = String(u.nombre).toLowerCase(), mail = String(u.mail).toLowerCase();
-    const mio = t => { const a = String(t.avisar_a || '').toLowerCase(); return a ? a.indexOf(nom) >= 0 || a.indexOf(mail) >= 0 : false; };
+    const mio = t => coincide_(t.avisar_a, u);
     const L = alerta.filter(e => adm || mio(e.t));
-    const N = ncV.filter(n => adm || String(n.responsable || '').toLowerCase().indexOf(nom) >= 0);
+    const N = ncV.filter(n => adm || coincide_(n.responsable, u));
     if (!L.length && !N.length) return;
     const orden = { 'Vencido': 0, 'Falta documento': 1, 'Por vencer': 2, 'Sin registro': 3 };
     L.sort((a, b) => orden[a.est] - orden[b.est] || (a.dr || 0) - (b.dr || 0));
@@ -638,6 +652,8 @@ function instalar() {
   Object.keys(HOJAS).forEach(n => {
     let sh = ss.getSheetByName(n);
     if (!sh) { sh = ss.insertSheet(n); sh.getRange(1, 1, 1, HOJAS[n].length).setValues([HOJAS[n]]).setFontWeight('bold'); informe.push('Creé la hoja ' + n); return; }
+    const real = String(sh.getRange(1, 1).getValue()).trim();
+    if (real !== HOJAS[n][0] && encab_(sh)[0] === HOJAS[n][0]) { sh.getRange(1, 1).setValue(HOJAS[n][0]); informe.push(n + ': corregí el encabezado de la columna A ("' + real + '" → "' + HOJAS[n][0] + '")'); }
     const H = encab_(sh), faltan = HOJAS[n].filter(h => H.indexOf(h) < 0);
     if (faltan.length) { sh.getRange(1, H.length + 1, 1, faltan.length).setValues([faltan]).setFontWeight('bold'); informe.push(n + ': agregué columnas ' + faltan.join(', ')); }
   });
@@ -692,5 +708,21 @@ function quitarVinculos() {
   });
   log_('Sistema', 'Quitó vínculos de documentos', n + ' registros' + (SOLO_AUTOMATICOS ? ' (solo carga inicial)' : ' (todos)') + ' · respaldo: ' + copia.getName());
   Logger.log('Listo: ' + n + ' registros quedaron sin documento.\nRespaldo: hoja "' + copia.getName() + '".');
+  return n;
+}
+
+// ===================== HERRAMIENTA: EMPEZAR DE CERO (se ejecuta desde el editor) =====================
+// Borra TODOS los registros (el historial) para arrancar la carga desde cero.
+// - Quedan los temas, los usuarios, las no conformidades, la configuración y los avisos.
+// - No toca ningún archivo de Drive.
+// - Antes hace una copia de la hoja Registros ("Registros respaldo AAAA-MM-DD HH.mm") por si hay que recuperar algo.
+function empezarDeCero() {
+  const ss = ss_(), sh = hoja_('Registros');
+  const nombre = 'Registros respaldo ' + Utilities.formatDate(new Date(), ZONA, 'yyyy-MM-dd HH.mm');
+  sh.copyTo(ss).setName(nombre);
+  const n = Math.max(0, sh.getLastRow() - 1);
+  conLock_(() => { if (n) sh.deleteRows(2, n); });
+  log_('Sistema', 'Empezó de cero', n + ' registros borrados · respaldo: ' + nombre);
+  Logger.log('Listo: se borraron ' + n + ' registros. Los temas quedaron igual.\nRespaldo: hoja "' + nombre + '".');
   return n;
 }

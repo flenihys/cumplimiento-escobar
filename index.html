@@ -174,7 +174,7 @@ table.t td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:to
 // ============ CONFIGURACIÓN ============
 // La dirección del servidor se configura en config.js (más fácil de editar en GitHub).
 const API_URL = String(window.API_URL || '');
-const VERSION_APP = '2.1.2';
+const VERSION_APP = '2.1.5';
 const APIURL = () => (new URLSearchParams(location.search).get('api')) || localStorage.getItem('cumpl_api') || (API_URL.indexOf('http') === 0 ? API_URL : '');
 
 // ============ UTILIDADES ============
@@ -301,7 +301,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && S.
 const HOY = () => (S.data && S.data.hoy) || hoyISO();
 const anioReg = r => r.fecha ? +String(r.fecha).slice(0, 4) : +r.anio || null;
 const fechaEf = (r, hoy) => r.fecha ? String(r.fecha).slice(0, 10) : (r.anio + '-07-01' < hoy ? r.anio + '-07-01' : hoy);
-const regsDe = id => (S.data ? S.data.regs : []).filter(r => r.tema_id === id);
+const sid = v => String(v == null ? '' : v).trim();
+const regsDe = id => (S.data ? S.data.regs : []).filter(r => sid(r.tema_id) === sid(id));
 function estado(t) {
   const hoy = HOY();
   if (t.activo === 'No') return { est: 'Inactivo' };
@@ -339,7 +340,7 @@ function ocurrencias(t, e, s, f) {
   return Math.max(0, le - lt);
 }
 const temas = () => (S.data ? S.data.temas : []).slice().sort((a, b) => String(a.rubro).localeCompare(b.rubro, 'es') || String(a.tema).localeCompare(b.tema, 'es'));
-const tema = id => (S.data ? S.data.temas : []).find(t => t.id === id);
+const tema = id => (S.data ? S.data.temas : []).find(t => sid(t.id) === sid(id));
 const esAdmin = () => S.ses && S.ses.user && S.ses.user.rol === 'Administrador';
 const textoDias = e => e.dr == null ? '' : e.dr < 0 ? 'vencido hace ' + (-e.dr) + ' d' : e.dr === 0 ? 'vence hoy' : 'vence en ' + e.dr + ' d';
 
@@ -436,10 +437,12 @@ function drivePicker(o) {
   cerrar = modal(o.soloCarpeta ? 'Elegir carpeta' : 'Elegir documento de Drive', `<input class="i" placeholder="Buscar por nombre en toda la carpeta…" data-q>
     <div data-body style="margin-top:10px"><div class="muted">Cargando…</div></div>`, (mb) => {
     const body = mb.querySelector('[data-body]');
+    let primera = true;
     const abrir = async (folderId, q) => {
       body.innerHTML = '<div class="muted">Cargando…</div>';
       try {
-        const r = await api('listar', q ? { q: q } : folderId ? { folder_id: folderId } : {});
+        const r = await api('listar', q ? { q: q } : folderId ? { folder_id: folderId } : primera && o.carpetaInicial ? { ruta: o.carpetaInicial } : {});
+        primera = false;
         const crumbs = q ? `<div class="crumbs">Resultados para "${h(q)}" · <a data-f="">volver a la carpeta</a></div>` :
           `<div class="crumbs">${r.ruta.map((c, i) => `${i ? '›' : ''} <a data-f="${c.id}">${h(c.nombre)}</a>`).join(' ')}</div>`;
         const rutaActual = q ? '' : r.ruta.slice(1).map(c => c.nombre).join('/');
@@ -456,8 +459,7 @@ function drivePicker(o) {
       } catch (e) { body.innerHTML = `<div class="err">${h(e.message)}</div>`; }
     };
     let qt; mb.querySelector('[data-q]').oninput = e => { clearTimeout(qt); const v = e.target.value.trim(); qt = setTimeout(() => abrir(null, v.length >= 2 ? v : ''), 450); };
-    let ini = null;
-    abrir(ini);
+    abrir(null);
   });
 }
 
@@ -645,7 +647,7 @@ RUTAS.inicio = main => {
 };
 function liTema(t, e) {
   e = e || estado(t);
-  return `<a class="li" href="#tema/${encodeURIComponent(t.id)}">${pill(e.est)}<div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}${e.prox ? ' · próx. ' + fmtD(e.prox) : ''}</span></div>
+  return `<a class="li" href="#tema/${encodeURIComponent(sid(t.id))}">${pill(e.est)}<div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}${e.prox ? ' · próx. ' + fmtD(e.prox) : ''}</span></div>
     <div class="dias" style="color:${e.dr < 0 ? 'var(--bad)' : e.dr <= (+t.aviso1 || 30) ? 'var(--warn)' : 'var(--mut)'}">${e.dr == null ? '' : e.dr < 0 ? 'hace ' + (-e.dr) + ' d' : e.dr + ' d'}</div></a>`;
 }
 
@@ -690,7 +692,7 @@ RUTAS.tema = async (main, a) => {
       <div class="row">${pill(e.est)}<span class="grow small"><b>${h(textoDias(e))}</b>${e.prox ? ' · próxima ' + fmtD(e.prox) : ''}</span></div>
       ${e.last ? `<div class="small muted" style="margin-top:6px">Última: ${e.exacta ? fmtD(e.last.fecha) : 'año ' + h(e.last.anio) + ' (sin fecha exacta)'}</div>` : ''}
       <div class="row" style="margin-top:12px">
-        <a class="btn acc grow" href="#cargar/${encodeURIComponent(t.id)}">➕ Cargar renovación</a>
+        <a class="btn acc grow" href="#cargar/${encodeURIComponent(sid(t.id))}">➕ Cargar renovación</a>
         ${e.last && e.last.link ? `<button class="btn sec grow" data-ver="${h(e.last.link)}">📄 Último documento</button>` : ''}
       </div>
     </div>
@@ -710,7 +712,7 @@ RUTAS.tema = async (main, a) => {
         </div></div>`).join('') || (cola.length ? '' : '<div class="muted">Sin registros todavía.</div>')}
     </div>
     ${ncs.length ? `<h2>No conformidades</h2><div class="list">${ncs.map(liNC).join('')}</div>` : ''}
-    <div class="row noprint"><a class="btn ghost" href="#nc/nueva/${encodeURIComponent(t.id)}">⚠️ Nueva no conformidad</a>${esAdmin() ? `<a class="btn ghost" href="#admin/tema/${encodeURIComponent(t.id)}">Editar tema</a>` : ''}</div>
+    <div class="row noprint"><a class="btn ghost" href="#nc/nueva/${encodeURIComponent(sid(t.id))}">⚠️ Nueva no conformidad</a>${esAdmin() ? `<a class="btn ghost" href="#admin/tema/${encodeURIComponent(sid(t.id))}">Editar tema</a>` : ''}</div>
     <h2>Datos del tema</h2>
     <div class="card kv">
       <div>Sector / equipo</div><div>${h(t.sector) || '–'}</div>
@@ -781,17 +783,18 @@ function editarRegistro(r) {
 let CARGA = null;
 function nuevaCarga(id) { CARGA = { tema_id: id || '', tipo: 'Realizado', doc: { fotos: [] }, fecha: hoyISO(), soloAnio: false, anio: new Date().getFullYear(), resultado: 'Conforme', proveedor: '', certificado: '', cantidad: 1, observaciones: '' }; }
 RUTAS.cargar = (main, a) => {
-  if (!CARGA || (a[0] && CARGA.tema_id !== a[0])) nuevaCarga(a[0]);
+  if (!CARGA || (a[0] && sid(CARGA.tema_id) !== sid(a[0]))) nuevaCarga(a[0]);
+  if (a[0] && !tema(a[0])) toast('No encontré el tema ' + a[0] + ' en los datos. Tocá ⟳ para sincronizar.', true);
   const C = CARGA, t = tema(C.tema_id);
   if (!t) {
     main.innerHTML = `<h1>Cargar renovación</h1><div class="small muted">1 · ¿De qué tema?</div>
       <div class="row" style="margin:10px 0"><input class="i grow" id="q" placeholder="🔍 Buscar tema…"><a class="btn sec" href="#qr">📷 QR</a></div><div class="list" id="tl"></div>`;
-    const pintar = () => { const q = $('#q').value.toLowerCase(); $('#tl').innerHTML = temas().filter(t => !q || [t.tema, t.id, t.sector, t.rubro].join(' ').toLowerCase().indexOf(q) >= 0).map(t => { const e = estado(t); return `<div class="li" data-id="${h(t.id)}">${pill(e.est)}<div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}</span></div>›</div>`; }).join(''); main.querySelectorAll('[data-id]').forEach(x => x.onclick = () => { C.tema_id = x.dataset.id; ir('cargar/' + encodeURIComponent(C.tema_id)); }); };
+    const pintar = () => { const q = $('#q').value.toLowerCase(); $('#tl').innerHTML = temas().filter(t => !q || [t.tema, t.id, t.sector, t.rubro].join(' ').toLowerCase().indexOf(q) >= 0).map(t => { const e = estado(t); return `<a class="li" href="#cargar/${encodeURIComponent(sid(t.id))}">${pill(e.est)}<div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}</span></div>›</a>`; }).join('') || '<div class="li muted">Sin resultados</div>'; };
     $('#q').oninput = pintar; pintar(); setTimeout(() => $('#q').focus(), 50);
     return;
   }
   const e = estado(t);
-  main.innerHTML = `<div class="small muted"><a href="#tema/${encodeURIComponent(t.id)}">‹ ${h(t.tema)}</a></div><h1 style="margin-top:6px">Cargar renovación</h1>
+  main.innerHTML = `<div class="small muted"><a href="#tema/${encodeURIComponent(sid(t.id))}">‹ ${h(t.tema)}</a></div><h1 style="margin-top:6px">Cargar renovación</h1>
     <div class="card"><div class="row"><div class="grow"><b>${h(t.tema)}</b><div class="small muted">${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}</div></div>${pill(e.est)}<button class="btn sm ghost" id="otro">Cambiar</button></div></div>
     <div class="card"><b>1 · ¿Qué pasó?</b>
       <div class="seg" style="margin-top:10px">${['Realizado', 'Realizado sin documento', 'No realizado'].map(x => `<button type="button" data-tipo="${x}" class="${C.tipo === x ? 'on' : ''}">${x === 'Realizado' ? 'Se hizo, con documento' : x === 'Realizado sin documento' ? 'Se hizo, sin papel' : 'No se hizo'}</button>`).join('')}</div></div>
@@ -831,7 +834,7 @@ RUTAS.cargar = (main, a) => {
       const p = C.tipo === 'Realizado' ? await docPayload(C.doc, (reg.fecha || reg.anio) + ' ' + t.tema) : {};
       await encolar('guardar_registro', Object.assign({ reg: reg }, p), t.tema + ' · ' + (reg.fecha ? fmtD(reg.fecha) : reg.anio));
       CARGA = null; toast(S.online ? 'Guardado. Enviando…' : 'Guardado en el teléfono. Se envía cuando haya señal.');
-      ir('tema/' + encodeURIComponent(t.id));
+      ir('tema/' + encodeURIComponent(sid(t.id)));
     } catch (e) { toast(e.message, true); b.disabled = false; b.textContent = 'Guardar'; }
   };
 };
@@ -944,7 +947,7 @@ RUTAS.matriz = main => {
   main.innerHTML = `<h1>Cumplimiento por año</h1><div class="small muted" style="margin-bottom:10px">Hechas con documento / esperadas según la frecuencia. El año en curso cuenta hasta hoy. 2022 es informativo. Tocá ✎ para ver observaciones.</div>
     <div class="tw"><table class="t mx"><thead><tr><th>Tema</th>${Y.map(y => `<th style="text-align:center">${y}${y === 2022 ? '*' : ''}</th>`).join('')}</tr></thead><tbody>
     ${T.map(t => { const head = t.rubro !== rub ? (rub = t.rubro, `<tr><td colspan="${Y.length + 1}" style="background:var(--sea2);font-weight:800">${h(rub)}</td></tr>`) : '';
-      return head + `<tr><td><a href="#tema/${encodeURIComponent(t.id)}">${h(t.tema)}</a><div class="small muted">${h(t.frecuencia || 'sin frecuencia')}</div></td>` +
+      return head + `<tr><td><a href="#tema/${encodeURIComponent(sid(t.id))}">${h(t.tema)}</a><div class="small muted">${h(t.frecuencia || 'sin frecuencia')}</div></td>` +
         Y.map(y => { const c = anual(t, y); return `<td class="c" style="background:${y === 2022 ? 'var(--nab)' : colorPct(c.p)}">${c.esp == null ? (c.hechas ? c.hechas + ' reg.' : '–') : c.esp === 0 && !c.hechas ? 'en curso' : c.hechas + '/' + c.esp + '<br>' + pct(c.p)}${c.obs.length ? ` <span data-obs="${h(c.obs.join('\n'))}" style="cursor:pointer">✎</span>` : ''}</td>`; }).join('') + '</tr>'; }).join('')}
     <tr><td><b>Cumplimiento del año</b></td>${Y.map(y => `<td class="c"><b>${y === 2022 ? 'inform.' : pct(cumplAnio(T, y))}</b></td>`).join('')}</tr></tbody></table></div>`;
   main.querySelectorAll('[data-obs]').forEach(x => x.onclick = () => modal('Observaciones', `<div style="white-space:pre-wrap">${h(x.dataset.obs)}</div>`));
@@ -1023,7 +1026,7 @@ RUTAS.etiquetas = main => {
   const sel = new Set(LS.get('cumpl_etq', T.filter(t => t.activo !== 'No').map(t => t.id)));
   const qr = txt => { const q = qrcode(0, 'M'); q.addData(txt); q.make(); return q.createSvgTag({ cellSize: 3, margin: 2, scalable: true }); };
   const pintar = () => {
-    $('#lbl').innerHTML = T.filter(t => sel.has(t.id)).map(t => `<div class="lab">${qr(base + '#tema/' + encodeURIComponent(t.id))}<div><b>${h(t.tema)}</b><span>${h(t.sector && t.sector !== 'General' ? t.sector + ' · ' : '')}${h(t.id)}</span><br><span>Escaneá para ver el estado y cargar la renovación</span></div></div>`).join('');
+    $('#lbl').innerHTML = T.filter(t => sel.has(t.id)).map(t => `<div class="lab">${qr(base + '#tema/' + encodeURIComponent(sid(t.id)))}<div><b>${h(t.tema)}</b><span>${h(t.sector && t.sector !== 'General' ? t.sector + ' · ' : '')}${h(t.id)}</span><br><span>Escaneá para ver el estado y cargar la renovación</span></div></div>`).join('');
   };
   main.innerHTML = `<div class="noprint"><h1>Etiquetas QR</h1><div class="small muted">Elegí los temas, imprimí y pegá cada etiqueta en el equipo (tablero, grupo electrógeno, tanque…). Al escanearla se abre la ficha del tema.</div>
     <details class="card" style="margin-top:10px"><summary><b>Elegir temas (${sel.size})</b></summary><div style="margin-top:8px">${T.map(t => `<label style="display:flex;gap:8px;padding:5px 0"><input type="checkbox" data-id="${h(t.id)}" ${sel.has(t.id) ? 'checked' : ''}> ${h(t.tema)}</label>`).join('')}</div></details>
@@ -1046,7 +1049,7 @@ RUTAS.admin = (main, a) => {
       <div class="small muted" style="margin-top:8px">${av.activo && av.dias.length ? 'Salen: ' + av.dias.map(d => DS[d - 1]).join(', ') + ' a las ' + pad(av.hora) + ':00' : 'Avisos desactivados'}${av.ultimo ? ' · Último envío: ' + h(av.ultimo) : ''}</div></div>
     <h2>Temas (${D.temas.length})</h2>
     <div class="row" style="margin-bottom:8px"><a class="btn sm acc" href="#admin/tema/nuevo">+ Nuevo tema</a></div>
-    <div class="list">${temas().map(t => `<a class="li" href="#admin/tema/${encodeURIComponent(t.id)}"><span class="small muted" style="width:52px">${h(t.id)}</span><div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)} · ${h(t.frecuencia || 'sin frecuencia')} · avisa a ${h(t.avisar_a || 'administrador')}</span></div>›</a>`).join('')}</div>
+    <div class="list">${temas().map(t => `<a class="li" href="#admin/tema/${encodeURIComponent(sid(t.id))}"><span class="small muted" style="width:52px">${h(t.id)}</span><div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)} · ${h(t.frecuencia || 'sin frecuencia')} · avisa a ${h(t.avisar_a || 'administrador')}</span></div>›</a>`).join('')}</div>
     <h2>Usuarios</h2>
     <div class="list">${D.users.map(u => `<div class="li"><div class="nm"><b>${h(u.nombre)} ${u.activo === 'No' ? '<span class="pill" style="background:var(--nab);color:var(--na)">Inactivo</span>' : ''}</b><span>${h(u.mail)} · ${h(u.rol)} · clave ${h(u.clave)}${u.bloqueada ? ' · bloqueada' : ''}</span></div><button class="btn sm ghost" data-u="${h(u.mail)}">Editar</button></div>`).join('')}</div>
     <button class="btn sm sec" id="nu">+ Autorizar usuario</button>
@@ -1075,7 +1078,8 @@ RUTAS.admin = (main, a) => {
 function temaForm(main, t) {
   const nuevo = !t, v = t || { activo: 'Sí', norma_verificada: 'A verificar', exigible_desde: new Date().getFullYear(), subcarpeta_anio: '{AÑO}', aviso1: 60, aviso2: 30, aviso3: 7 };
   const rubros = [...new Set(S.data.temas.map(x => x.rubro))], users = S.data.users.filter(u => u.activo !== 'No').map(u => u.nombre);
-  const avisar = String(v.avisar_a || '').split(/[;,]/).map(s => s.trim()).filter(Boolean);
+  const avisar0 = String(v.avisar_a || '').toLowerCase().split(/[;,]/).map(s => s.trim()).filter(Boolean);
+  const avisar = users.filter(u => { const n = u.toLowerCase(), p = n.split(/\s+/)[0]; return avisar0.some(tk => tk === n || tk === p || n.indexOf(tk) === 0); });
   const campo = (k, lab, extra) => `<label class="f">${lab}</label><input class="i" data-k="${k}" value="${h(v[k])}" ${extra || ''}>`;
   main.innerHTML = `<div class="small muted"><a href="#admin">‹ Administración</a></div><h1 style="margin-top:6px">${nuevo ? 'Nuevo tema' : 'Editar tema'}</h1>
     <div class="card">
