@@ -14,7 +14,7 @@
  */
 
 // ===================== CONFIGURACIÓN =====================
-const VERSION = '2.1.0';
+const VERSION = '2.1.1';
 const CARPETA_RAIZ_ID = '1zhGKQ03UQ300YvbeFsWZ3W9Ie2YHyLOQ';   // carpeta "Cumplimiento tecnico" en Drive
 const SHEETS_ID_MANUAL = '';                                  // opcional: ID de la planilla, si instalar() no la encuentra sola
 const NOMBRE_SHEETS = 'Cumplimiento técnico - FLENI Escobar (base de datos)';
@@ -663,4 +663,34 @@ function asegurarHojaAnio_() {
     const sh = ss.insertSheet(String(y), ss.getSheets().length);
     sh.getRange(1, 1).setFormula(f.split(String(y - 1)).join(String(y)));
   } catch (e) {}
+}
+
+// ===================== HERRAMIENTA: QUITAR VÍNCULOS (se ejecuta desde el editor) =====================
+// Deja los registros sin documento vinculado para volver a vincularlos a mano desde la app.
+// - No borra ningún archivo de Drive ni ningún registro: solo vacía link, archivo y ruta.
+// - Los registros "Realizado" que pierden su documento pasan a "Realizado sin documento"
+//   (en la app aparecen con el botón "Cargar documento"; al vincular, vuelven a "Realizado").
+// - Antes de tocar nada hace una copia de la hoja Registros ("Registros respaldo AAAA-MM-DD HH.mm").
+// - SOLO_AUTOMATICOS = true: solo los registros de la carga inicial (cargado por Claude / Gestor / Sistema).
+//   false: todos, incluidos los que se cargaron a mano desde la app.
+const SOLO_AUTOMATICOS = true;
+function quitarVinculos() {
+  const ss = ss_(), sh = hoja_('Registros');
+  const copia = sh.copyTo(ss);
+  copia.setName('Registros respaldo ' + Utilities.formatDate(new Date(), ZONA, 'yyyy-MM-dd HH.mm'));
+  const auto = ['claude', 'gestor', 'sistema'];
+  let n = 0;
+  conLock_(() => {
+    leer_('Registros').forEach(r => {
+      if (!r.link && !r.archivo && !r.ruta) return;
+      if (SOLO_AUTOMATICOS && auto.indexOf(String(r.cargado_por).trim().toLowerCase()) < 0) return;
+      const c = { link: '', archivo: '', ruta: '' };
+      if (r.tipo === 'Realizado') c.tipo = 'Realizado sin documento';
+      actualizar_('Registros', 'n', r.n, c);
+      n++;
+    });
+  });
+  log_('Sistema', 'Quitó vínculos de documentos', n + ' registros' + (SOLO_AUTOMATICOS ? ' (solo carga inicial)' : ' (todos)') + ' · respaldo: ' + copia.getName());
+  Logger.log('Listo: ' + n + ' registros quedaron sin documento.\nRespaldo: hoja "' + copia.getName() + '".');
+  return n;
 }

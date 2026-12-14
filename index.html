@@ -114,6 +114,9 @@ textarea.i{min-height:80px;resize:vertical}
 .sel{background:var(--sea2);border:1.5px solid var(--sea);border-radius:10px;padding:10px 12px;margin-top:10px;display:flex;gap:10px;align-items:center}
 .toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;z-index:50;max-width:92vw;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .toast.err{background:var(--bad)}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(84px + var(--safe-b));z-index:45;background:var(--acc);color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:700}
+.upd button{background:#fff;color:var(--acc);border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer;white-space:nowrap}
+@media (min-width:900px){.upd{left:auto;right:24px;bottom:24px;max-width:420px}}
 .modal-bg{position:fixed;inset:0;background:rgba(19,36,46,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
 .modal{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + var(--safe-b))}
 @media (min-width:700px){.modal-bg{align-items:center}.modal{border-radius:18px}}
@@ -171,7 +174,7 @@ table.t td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:to
 // ============ CONFIGURACIÓN ============
 // La dirección del servidor se configura en config.js (más fácil de editar en GitHub).
 const API_URL = String(window.API_URL || '');
-const VERSION_APP = '2.1.1';
+const VERSION_APP = '2.1.2';
 const APIURL = () => (new URLSearchParams(location.search).get('api')) || localStorage.getItem('cumpl_api') || (API_URL.indexOf('http') === 0 ? API_URL : '');
 
 // ============ UTILIDADES ============
@@ -1109,6 +1112,21 @@ function temaForm(main, t) {
   };
 }
 
+// ============ AVISO DE VERSIÓN NUEVA ============
+async function avisoVersion() {
+  if (document.querySelector('.upd')) return;
+  const d = document.createElement('div'); d.className = 'upd';
+  d.innerHTML = '<div class="grow">Hay una versión nueva de la app.</div><button>Actualizar ahora</button>';
+  d.querySelector('button').onclick = async () => {
+    const n = (await DB.all()).length;
+    if (S.sync) { toast('Esperá a que termine de sincronizar.'); return; }
+    d.querySelector('button').textContent = 'Actualizando…';
+    if (n) toast('Tus ' + n + ' carga(s) sin enviar quedan guardadas.');
+    setTimeout(() => location.reload(), n ? 900 : 50);
+  };
+  document.body.appendChild(d);
+}
+
 // ============ ARRANQUE ============
 (async () => {
   S.cola = await DB.all();
@@ -1116,7 +1134,9 @@ function temaForm(main, t) {
   if (S.ses) sincronizar(true);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').then(reg => {
-      reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) toast('Hay una versión nueva de la app: cerrala y abrila de nuevo.'); }); });
+      reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if ((w.state === 'installed' || w.state === 'activated') && navigator.serviceWorker.controller) avisoVersion(); }); });
+      // el teléfono casi nunca cierra la app: busca versiones nuevas cada vez que vuelve a primer plano
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
     }).catch(() => {});
   }
 })();
