@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('cumpl_modo')==='grande')document.documentElement.classList.add('big')}catch(e){}</script>
 <style>
 :root{
   --bg:#fbfbf2; --card:#fff; --ink:#13242e; --mut:#5d6b74; --line:#e2e3d8; --sea:#bfe3ee; --sea2:#e6f4f8; --acc:#d6127e;
@@ -150,6 +151,82 @@ table.t td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:to
 .thumb img{cursor:zoom-in}
 .sel b,.li .nm b{overflow-wrap:anywhere}
 .sel .btn{flex:none}
+
+/* ===== MODO LETRA GRANDE (cada usuario lo elige; se guarda en el dispositivo) ===== */
+html.big{--mut:#26343c;--line:#8c969b;--bg:#ffffff}
+html.big body{font-size:20px;line-height:1.45}
+html.big header.top{padding-top:calc(14px + var(--safe-t));padding-bottom:14px}
+html.big header.top .t{font-size:21px;white-space:normal}
+html.big header.top .t small{font-size:16px;opacity:1}
+html.big .row>select.i{flex:1 1 100%}
+html.big header.top button{font-size:26px;min-width:48px;min-height:48px}
+html.big .syncb{font-size:16px!important;padding:8px 12px!important}
+html.big main{padding:18px 16px calc(120px + var(--safe-b))}
+html.big nav.bot{border-top:2px solid var(--ink)}
+html.big nav.bot a{font-size:16px;color:var(--ink);padding:10px 2px 9px}
+html.big nav.bot a b{font-size:28px}
+html.big nav.bot a.on{background:var(--sea2)}
+html.big nav.bot a.plus b{width:54px;height:54px;line-height:54px;font-size:32px}
+html.big .badge{font-size:14px;padding:1px 7px}
+html.big h1{font-size:28px;line-height:1.2}
+html.big h2{font-size:20px;color:var(--ink);text-transform:none;letter-spacing:0}
+html.big .card,html.big .list{border:2px solid var(--ink)}
+html.big .small{font-size:18px}
+html.big .btn{min-height:60px;font-size:20px;border-radius:14px;padding:12px 18px}
+html.big .btn.sm{min-height:52px;font-size:18px;padding:8px 14px;border-radius:12px}
+html.big .btn.sec,html.big .btn.ghost{border:2px solid var(--ink)}
+html.big .pill{font-size:16px;padding:4px 12px;border:1.5px solid currentColor}
+html.big label.f{font-size:19px;font-weight:800;margin-top:14px}
+html.big input.i,html.big select.i,html.big textarea.i{font-size:21px;min-height:60px;border:2px solid var(--ink);border-radius:12px}
+html.big .kpi{flex-wrap:wrap}
+html.big .kpi .v{font-size:56px}
+html.big .bar{height:12px}
+html.big .chip{font-size:18px;padding:10px 16px;border:2px solid var(--ink);border-radius:24px}
+html.big .estgrid{grid-template-columns:1fr}
+html.big .est{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border:2px solid currentColor}
+html.big .est b{font-size:30px;min-width:44px}
+html.big .est span{font-size:21px;font-weight:800}
+html.big .li{padding:16px 14px;gap:12px;border-bottom:2px solid var(--line);min-height:64px;font-size:22px}
+html.big .li{flex-wrap:wrap;row-gap:8px}
+html.big .li .nm{flex:1 1 100%;order:-1}
+html.big .li .nm b{-webkit-line-clamp:unset;display:block;font-size:20px}
+html.big .li .nm span{font-size:17px;color:var(--mut)}
+html.big .dias{font-size:18px;white-space:normal}
+html.big .kv{grid-template-columns:1fr;gap:2px 0;font-size:19px}
+html.big .kv>div:nth-child(odd){font-weight:800;color:var(--ink);margin-top:8px}
+html.big .yrs{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}
+html.big .yrs div{font-size:16px} html.big .yrs b{font-size:20px}
+html.big .ev{border-left-width:5px}
+html.big .thumbs{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+html.big .thumb .n{font-size:16px}
+html.big .thumb .acts button{font-size:22px;padding:10px 0}
+html.big .seg{border-width:2px} html.big .seg button{font-size:18px;padding:14px 6px}
+html.big .docopts .btn{min-height:80px;font-size:18px}
+html.big .docopts .btn b{font-size:30px}
+html.big .sel{border:2px solid var(--ink);font-size:19px}
+html.big .toast,html.big .upd{font-size:19px}
+html.big .upd button{font-size:18px;padding:12px 16px}
+html.big .modal .mh b{font-size:22px}
+html.big .modal .x{width:48px;height:48px;font-size:24px}
+html.big .crumbs{font-size:18px;gap:8px}
+html.big table.t{font-size:17px} html.big table.t th{font-size:16px}
+html.big .lab b{font-size:16px} html.big .lab span{font-size:14px}
+html.big .visor .pg{font-size:16px}
+html.big .err{font-size:19px}
+@media (min-width:900px){
+  html.big nav.side{width:260px}
+  html.big nav.side .brand{font-size:21px} html.big nav.side .brand small{font-size:15px;opacity:1}
+  html.big nav.side a{font-size:19px;padding:14px 14px;color:#fff}
+  html.big nav.side a.on{color:var(--ink)}
+  html.big header.top,html.big main{margin-left:260px}
+}
+.modolect{display:grid;gap:10px}
+.modolect button{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink);min-height:56px}
+.modolect button.on{border-color:var(--ink);background:var(--sea2)}
+.modolect i{flex:none;width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);box-sizing:border-box}
+.modolect button.on i{background:var(--ink);box-shadow:inset 0 0 0 3px #fff}
+.modolect b{display:block} .modolect span{display:block;font-size:.85em;color:var(--mut)}
+.bigswitch{display:block;margin:14px auto 0;background:none;border:2px solid var(--ink);border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;color:var(--ink);cursor:pointer;min-height:48px}
 @media print{
   header.top,nav.bot,nav.side,.noprint,.fab,.toast{display:none!important}
   main{margin:0!important;padding:0!important}
@@ -174,7 +251,16 @@ table.t td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:to
 // ============ CONFIGURACIÓN ============
 // La dirección del servidor se configura en config.js (más fácil de editar en GitHub).
 const API_URL = String(window.API_URL || '');
-const VERSION_APP = '2.2.0';
+const VERSION_APP = '2.3.0';
+// Modo de lectura: 'normal' o 'grande'. Lo elige cada persona y queda en el dispositivo.
+function modoLectura() { try { return localStorage.getItem('cumpl_modo') === 'grande' ? 'grande' : 'normal'; } catch (e) { return 'normal'; } }
+function setModoLectura(m) { try { localStorage.setItem('cumpl_modo', m); } catch (e) {} document.documentElement.classList.toggle('big', m === 'grande'); }
+function htmlModoLectura() {
+  const m = modoLectura();
+  return `<div class="modolect" role="radiogroup" aria-label="Modo de lectura">
+    <button type="button" role="radio" aria-checked="${m === 'normal'}" class="${m === 'normal' ? 'on' : ''}" data-modo="normal"><i></i><div><b>Modo normal</b><span>Como hasta ahora</span></div></button>
+    <button type="button" role="radio" aria-checked="${m === 'grande'}" class="${m === 'grande' ? 'on' : ''}" data-modo="grande"><i></i><div><b>Modo letra grande</b><span>Letra más grande, más contraste y botones grandes</span></div></button></div>`;
+}
 const APIURL = () => (new URLSearchParams(location.search).get('api')) || localStorage.getItem('cumpl_api') || (API_URL.indexOf('http') === 0 ? API_URL : '');
 
 // ============ UTILIDADES ============
@@ -628,7 +714,9 @@ function vLogin(app) {
           <button class="btn block" style="margin-top:14px">Guardar clave y entrar</button>` : ''}
         ${info ? `<p class="small" style="color:var(--ok);font-weight:600">${h(info)}</p>` : ''}
         ${err ? `<div class="err">${h(err)}</div>` : ''}
-      </form><p class="small muted" style="text-align:center">v${VERSION_APP}</p></div>`;
+      </form><button type="button" class="bigswitch" id="modo">${modoLectura() === 'grande' ? 'Aa  Volver a letra normal' : 'Aa  Ver con letra grande'}</button>
+      <p class="small muted" style="text-align:center">v${VERSION_APP}</p></div>`;
+    $('#modo').onclick = () => { setModoLectura(modoLectura() === 'grande' ? 'normal' : 'grande'); pintar(err, info); };
     const f = $('#f'), btn = f.querySelector('button');
     const q = (s, fn) => { const x = $(s); if (x) x.onclick = e => { e.preventDefault(); fn(); }; };
     q('#cambiar', () => { st.paso = 'mail'; pintar(); });
@@ -940,6 +1028,8 @@ RUTAS.mas = async main => {
       ${L.map(x => `<div class="sel" style="${x.estado === 'error' ? 'background:var(--badb);border-color:var(--bad)' : ''}"><div class="grow small"><b>${h(x.resumen)}</b><br>${x.estado === 'error' ? '⚠ ' + h(x.error) : 'Pendiente · ' + new Date(x.creado).toLocaleString('es-AR')}</div>
         ${x.estado === 'error' ? `<button class="btn sm sec" data-re="${x.id}">Reintentar</button>` : ''}<button class="btn sm ghost" data-de="${x.id}">Descartar</button></div>`).join('')}
     </div>
+    <h2>Modo de lectura</h2>
+    <div class="card">${htmlModoLectura()}<p class="small muted" style="margin:10px 0 0">Queda guardado en este teléfono o computadora.</p></div>
     <h2>Herramientas</h2>
     <div class="list">
       <a class="li" href="#qr">📷<div class="nm"><b>Escanear QR de un equipo</b></div>›</a>
@@ -953,6 +1043,7 @@ RUTAS.mas = async main => {
     <button class="btn ghost block" id="out">Cerrar sesión</button>
     <p class="small muted" style="text-align:center">App v${VERSION_APP}${S.data ? ' · servidor v' + h(S.data.version || '') : ''}</p>`;
   $('#sy').onclick = () => sincronizar(false);
+  main.querySelectorAll('[data-modo]').forEach(b => b.onclick = () => { setModoLectura(b.dataset.modo); RUTAS.mas(main); });
   main.querySelectorAll('[data-re]').forEach(b => b.onclick = async () => { const x = L.find(y => y.id === b.dataset.re); x.estado = 'pendiente'; x.error = ''; await DB.put(x); sincronizar(false); });
   main.querySelectorAll('[data-de]').forEach(b => b.onclick = async () => { if (!confirm('¿Descartar esta carga? Se pierde lo que no se envió.')) return; await DB.del(b.dataset.de); S.cola = await DB.all(); RUTAS.mas(main); pintarSync(); });
   $('#out').onclick = async () => {
