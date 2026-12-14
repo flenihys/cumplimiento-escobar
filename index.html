@@ -174,7 +174,7 @@ table.t td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:to
 // ============ CONFIGURACIÓN ============
 // La dirección del servidor se configura en config.js (más fácil de editar en GitHub).
 const API_URL = String(window.API_URL || '');
-const VERSION_APP = '2.1.5';
+const VERSION_APP = '2.2.0';
 const APIURL = () => (new URLSearchParams(location.search).get('api')) || localStorage.getItem('cumpl_api') || (API_URL.indexOf('http') === 0 ? API_URL : '');
 
 // ============ UTILIDADES ============
@@ -399,13 +399,18 @@ function docPicker(el, st, opciones) {
         <div class="thumbs">${f.map((x, i) => `<div class="thumb"><img src="${x.url}" alt=""><span class="n">${i + 1}</span><div class="acts">
           <button type="button" data-mv="${i}" data-d="-1" aria-label="Mover antes">◀</button><button type="button" data-rm="${i}" aria-label="Quitar">✕</button><button type="button" data-mv="${i}" data-d="1" aria-label="Mover después">▶</button></div></div>`).join('')}</div>` : ''}
       ${st.pdf ? `<div class="sel">📄<div class="grow"><b>${h(st.pdf.name)}</b><div class="small muted">${Math.round(st.pdf.size / 1024)} KB</div></div><button class="btn sm sec" type="button" data-act="vpdf">👁 Ver</button><button class="btn sm ghost" type="button" data-act="qpdf">Quitar</button></div>` : ''}
-      ${st.drive ? `<div class="sel">☁️<div class="grow"><b>${h(st.drive.nombre)}</b><div class="small muted">${h(st.drive.ruta || 'Cumplimiento tecnico')}</div></div><button class="btn sm sec" type="button" data-act="vdrive">👁 Ver</button><button class="btn sm ghost" type="button" data-act="qdrive">Quitar</button></div>` : ''}`;
+      ${st.drive ? `<div class="sel">☁️<div class="grow"><b>${h(st.drive.nombre)}</b><div class="small muted">${h(st.drive.ruta || 'Cumplimiento tecnico')}</div></div><button class="btn sm sec" type="button" data-act="vdrive">👁 Ver</button><button class="btn sm ghost" type="button" data-act="qdrive">Quitar</button></div>` : ''}
+      ${tieneDoc(st) && !opciones.sinNombre ? `<label class="f">${st.drive ? 'Nombre del archivo en Drive (si lo cambiás, se renombra)' : 'Nombre con el que se guarda en Drive'}</label>
+        <div class="row"><input class="i grow" data-nom value="${h(st.nombre)}" placeholder="Nombre del archivo"><span class="small muted">${h(extDe(st))}</span></div>
+        ${opciones.sugerido ? '<div class="small"><a href="#" data-act="sug">Usar nombre sugerido</a></div>' : ''}` : ''}`;
     el.querySelectorAll('input[type=file]').forEach(inp => inp.onchange = () => {
       const files = [...inp.files]; if (!files.length) return;
-      if (inp.dataset.in === 'pdf') { st.pdf = files[0]; st.fotos = []; st.drive = null; }
-      else { st.pdf = null; st.drive = null; st.fotos = (st.fotos || []).concat(files.map(b => ({ blob: b, url: URL.createObjectURL(b) }))); }
+      const habia = tieneDoc(st);
+      if (inp.dataset.in === 'pdf') { st.pdf = files[0]; st.fotos = []; st.drive = null; st.nombre = sinExt(files[0].name); }
+      else { st.pdf = null; st.drive = null; st.fotos = (st.fotos || []).concat(files.map(b => ({ blob: b, url: URL.createObjectURL(b) }))); if (!habia || !st.nombre) st.nombre = opciones.sugerido ? opciones.sugerido() : ''; }
       pintar(); if (opciones.onChange) opciones.onChange();
     });
+    const nom = el.querySelector('[data-nom]'); if (nom) nom.oninput = () => { st.nombre = nom.value; };
     el.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const i = +b.dataset.mv, j = i + +b.dataset.d; if (j < 0 || j >= st.fotos.length) return; [st.fotos[i], st.fotos[j]] = [st.fotos[j], st.fotos[i]]; pintar(); });
     el.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { st.fotos.splice(+b.dataset.rm, 1); pintar(); if (opciones.onChange) opciones.onChange(); });
     const q = (s, fn) => { const b = el.querySelector(s); if (b) b.onclick = fn; };
@@ -413,21 +418,26 @@ function docPicker(el, st, opciones) {
     q('[data-act=vdrive]', () => verDoc('file:' + st.drive.id, 'Vista previa'));
     q('[data-act=prevpdf]', async () => { const b = el.querySelector('[data-act=prevpdf]'); b.disabled = true; b.textContent = 'Armando…'; try { mostrarDoc(await fotosAPdf(st.fotos), 'Vista previa.pdf', 'Así queda el PDF'); } catch (e) { toast(e.message, true); } finally { b.disabled = false; b.textContent = '👁 Ver cómo queda el PDF'; } });
     el.querySelectorAll('.thumb img').forEach((im, i) => im.onclick = () => mostrarDoc(st.fotos[i].blob, 'Foto ' + (i + 1), 'Foto ' + (i + 1)));
+    q('[data-act=sug]', () => { st.nombre = opciones.sugerido(); const n = el.querySelector('[data-nom]'); if (n) n.value = st.nombre; return false; });
     q('[data-act=qpdf]', () => { st.pdf = null; pintar(); if (opciones.onChange) opciones.onChange(); });
     q('[data-act=qdrive]', () => { st.drive = null; pintar(); if (opciones.onChange) opciones.onChange(); });
     q('[data-act=drive]', () => {
       if (!S.online && !navigator.onLine) return toast('Para elegir de Drive hace falta conexión.', true);
-      drivePicker({ carpetaInicial: opciones.carpeta, onFile: f => { st.drive = f; st.fotos = []; st.pdf = null; pintar(); if (opciones.onChange) opciones.onChange(); } });
+      drivePicker({ carpetaInicial: opciones.carpeta, onFile: f => { st.drive = f; st.fotos = []; st.pdf = null; st.nombre = sinExt(f.nombre); pintar(); if (opciones.onChange) opciones.onChange(); } });
     });
   };
   pintar();
   return pintar;
 }
 const tieneDoc = st => (st.fotos && st.fotos.length) || st.pdf || st.drive;
+const sinExt = n => String(n || '').replace(/\.[a-z0-9]{2,5}$/i, '');
+const extDe = st => st.drive ? ((st.drive.nombre.match(/\.[a-z0-9]{2,5}$/i) || [''])[0]) : st.pdf ? ((st.pdf.name.match(/\.[a-z0-9]{2,5}$/i) || ['.pdf'])[0]) : '.pdf';
 async function docPayload(st, nombreBase) {
-  if (st.drive) return { drive_id: st.drive.id };
-  if (st.pdf) return { archivo: { nombre: st.pdf.name, mime: st.pdf.type || 'application/pdf', b64: await blobToB64(st.pdf) } };
-  if (st.fotos && st.fotos.length) { const pdf = await fotosAPdf(st.fotos); return { archivo: { nombre: (nombreBase || 'documento') + '.pdf', mime: 'application/pdf', b64: await blobToB64(pdf) } }; }
+  const nom = String(st.nombre || '').trim();
+  if (st.drive) return Object.assign({ drive_id: st.drive.id }, nom && nom !== sinExt(st.drive.nombre) ? { nombre_archivo: nom } : {});
+  const base = nom || nombreBase || 'documento';
+  if (st.pdf) return { nombre_archivo: base, archivo: { nombre: st.pdf.name, mime: st.pdf.type || 'application/pdf', b64: await blobToB64(st.pdf) } };
+  if (st.fotos && st.fotos.length) { const pdf = await fotosAPdf(st.fotos); return { nombre_archivo: base, archivo: { nombre: base + '.pdf', mime: 'application/pdf', b64: await blobToB64(pdf) } }; }
   return {};
 }
 
@@ -468,10 +478,17 @@ let PDFJS = null;
 function cargarPdfJs() {
   if (!PDFJS) PDFJS = new Promise((ok, ko) => {
     if (window.pdfjsLib) return ok(window.pdfjsLib);
-    const sc = document.createElement('script'); sc.src = 'pdfjs/pdf.min.js';
-    sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdfjs/pdf.worker.min.js'; ok(window.pdfjsLib); };
-    sc.onerror = () => { PDFJS = null; ko(new Error('No se pudo cargar el visor de PDF.')); };
-    document.head.appendChild(sc);
+    // primero la copia que viene con la app; si falta, la de internet (cdnjs)
+    const fuentes = [['pdfjs/pdf.min.js', 'pdfjs/pdf.worker.min.js'],
+      ['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js']];
+    const probar = i => {
+      if (i >= fuentes.length) { PDFJS = null; return ko(new Error('No se pudo cargar el visor de PDF.')); }
+      const sc = document.createElement('script'); sc.src = fuentes[i][0];
+      sc.onload = () => { if (!window.pdfjsLib) return probar(i + 1); window.pdfjsLib.GlobalWorkerOptions.workerSrc = fuentes[i][1]; ok(window.pdfjsLib); };
+      sc.onerror = () => { sc.remove(); probar(i + 1); };
+      document.head.appendChild(sc);
+    };
+    probar(0);
   });
   return PDFJS;
 }
@@ -506,7 +523,13 @@ function mostrarDoc(blob, nombre, titulo) {
     if (sh) sh.onclick = () => { const f = new File([blob], nombre, { type: mime }); if (navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: nombre }).catch(() => {}); else toast('Este teléfono no permite compartir este archivo.', true); };
     if (pdf) {
       const av = mb.querySelector('[data-av]'), v = mb.querySelector('[data-v]');
-      dibujarPdf(v, blob, av).catch(e => { v.innerHTML = '<div class="muted small" style="padding:10px">No se pudo mostrar la vista previa (' + h(e.message || e) + '). Probá con Abrir.</div>'; });
+      dibujarPdf(v, blob, av).catch(e => {
+        // plan B: el visor propio del navegador (anda en PC); en el celular queda el botón Abrir
+        const tactil = matchMedia('(pointer:coarse)').matches;
+        v.innerHTML = tactil ? '<div class="muted small" style="padding:10px">No se pudo mostrar la vista previa (' + h(e.message || e) + '). Tocá Abrir para verlo.</div>'
+          : '<iframe src="' + url + '" style="width:100%;height:60vh;border:0;border-radius:8px;background:#fff" title="Vista previa"></iframe>';
+        av.textContent = Math.round(blob.size / 1024) + ' KB';
+      });
     }
   });
   return cerrar;
@@ -740,7 +763,7 @@ function vincularDoc(t, r) {
     ${cambiaTipo && r.observaciones ? `<div class="small muted">Observación anterior: "${h(r.observaciones)}". Si la dejás vacía, se reemplaza.</div>` : ''}
     <button class="btn acc block" style="margin-top:14px" data-ok disabled>Guardar</button>`, (mb, cerrar) => {
     const ok = mb.querySelector('[data-ok]');
-    docPicker(mb.querySelector('[data-dp]'), st, { carpeta: t.carpeta, onChange: () => ok.disabled = !tieneDoc(st) });
+    docPicker(mb.querySelector('[data-dp]'), st, { carpeta: t.carpeta, onChange: () => ok.disabled = !tieneDoc(st), sugerido: () => ((mb.querySelector('[data-fe]').value) || r.fecha || r.anio) + ' ' + t.tema });
     ok.onclick = async () => {
       const fe = mb.querySelector('[data-fe]').value, ob = mb.querySelector('[data-ob]').value.trim();
       if (fe && fe > hoyISO()) return toast('La fecha no puede ser futura.', true);
@@ -821,7 +844,7 @@ RUTAS.cargar = (main, a) => {
   main.querySelectorAll('[data-tipo]').forEach(b => b.onclick = () => { leer(); C.tipo = b.dataset.tipo; RUTAS.cargar(main, [t.id]); });
   $('#otro').onclick = () => { leer(); C.tema_id = ''; ir('cargar'); };
   $('#sa').onchange = () => { $('#anw').classList.toggle('hidden', !$('#sa').checked); $('#fe').disabled = $('#sa').checked; };
-  if (C.tipo === 'Realizado') docPicker($('#dp'), C.doc, { carpeta: t.carpeta });
+  if (C.tipo === 'Realizado') docPicker($('#dp'), C.doc, { carpeta: t.carpeta, sugerido: () => ((($('#sa') && $('#sa').checked) ? $('#an').value : ($('#fe') && $('#fe').value)) || hoyISO()) + ' ' + t.tema });
   $('#ok').onclick = async () => {
     leer();
     const reg = { tema_id: t.id, tipo: C.tipo, resultado: C.tipo === 'No realizado' ? '' : C.resultado, proveedor: C.proveedor, certificado: C.certificado, cantidad: C.cantidad > 1 ? C.cantidad : '', observaciones: C.observaciones };
@@ -886,8 +909,8 @@ function ncForm(main, n, temaId) {
       ${soloLectura ? '' : '<div id="dpe" style="margin-top:8px"></div>'}</div>` : ''}
     ${soloLectura ? '' : '<button class="btn acc block" id="ok">Guardar</button>'}`;
   main.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => verDoc(b.dataset.ver, n ? n.id : 'Documento'));
-  if ($('#dpo')) docPicker($('#dpo'), st.origen, { sinDrive: true });
-  if ($('#dpe')) docPicker($('#dpe'), st.evid, { sinDrive: true });
+  if ($('#dpo')) docPicker($('#dpo'), st.origen, { sinDrive: true, sinNombre: true });
+  if ($('#dpe')) docPicker($('#dpe'), st.evid, { sinDrive: true, sinNombre: true });
   const ok = $('#ok'); if (!ok) return;
   ok.onclick = async () => {
     const g = s => { const x = $(s); return x ? x.value.trim() : ''; };

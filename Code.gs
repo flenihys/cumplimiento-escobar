@@ -14,7 +14,7 @@
  */
 
 // ===================== CONFIGURACIÓN =====================
-const VERSION = '2.1.5';
+const VERSION = '2.2.0';
 const CARPETA_RAIZ_ID = '1zhGKQ03UQ300YvbeFsWZ3W9Ie2YHyLOQ';   // carpeta "Cumplimiento tecnico" en Drive
 const SHEETS_ID_MANUAL = '';                                  // opcional: ID de la planilla, si instalar() no la encuentra sola
 const NOMBRE_SHEETS = 'Cumplimiento técnico - FLENI Escobar (base de datos)';
@@ -324,6 +324,15 @@ function archivoPermitido_(id) {
   return { file: file, carpeta: p };
 }
 function limpiarNombre_(s) { return String(s).replace(/[\\/:*?"<>|#%]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120); }
+// Renombra un archivo de Drive conservando su extensión.
+function renombrar_(file, nombre) {
+  const ext = (file.getName().match(/\.[a-z0-9]{2,5}$/i) || [''])[0];
+  const base = limpiarNombre_(String(nombre).replace(/\.[a-z0-9]{2,5}$/i, ''));
+  if (!base) return file.getName();
+  const nuevo = base + ext;
+  if (nuevo !== file.getName()) file.setName(nuevo);
+  return nuevo;
+}
 function subir_(archivo, ruta, nombreBase) {
   const bytes = Utilities.base64Decode(archivo.b64);
   if (bytes.length > MAX_SUBIDA_MB * 1024 * 1024) throw new Error('El archivo supera ' + MAX_SUBIDA_MB + ' MB. Subilo directo a Drive y elegilo desde la app.');
@@ -347,11 +356,14 @@ function guardarRegistro_(r) {
   let link = '', nombre = '', ruta = '';
   if (r.archivo) {
     ruta = destino_(t, anio);
-    const s = subir_(r.archivo, ruta, (reg.fecha || anio) + ' ' + t.tema);
+    const s = subir_(r.archivo, ruta, r.nombre_archivo || (reg.fecha || anio) + ' ' + t.tema);
     link = 'file:' + s.id; nombre = s.nombre;
   } else if (r.drive_id) {
     const p = archivoPermitido_(r.drive_id);
-    link = 'file:' + p.file.getId(); nombre = p.file.getName(); ruta = rutaRel_(p.carpeta);
+    const antes = p.file.getName();
+    nombre = r.nombre_archivo ? renombrar_(p.file, r.nombre_archivo) : antes;
+    if (nombre !== antes) log_(u.nombre, 'Renombró archivo', antes + ' → ' + nombre);
+    link = 'file:' + p.file.getId(); ruta = rutaRel_(p.carpeta);
   }
   return conLock_(() => {
     const n = leer_('Registros').reduce((m, x) => Math.max(m, +x.n || 0), 0) + 1;
@@ -376,11 +388,14 @@ function vincular_(r) {
   if (r.archivo) {
     const f0 = r.fecha || reg.fecha || reg.anio;
     ruta = destino_(t, String(f0).slice(0, 4));
-    const s = subir_(r.archivo, ruta, f0 + ' ' + t.tema);
+    const s = subir_(r.archivo, ruta, r.nombre_archivo || f0 + ' ' + t.tema);
     link = 'file:' + s.id; nombre = s.nombre;
   } else if (r.drive_id) {
     const p = archivoPermitido_(r.drive_id);
-    link = 'file:' + p.file.getId(); nombre = p.file.getName(); ruta = rutaRel_(p.carpeta);
+    const antes = p.file.getName();
+    nombre = r.nombre_archivo ? renombrar_(p.file, r.nombre_archivo) : antes;
+    if (nombre !== antes) log_(u.nombre, 'Renombró archivo', antes + ' → ' + nombre);
+    link = 'file:' + p.file.getId(); ruta = rutaRel_(p.carpeta);
   } else throw new Error('Elegí un archivo.');
   if (r.fecha && !fechaOk_(r.fecha)) throw new Error('Fecha inválida.');
   if (r.fecha && r.fecha > hoy_()) throw new Error('La fecha no puede ser futura.');
