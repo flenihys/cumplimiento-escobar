@@ -14,7 +14,7 @@
  */
 
 // ===================== CONFIGURACIÓN =====================
-const VERSION = '2.2.0';
+const VERSION = '3.1.0';
 const CARPETA_RAIZ_ID = '1zhGKQ03UQ300YvbeFsWZ3W9Ie2YHyLOQ';   // carpeta "Cumplimiento tecnico" en Drive
 const SHEETS_ID_MANUAL = '';                                  // opcional: ID de la planilla, si instalar() no la encuentra sola
 const NOMBRE_SHEETS = 'Cumplimiento técnico - FLENI Escobar (base de datos)';
@@ -31,12 +31,17 @@ const HOJAS = {
   Temas: ['id', 'rubro', 'tema', 'sector', 'frecuencia', 'dias', 'norma', 'norma_verificada', 'riesgo', 'responsable', 'proveedor',
           'aviso1', 'aviso2', 'aviso3', 'avisar_a', 'activo', 'exigible_desde', 'carpeta', 'subcarpeta_anio', 'carpeta_nueva', 'notas'],
   Registros: ['n', 'tema_id', 'tipo', 'fecha', 'anio', 'cantidad', 'proveedor', 'certificado', 'resultado', 'ruta', 'link', 'archivo',
-              'observaciones', 'cargado_por', 'fecha_carga'],
+              'observaciones', 'cargado_por', 'fecha_carga', 'vence_el', 'adjuntos'],
   NoConformidades: ['id', 'fecha', 'tema_id', 'hallazgo', 'origen', 'accion', 'responsable', 'compromiso', 'estado', 'cierre', 'evidencia'],
   Usuarios: ['mail', 'nombre', 'rol', 'activo', 'salt', 'hash', 'fallos', 'bloqueo_hasta'],
   Actividad: ['fecha_hora', 'usuario', 'accion', 'detalle'],
-  Config: ['clave', 'valor']
+  Config: ['clave', 'valor'],
+  Gestiones: ['id', 'tema_id', 'estado', 'fecha_prevista', 'proveedor', 'monto', 'presupuesto_link', 'presupuesto_archivo', 'nota', 'extensiones',
+              'creado_por', 'creado_el', 'cerrada_el', 'cerrada_por', 'cierre'],
+  Notas: ['id', 'tema_id', 'fecha_hora', 'usuario', 'texto'],
+  Evolucion: ['mes', 'cumplimiento', 'temas_cuentan', 'vigentes', 'por_vencer', 'vencidos', 'en_gestion', 'falta_documento', 'sin_registro', 'guardado_el']
 };
+const ROLES = ['Administrador', 'Carga', 'Consulta'];
 const FREC = { Quincenal: 15, Mensual: 30, Bimensual: 60, Trimestral: 90, Cuatrimestral: 120, Semestral: 182, Anual: 365, Bienal: 730, 'Sin vencimiento': 0 };
 const TIPOS = ['Realizado', 'Realizado sin documento', 'No realizado'];
 
@@ -52,7 +57,7 @@ function doPost(e) {
     return json_({ ok: true, data: fn(req) });
   } catch (err) {
     const m = String((err && err.message) || err);
-    return json_({ ok: false, error: m === 'SESION' ? 'Tu sesión venció. Ingresá de nuevo.' : m, sesion: m === 'SESION' });
+    return json_({ ok: false, error: m === 'SESION' ? 'Tu sesión venció. Ingresá de nuevo.' : m, sesion: m === 'SESION', codigo: (err && err.codigo) || '' });
   }
 }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -70,9 +75,16 @@ const API = {
   vincular: r => vincular_(r),
   editar_registro: r => editarRegistro_(r),
   borrar_registro: r => borrarRegistro_(r),
+  restaurar_registro: r => restaurarRegistro_(r),
   doc: r => doc_(r),
   listar: r => listar_(r),
   guardar_nc: r => guardarNC_(r),
+  guardar_gestion: r => guardarGestion_(r),
+  guardar_nota: r => guardarNota_(r),
+  borrar_nota: r => borrarNota_(r),
+  agregar_adjunto: r => agregarAdjunto_(r),
+  quitar_adjunto: r => quitarAdjunto_(r),
+  cerrar_gestion: r => cerrarGestion_(r),
   guardar_tema: r => guardarTema_(r),
   guardar_usuario: r => guardarUsuario_(r),
   reset_clave: r => resetClave_(r),
@@ -170,6 +182,8 @@ function sesion_(token, soloAdmin) {
   if (soloAdmin && u.rol !== 'Administrador') throw new Error('Solo el administrador puede hacer esto.');
   return u;
 }
+// El rol "Consulta" ve todo pero no carga ni cambia nada.
+function puedeCargar_(u) { if (u.rol === 'Consulta') throw new Error('Tu usuario es de consulta: podés ver todo, pero no cargar ni cambiar.'); return u; }
 function limpiarSesiones_() {
   const all = props_().getProperties();
   Object.keys(all).forEach(k => {
@@ -279,7 +293,11 @@ function datos_(token) {
       ? { mail: x.mail, nombre: x.nombre, rol: x.rol, activo: x.activo || 'Sí', clave: x.hash ? 'Creada' : 'Pendiente', bloqueada: (+x.bloqueo_hasta || 0) > Date.now() }
       : { nombre: x.nombre, rol: x.rol }),
     cfg: { avisos: configAvisos_(), url_app: cfg_('url_app') },
-    log: adm ? leer_('Actividad').slice(-300).reverse() : []
+    log: adm ? leer_('Actividad').slice(-300).reverse() : [],
+    borrados: adm ? borrados_() : [],
+    gestiones: leerSi_('Gestiones'),
+    notas: leerSi_('Notas'),
+    evol: leerSi_('Evolucion')
   };
 }
 
@@ -341,9 +359,33 @@ function subir_(archivo, ruta, nombreBase) {
   return { id: f.getId(), nombre: f.getName() };
 }
 
+
+// ===================== TRABAJO SIMULTÁNEO =====================
+// Cuando dos personas cargan lo mismo, el servidor (que ve todo) avisa en lugar de duplicar o pisar.
+function errorCodigo_(msg, codigo) { const e = new Error(msg); e.codigo = codigo; return e; }
+const fmtF_ = s => { s = String(s || ''); return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) + (s.length > 10 ? ' ' + s.slice(11, 16) : '') : s; };
+function nombreTema_(id) { const t = leer_('Temas').find(x => String(x.id).trim() === String(id).trim()); return t ? t.tema : id; }
+function duplicado_(regs, temaId, fecha, anio, driveId, excluirN) {
+  if (driveId) {
+    const d = regs.find(x => x.link === 'file:' + driveId && String(x.n) !== String(excluirN));
+    if (d) return 'Ese archivo de Drive ya está cargado en "' + nombreTema_(d.tema_id) + '" · ' + (d.fecha ? fmtF_(d.fecha) : d.anio) + ' (cargado por ' + (d.cargado_por || '—') + ', ' + fmtF_(d.fecha_carga) + ').';
+  }
+  if (temaId) {
+    const d = regs.find(x => String(x.tema_id).trim() === String(temaId).trim() && String(x.n) !== String(excluirN) &&
+      (fecha ? String(x.fecha).slice(0, 10) === fecha : (!x.fecha && String(x.anio) === String(anio))));
+    if (d) return 'Ya hay un registro de este tema ' + (fecha ? 'con fecha ' + fmtF_(fecha) : 'del año ' + anio) + ': ' + d.tipo + ', cargado por ' + (d.cargado_por || '—') + ' el ' + fmtF_(d.fecha_carga) + '.' + (d.tipo !== 'Realizado' ? ' Si tenés el documento, cargáselo a ese registro.' : '');
+  }
+  return '';
+}
+function ultimoDocDe_(n) {
+  const L = leer_('Actividad');
+  for (let i = L.length - 1; i >= 0; i--) if (String(L[i].detalle).indexOf('registro ' + n + ' ·') >= 0 && /documento/i.test(L[i].accion)) return L[i];
+  return null;
+}
+
 // ===================== REGISTROS =====================
 function guardarRegistro_(r) {
-  const u = sesion_(r.token), reg = r.reg || {};
+  const u = puedeCargar_(sesion_(r.token)), reg = r.reg || {};
   if (r.cid) { const prev = cache_().get('cid:' + r.cid); if (prev) return { n: +prev, repetido: true }; }
   const t = leer_('Temas').find(x => String(x.id).trim() === String(reg.tema_id).trim());
   if (!t) throw new Error('Tema inexistente.');
@@ -353,11 +395,14 @@ function guardarRegistro_(r) {
   const anio = reg.fecha ? reg.fecha.slice(0, 4) : String(+reg.anio || '');
   if (!/^\d{4}$/.test(anio)) throw new Error('Poné la fecha de ejecución o, si no la sabés, el año.');
   if (reg.tipo === 'Realizado' && !r.archivo && !r.drive_id) throw new Error('Falta el documento.');
-  let link = '', nombre = '', ruta = '';
+  if (reg.vence_el && (!fechaOk_(reg.vence_el) || reg.vence_el <= (reg.fecha || anio + '-01-01'))) throw new Error('La fecha "válido hasta" tiene que ser posterior a la de ejecución.');
+  const rechazar = msg => { log_(u.nombre, 'Rechazado por duplicado', t.id + ' · ' + (reg.fecha || anio) + ' · ' + msg); return errorCodigo_(msg, 'DUPLICADO'); };
+  if (!r.forzar) { const d = duplicado_(leer_('Registros'), t.id, reg.fecha, anio, r.drive_id); if (d) throw rechazar(d); }
+  let link = '', nombre = '', ruta = '', subido = null;
   if (r.archivo) {
     ruta = destino_(t, anio);
     const s = subir_(r.archivo, ruta, r.nombre_archivo || (reg.fecha || anio) + ' ' + t.tema);
-    link = 'file:' + s.id; nombre = s.nombre;
+    link = 'file:' + s.id; nombre = s.nombre; subido = s.id;
   } else if (r.drive_id) {
     const p = archivoPermitido_(r.drive_id);
     const antes = p.file.getName();
@@ -365,31 +410,47 @@ function guardarRegistro_(r) {
     if (nombre !== antes) log_(u.nombre, 'Renombró archivo', antes + ' → ' + nombre);
     link = 'file:' + p.file.getId(); ruta = rutaRel_(p.carpeta);
   }
+  const adj = subirExtras_(r.extras, t, ruta || destino_(t, anio), reg.fecha || anio);
   return conLock_(() => {
-    const n = leer_('Registros').reduce((m, x) => Math.max(m, +x.n || 0), 0) + 1;
+    const regs = leer_('Registros');
+    if (!r.forzar) {   // otra persona pudo haber guardado lo mismo mientras se subía el archivo
+      const d = duplicado_(regs, t.id, reg.fecha, anio, r.drive_id);
+      if (d) { if (subido) try { DriveApp.getFileById(subido).setTrashed(true); } catch (x) {} adj.forEach(a => { if (a.subido) try { DriveApp.getFileById(a.link.slice(5)).setTrashed(true); } catch (x) {} }); throw rechazar(d); }
+    }
+    const n = regs.reduce((m, x) => Math.max(m, +x.n || 0), 0) + 1;
     agregar_('Registros', {
       n: n, tema_id: t.id, tipo: reg.tipo, fecha: reg.fecha || '', anio: reg.fecha ? '' : +anio, cantidad: +reg.cantidad > 1 ? +reg.cantidad : '',
       proveedor: reg.proveedor || '', certificado: texto_(reg.certificado), resultado: reg.resultado || '', ruta: ruta, link: link, archivo: nombre,
-      observaciones: reg.observaciones || '', cargado_por: u.nombre, fecha_carga: ahora_()
+      observaciones: reg.observaciones || '', cargado_por: u.nombre, fecha_carga: ahora_(), vence_el: reg.vence_el || '', adjuntos: adj.length ? JSON.stringify(adj.map(a => ({ link: a.link, archivo: a.archivo, etiqueta: a.etiqueta }))) : ''
     });
-    log_(u.nombre, 'Cargó registro', t.id + ' · ' + (reg.fecha || anio) + ' · ' + reg.tipo + (nombre ? ' · ' + nombre : ''));
+    if (reg.tipo === 'Realizado') cerrarGestionesDe_(t.id, u.nombre, 'Se cargó el registro N° ' + n + ' (' + (reg.fecha || anio) + ')');
+    log_(u.nombre, r.forzar ? 'Cargó registro (duplicado confirmado)' : 'Cargó registro', t.id + ' · registro ' + n + ' · ' + (reg.fecha || anio) + ' · ' + reg.tipo + (nombre ? ' · ' + nombre : ''));
     if (r.cid) cache_().put('cid:' + r.cid, String(n), 21600);
     return { n: n };
   });
 }
 // Cambiar el archivo vinculado a un registro (lo puede hacer cualquier usuario).
 function vincular_(r) {
-  const u = sesion_(r.token);
+  const u = puedeCargar_(sesion_(r.token));
   if (r.cid) { const prev = cache_().get('cid:' + r.cid); if (prev) return { n: +prev, repetido: true }; }
   const reg = leer_('Registros').find(x => String(x.n) === String(r.n));
   if (!reg) throw new Error('Registro inexistente.');
   const t = leer_('Temas').find(x => String(x.id).trim() === String(reg.tema_id).trim()) || { carpeta: '', tema: reg.tema_id };
-  let link, nombre, ruta;
+  // ¿alguien le cargó otro documento a este registro desde que la persona lo abrió?
+  const cambiado = R => {
+    if (r.forzar || !('previo' in r) || String(R.link || '') === String(r.previo || '')) return '';
+    const q = ultimoDocDe_(R.n);
+    return 'Mientras tanto, ' + (q ? q.usuario + ' (' + fmtF_(q.fecha_hora) + ')' : 'otra persona') + ' le cargó un documento a este registro: ' + (R.archivo || 'otro archivo') + '. ¿Lo querés reemplazar por el tuyo?';
+  };
+  const rechazar = (msg, cod) => { log_(u.nombre, cod === 'CAMBIADO' ? 'Rechazado: documento ya cambiado' : 'Rechazado por duplicado', reg.tema_id + ' · registro ' + reg.n + ' · ' + msg); return errorCodigo_(msg, cod); };
+  let m0 = cambiado(reg); if (m0) throw rechazar(m0, 'CAMBIADO');
+  if (!r.forzar && r.drive_id) { const d = duplicado_(leer_('Registros'), '', '', '', r.drive_id, reg.n); if (d) throw rechazar(d, 'DUPLICADO'); }
+  let link, nombre, ruta, subido = null;
   if (r.archivo) {
     const f0 = r.fecha || reg.fecha || reg.anio;
     ruta = destino_(t, String(f0).slice(0, 4));
     const s = subir_(r.archivo, ruta, r.nombre_archivo || f0 + ' ' + t.tema);
-    link = 'file:' + s.id; nombre = s.nombre;
+    link = 'file:' + s.id; nombre = s.nombre; subido = s.id;
   } else if (r.drive_id) {
     const p = archivoPermitido_(r.drive_id);
     const antes = p.file.getName();
@@ -400,12 +461,17 @@ function vincular_(r) {
   if (r.fecha && !fechaOk_(r.fecha)) throw new Error('Fecha inválida.');
   if (r.fecha && r.fecha > hoy_()) throw new Error('La fecha no puede ser futura.');
   return conLock_(() => {
+    const ahora = leer_('Registros').find(x => String(x.n) === String(r.n)) || reg;
+    const m1 = cambiado(ahora);
+    if (m1) { if (subido) try { DriveApp.getFileById(subido).setTrashed(true); } catch (x) {} throw rechazar(m1, 'CAMBIADO'); }
     const cambios = { link: link, archivo: nombre, ruta: ruta };
     if (reg.tipo !== 'Realizado') cambios.tipo = 'Realizado';          // "sin documento" o "no realizado" pasan a realizado
     if (r.fecha) { cambios.fecha = r.fecha; cambios.anio = ''; }
     if ('observaciones' in r) cambios.observaciones = String(r.observaciones || '');
     actualizar_('Registros', 'n', reg.n, cambios);
-    log_(u.nombre, reg.tipo === 'Realizado' ? 'Cambió documento' : 'Cargó documento (antes: ' + reg.tipo + ')', reg.tema_id + ' · registro ' + reg.n + ' · ' + nombre);
+    cerrarGestionesDe_(reg.tema_id, u.nombre, 'Se cargó el documento del registro N° ' + reg.n);
+    log_(u.nombre, ahora.tipo === 'Realizado' && ahora.link ? 'Cambió documento' : 'Cargó documento (antes: ' + ahora.tipo + ')', reg.tema_id + ' · registro ' + reg.n + ' · ' + nombre +
+      (ahora.link ? ' · reemplaza a: ' + (ahora.archivo || ahora.link) + ' (sigue en Drive)' : '') + (r.forzar ? ' · confirmado por el usuario' : ''));
     if (r.cid) cache_().put('cid:' + r.cid, String(reg.n), 21600);
     return { n: reg.n };
   });
@@ -414,19 +480,58 @@ function editarRegistro_(r) {
   const u = sesion_(r.token, true), c = r.campos || {};
   if (c.tipo && TIPOS.indexOf(c.tipo) < 0) throw new Error('Tipo inválido.');
   if (c.fecha && !fechaOk_(c.fecha)) throw new Error('Fecha inválida.');
-  const ok = ['tipo', 'fecha', 'anio', 'cantidad', 'proveedor', 'certificado', 'resultado', 'observaciones'], o = {};
+  if (c.vence_el && !fechaOk_(c.vence_el)) throw new Error('Fecha "válido hasta" inválida.');
+  const ok = ['tipo', 'fecha', 'anio', 'cantidad', 'proveedor', 'certificado', 'resultado', 'observaciones', 'vence_el'], o = {};
   ok.forEach(k => { if (k in c) o[k] = k === 'certificado' ? texto_(c[k]) : c[k]; });
   if (o.fecha) o.anio = '';
-  return conLock_(() => { actualizar_('Registros', 'n', r.n, o); log_(u.nombre, 'Corrigió registro', String(r.n)); return true; });
+  return conLock_(() => {
+    const reg = leer_('Registros').find(x => String(x.n) === String(r.n));
+    if (!reg) throw new Error('Registro inexistente.');
+    const NOM = { tipo: 'tipo', fecha: 'fecha', anio: 'año', cantidad: 'cantidad', proveedor: 'proveedor', certificado: 'N° certificado', resultado: 'resultado', observaciones: 'observaciones', vence_el: 'válido hasta' };
+    const val = (k, v) => k === 'fecha' || k === 'vence_el' ? fmtF_(String(v || '').slice(0, 10)) || '—' : String(v == null || v === '' ? '—' : v);
+    const dif = Object.keys(o).filter(k => val(k, reg[k]) !== val(k, o[k])).map(k => NOM[k] + ': ' + val(k, reg[k]) + ' → ' + val(k, o[k]));
+    actualizar_('Registros', 'n', r.n, o);
+    log_(u.nombre, 'Corrigió registro', reg.tema_id + ' · registro ' + reg.n + ' · ' + (dif.join(' | ') || 'sin cambios'));
+    return true;
+  });
+}
+// Papelera: al borrar, la fila se mueve a la hoja "Registros borrados" y se puede restaurar.
+const HOJA_BORRADOS = 'Registros borrados';
+const COLS_BORRADOS = HOJAS.Registros.concat(['borrado_por', 'borrado_el', 'motivo']);
+function hojaBorrados_() {
+  const ss = ss_(); let sh = ss.getSheetByName(HOJA_BORRADOS);
+  if (!sh) { sh = ss.insertSheet(HOJA_BORRADOS); sh.getRange(1, 1, 1, COLS_BORRADOS.length).setValues([COLS_BORRADOS]); }
+  return sh;
 }
 function borrarRegistro_(r) {
   const u = sesion_(r.token, true);
   return conLock_(() => {
     const reg = leer_('Registros').find(x => String(x.n) === String(r.n));
     if (!reg) throw new Error('Registro inexistente.');
+    hojaBorrados_();
+    agregar_(HOJA_BORRADOS, Object.assign({}, reg, { certificado: texto_(reg.certificado), borrado_por: u.nombre, borrado_el: ahora_(), motivo: String(r.motivo || '').slice(0, 300) }));
     borrar_('Registros', 'n', reg.n);
-    log_(u.nombre, 'Borró registro', reg.tema_id + ' · ' + (reg.fecha || reg.anio) + (reg.archivo ? ' · el archivo queda en Drive: ' + reg.archivo : ''));
+    log_(u.nombre, 'Borró registro', reg.tema_id + ' · registro ' + reg.n + ' · ' + (reg.fecha || reg.anio) + ' · ' + reg.tipo + ' · lo había cargado ' + (reg.cargado_por || '—') +
+      (r.motivo ? ' · motivo: ' + r.motivo : '') + ' · queda en "' + HOJA_BORRADOS + '"' + (reg.archivo ? ' · el archivo sigue en Drive: ' + reg.archivo : ''));
     return true;
+  });
+}
+function borrados_() { try { const sh = ss_().getSheetByName(HOJA_BORRADOS); return sh ? leer_(HOJA_BORRADOS).slice(-200).reverse() : []; } catch (e) { return []; } }
+function restaurarRegistro_(r) {
+  const u = sesion_(r.token, true);
+  return conLock_(() => {
+    const L = leer_(HOJA_BORRADOS), b = L.filter(x => String(x.n) === String(r.n) && String(x.borrado_el) === String(r.borrado_el))[0];
+    if (!b) throw new Error('Ese registro ya no está en la papelera (quizás otro administrador lo restauró).');
+    const regs = leer_('Registros');
+    const n = regs.some(x => String(x.n) === String(b.n)) ? regs.reduce((m, x) => Math.max(m, +x.n || 0), 0) + 1 : b.n;
+    const fila = {}; HOJAS.Registros.forEach(k => fila[k] = b[k]); fila.n = n; fila.certificado = texto_(b.certificado);
+    agregar_('Registros', fila);
+    // sacar de la papelera exactamente esa fila
+    const sh = hojaBorrados_(), H = encab_(sh), V = sh.getRange(2, 1, Math.max(1, sh.getLastRow() - 1), H.length).getValues();
+    const cn = H.indexOf('n'), cb = H.indexOf('borrado_el');
+    for (let i = V.length - 1; i >= 0; i--) if (String(norm_(V[i][cn])) === String(b.n) && String(norm_(V[i][cb])) === String(b.borrado_el)) { sh.deleteRow(i + 2); break; }
+    log_(u.nombre, 'Restauró registro', b.tema_id + ' · registro ' + n + (String(n) !== String(b.n) ? ' (antes ' + b.n + ')' : '') + ' · ' + (b.fecha || b.anio) + ' · lo había borrado ' + b.borrado_por + ' el ' + fmtF_(b.borrado_el));
+    return { n: n };
   });
 }
 
@@ -484,7 +589,7 @@ function infoArchivo_(f, ruta) {
 
 // ===================== NO CONFORMIDADES =====================
 function guardarNC_(r) {
-  const u = sesion_(r.token), adm = u.rol === 'Administrador', n = r.nc || {};
+  const u = puedeCargar_(sesion_(r.token)), adm = u.rol === 'Administrador', n = r.nc || {};
   if (r.cid) { const prev = cache_().get('cid:' + r.cid); if (prev) return { id: prev, repetido: true }; }
   if (!n.tema_id || !n.hallazgo) throw new Error('Elegí el tema y describí el hallazgo.');
   if (n.estado === 'Cerrada' && !adm) throw new Error('El cierre lo hace el administrador.');
@@ -524,9 +629,14 @@ function guardarTema_(r) {
     if (o.frecuencia in FREC && !(+o.dias > 0 && o.frecuencia !== 'Sin vencimiento')) fila.dias = FREC[o.frecuencia];
     if (!fila.subcarpeta_anio) fila.subcarpeta_anio = '{AÑO}';
     fila.carpeta = String(o.carpeta).replace(/^\/+|\/+$/g, '');
+    let dif = [];
     if (r.nuevo) { fila.carpeta_nueva = carpeta_(fila.carpeta, false) ? 'No' : 'Sí'; carpeta_(fila.carpeta, true); agregar_('Temas', fila); }
-    else actualizar_('Temas', 'id', o.id, fila);
-    log_(u.nombre, r.nuevo ? 'Creó tema' : 'Editó tema', o.id + ' · ' + o.tema);
+    else {
+      const v = x => String(x == null || x === '' ? '—' : x);
+      dif = Object.keys(fila).filter(k => k !== 'id' && v(ex[k]) !== v(fila[k]) && !(k === 'subcarpeta_anio' && !ex[k] && fila[k] === '{AÑO}')).map(k => k + ': ' + v(ex[k]) + ' → ' + v(fila[k]));
+      actualizar_('Temas', 'id', o.id, fila);
+    }
+    log_(u.nombre, r.nuevo ? 'Creó tema' : 'Editó tema', o.id + ' · ' + o.tema + (dif.length ? ' · ' + dif.join(' | ') : ''));
     return true;
   });
 }
@@ -535,7 +645,7 @@ function guardarTema_(r) {
 function guardarUsuario_(r) {
   const u = sesion_(r.token, true), mail = String(r.mail || '').trim().toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail) || !r.nombre) throw new Error('Poné nombre y un mail válido.');
-  const rol = r.rol === 'Administrador' ? 'Administrador' : 'Carga', activo = r.activo === 'No' ? 'No' : 'Sí';
+  const rol = ROLES.indexOf(r.rol) >= 0 ? r.rol : 'Carga', activo = r.activo === 'No' ? 'No' : 'Sí';
   return conLock_(() => {
     const ex = leer_('Usuarios').find(x => String(x.mail).toLowerCase() === mail);
     if (!ex) agregar_('Usuarios', { mail: mail, nombre: r.nombre, rol: rol, activo: activo, fallos: 0 });
@@ -573,7 +683,7 @@ function estadoTema_(t, regs, hoy) {
   const last = L[0];
   if (!last) return { t: t, est: 'Sin registro' };
   const p = new Date(fechaEf_(last, hoy) + 'T12:00:00'); p.setDate(p.getDate() + +t.dias);
-  const prox = Utilities.formatDate(p, ZONA, 'yyyy-MM-dd');
+  const prox = fechaOk_(last.vence_el) ? last.vence_el : Utilities.formatDate(p, ZONA, 'yyyy-MM-dd');   // el certificado con vencimiento propio manda
   const dr = Math.round((new Date(prox + 'T12:00:00') - new Date(hoy + 'T12:00:00')) / 864e5);
   const sinDoc = last.tipo === 'Realizado sin documento';
   const est = dr < 0 ? 'Vencido' : sinDoc ? 'Falta documento' : dr <= (+t.aviso1 || 30) ? 'Por vencer' : 'Vigente';
@@ -619,7 +729,10 @@ function enviarAvisos() {
   const hoy = hoy_(), temas = leer_('Temas'), regs = leer_('Registros'), ncs = leer_('NoConformidades');
   const users = leer_('Usuarios').filter(u => u.activo !== 'No' && /@/.test(u.mail));
   const est = temas.map(t => estadoTema_(t, regs, hoy)).filter(Boolean);
-  const alerta = est.filter(e => e.est === 'Vencido' || e.est === 'Falta documento' || e.est === 'Sin registro' || (e.est === 'Por vencer' && e.dr <= (+e.t.aviso1 || 30)));
+  const G = {}; leerSi_('Gestiones').filter(g => g.estado !== 'Cerrada').forEach(g => G[String(g.tema_id).trim()] = g);
+  est.forEach(e => { e.g = G[String(e.t.id).trim()] || null; });
+  // En gestión: se pausan los avisos hasta la fecha prevista; si pasa y no se cargó nada, vuelven con la aclaración.
+  const alerta = est.filter(e => !(e.g && String(e.g.fecha_prevista) >= hoy) && (e.est === 'Vencido' || e.est === 'Falta documento' || e.est === 'Sin registro' || (e.est === 'Por vencer' && e.dr <= (+e.t.aviso1 || 30))));
   const pend = regs.filter(r => r.tipo === 'Realizado' && !r.fecha && !r.anio);
   const ncV = ncs.filter(n => n.estado !== 'Cerrada' && n.compromiso && n.compromiso < hoy);
   const url = cfg_('url_app');
@@ -634,6 +747,7 @@ function enviarAvisos() {
     L.sort((a, b) => orden[a.est] - orden[b.est] || (a.dr || 0) - (b.dr || 0));
     const col = { 'Vencido': '#b3261e', 'Falta documento': '#9a4d00', 'Por vencer': '#8a6d00', 'Sin registro': '#555' };
     const filas = L.map(e => '<tr><td style="color:' + col[e.est] + ';font-weight:700">' + e.est + '</td><td>' + e.t.tema + (e.t.sector ? ' <span style="color:#777">· ' + e.t.sector + '</span>' : '') +
+      (e.g ? '<br><span style="color:#1f5f99;font-weight:700">En gestión · la fecha prevista ' + fmtD_(String(e.g.fecha_prevista)) + ' ya pasó' + (e.g.proveedor ? ' · ' + e.g.proveedor : '') + '</span>' : '') +
       '</td><td>' + (e.prox ? fmtD_(e.prox) : '—') + '</td><td>' + (e.dr == null ? '' : e.dr < 0 ? 'hace ' + (-e.dr) + ' d' : 'en ' + e.dr + ' d') + '</td><td>' + (e.t.riesgo || '') + '</td></tr>').join('');
     const ncF = N.map(n => '<tr><td>' + n.id + '</td><td>' + (n.hallazgo || '') + '</td><td>' + (n.responsable || '') + '</td><td>' + fmtD_(n.compromiso) + '</td></tr>').join('');
     const css = 'border-collapse:collapse;font-family:Arial;font-size:13px';
@@ -649,6 +763,167 @@ function enviarAvisos() {
   setCfg_('avisos_ultimo', ahora_() + ' · ' + enviados + ' mail(s)');
   log_('Sistema', 'Envió avisos', enviados + ' mail(s)');
   return enviados;
+}
+
+
+
+// ===================== VARIOS ARCHIVOS POR REGISTRO =====================
+// Además del documento principal: informe técnico, planilla de mediciones, factura, etc.
+function subirExtras_(extras, t, ruta, base) {
+  return (extras || []).slice(0, 10).map((x, i) => {
+    const et = String(x.etiqueta || 'Archivo adicional').slice(0, 60);
+    if (x.archivo) { const s = subir_(x.archivo, ruta, x.nombre_archivo || base + ' ' + t.tema + ' - ' + et); return { link: 'file:' + s.id, archivo: s.nombre, etiqueta: et, subido: true }; }
+    if (x.drive_id) { const p = archivoPermitido_(x.drive_id); return { link: 'file:' + p.file.getId(), archivo: p.file.getName(), etiqueta: et }; }
+    return null;
+  }).filter(Boolean);
+}
+const adjDe_ = reg => { try { return JSON.parse(reg.adjuntos || '[]'); } catch (e) { return []; } };
+function agregarAdjunto_(r) {
+  const u = puedeCargar_(sesion_(r.token));
+  if (r.cid) { const prev = cache_().get('cid:' + r.cid); if (prev) return { n: +prev, repetido: true }; }
+  const reg = leer_('Registros').find(x => String(x.n) === String(r.n));
+  if (!reg) throw new Error('Registro inexistente.');
+  const t = leer_('Temas').find(x => String(x.id).trim() === String(reg.tema_id).trim()) || { carpeta: '', tema: reg.tema_id };
+  const nuevos = subirExtras_([{ archivo: r.archivo, drive_id: r.drive_id, nombre_archivo: r.nombre_archivo, etiqueta: r.etiqueta }], t, reg.ruta || destino_(t, String(reg.fecha || reg.anio).slice(0, 4)), reg.fecha || reg.anio);
+  if (!nuevos.length) throw new Error('Elegí un archivo.');
+  return conLock_(() => {
+    const ahora = leer_('Registros').find(x => String(x.n) === String(r.n)) || reg, L = adjDe_(ahora).concat(nuevos.map(a => ({ link: a.link, archivo: a.archivo, etiqueta: a.etiqueta })));
+    actualizar_('Registros', 'n', reg.n, { adjuntos: JSON.stringify(L) });
+    log_(u.nombre, 'Agregó archivo', reg.tema_id + ' · registro ' + reg.n + ' · ' + nuevos[0].etiqueta + ': ' + nuevos[0].archivo);
+    if (r.cid) cache_().put('cid:' + r.cid, String(reg.n), 21600);
+    return { n: reg.n };
+  });
+}
+function quitarAdjunto_(r) {
+  const u = sesion_(r.token, true);
+  return conLock_(() => {
+    const reg = leer_('Registros').find(x => String(x.n) === String(r.n));
+    if (!reg) throw new Error('Registro inexistente.');
+    const L = adjDe_(reg), a = L.find(x => x.link === r.link);
+    if (!a) return true;
+    actualizar_('Registros', 'n', reg.n, { adjuntos: JSON.stringify(L.filter(x => x !== a)) });
+    log_(u.nombre, 'Quitó archivo', reg.tema_id + ' · registro ' + reg.n + ' · ' + a.etiqueta + ': ' + a.archivo + ' (sigue en Drive)');
+    return true;
+  });
+}
+
+// ===================== NOTAS DEL TEMA (bitácora) =====================
+function guardarNota_(r) {
+  const u = puedeCargar_(sesion_(r.token));
+  if (r.cid) { const prev = cache_().get('cid:' + r.cid); if (prev) return { id: prev, repetido: true }; }
+  const texto = String(r.texto || '').trim().slice(0, 2000);
+  if (!texto) throw new Error('Escribí la nota.');
+  if (!leer_('Temas').some(x => String(x.id).trim() === String(r.tema_id).trim())) throw new Error('Tema inexistente.');
+  hojaSi_('Notas');
+  return conLock_(() => {
+    const id = 'N-' + Utilities.getUuid().slice(0, 8);
+    agregar_('Notas', { id: id, tema_id: String(r.tema_id).trim(), fecha_hora: r.cuando && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(r.cuando) ? r.cuando : ahora_(), usuario: u.nombre, texto: texto });
+    if (r.cid) cache_().put('cid:' + r.cid, id, 21600);
+    return { id: id };
+  });
+}
+function borrarNota_(r) {
+  const u = sesion_(r.token);
+  return conLock_(() => {
+    const n = leerSi_('Notas').find(x => x.id === r.id);
+    if (!n) return true;
+    if (u.rol !== 'Administrador' && n.usuario !== u.nombre) throw new Error('Solo quien escribió la nota o el administrador la pueden borrar.');
+    borrar_('Notas', 'id', n.id);
+    log_(u.nombre, 'Borró nota', n.tema_id + ' · ' + n.fecha_hora + ' · ' + n.usuario + ': ' + String(n.texto).slice(0, 120));
+    return true;
+  });
+}
+
+// ===================== EN GESTIÓN =====================
+// Algo vencido (o por vencer) que ya se está resolviendo: presupuesto, proveedor y fecha prevista.
+// Sigue contando como vencido; los avisos se pausan hasta la fecha prevista; se cierra solo al cargar el registro.
+function leerSi_(n) { try { return ss_().getSheetByName(n) ? leer_(n) : []; } catch (e) { return []; } }
+function hojaSi_(n) { const ss = ss_(); let sh = ss.getSheetByName(n); if (!sh) { sh = ss.insertSheet(n); sh.getRange(1, 1, 1, HOJAS[n].length).setValues([HOJAS[n]]); } return sh; }
+function cerrarGestionesDe_(temaId, quien, motivo) {
+  leerSi_('Gestiones').filter(g => g.estado !== 'Cerrada' && String(g.tema_id).trim() === String(temaId).trim()).forEach(g => {
+    actualizar_('Gestiones', 'id', g.id, { estado: 'Cerrada', cerrada_el: ahora_(), cerrada_por: quien, cierre: motivo });
+    log_(quien, 'Cerró gestión', g.id + ' · ' + temaId + ' · ' + motivo);
+  });
+}
+function guardarGestion_(r) {
+  const u = puedeCargar_(sesion_(r.token)), g = r.g || {};
+  if (r.cid) { const prev = cache_().get('cid:' + r.cid); if (prev) return { id: prev, repetido: true }; }
+  const t = leer_('Temas').find(x => String(x.id).trim() === String(g.tema_id).trim());
+  if (!t) throw new Error('Tema inexistente.');
+  if (!fechaOk_(g.fecha_prevista)) throw new Error('Poné la fecha prevista de ejecución.');
+  let link = '', archivo = '';
+  if (r.archivo) { const s = subir_(r.archivo, t.carpeta + '/Presupuestos', r.nombre_archivo || 'Presupuesto ' + (g.proveedor || '') + ' ' + hoy_()); link = 'file:' + s.id; archivo = s.nombre; }
+  else if (r.drive_id) { const p = archivoPermitido_(r.drive_id); link = 'file:' + p.file.getId(); archivo = p.file.getName(); }
+  hojaSi_('Gestiones');
+  return conLock_(() => {
+    const L = leer_('Gestiones'), ex = g.id ? L.find(x => x.id === g.id) : L.find(x => x.estado !== 'Cerrada' && String(x.tema_id).trim() === String(t.id).trim());
+    if (ex && ex.estado === 'Cerrada') throw new Error('Esa gestión ya se cerró.');
+    const datos = { fecha_prevista: g.fecha_prevista, proveedor: texto_(g.proveedor), monto: texto_(g.monto), nota: String(g.nota || '') };
+    if (link) { datos.presupuesto_link = link; datos.presupuesto_archivo = archivo; }
+    let id;
+    if (!ex) {
+      id = 'G-' + String(L.reduce((m, x) => Math.max(m, +String(x.id).replace(/\D/g, '') || 0), 0) + 1).padStart(3, '0');
+      agregar_('Gestiones', Object.assign({ id: id, tema_id: t.id, estado: 'En gestión', extensiones: '', creado_por: u.nombre, creado_el: ahora_() }, datos));
+      log_(u.nombre, 'Puso en gestión', id + ' · ' + t.id + ' · ' + t.tema + ' · fecha prevista ' + fmtF_(g.fecha_prevista) + (g.proveedor ? ' · ' + g.proveedor : '') + (archivo ? ' · presupuesto: ' + archivo : ''));
+    } else {
+      id = ex.id;
+      const antes = String(ex.fecha_prevista).slice(0, 10);
+      if (antes !== g.fecha_prevista) {
+        const mot = String(g.motivo || '').trim();
+        if (!mot) throw new Error('Contá por qué cambia la fecha prevista (por ejemplo: demora en la orden de compra).');
+        datos.extensiones = (ex.extensiones ? ex.extensiones + '\n' : '') + fmtF_(hoy_()) + ' · ' + u.nombre + ': ' + fmtF_(antes) + ' → ' + fmtF_(g.fecha_prevista) + ' · ' + mot;
+      }
+      const v = x => String(x == null || x === '' ? '—' : x);
+      const dif = ['fecha_prevista', 'proveedor', 'monto', 'nota', 'presupuesto_archivo'].filter(k => k in datos && v(String(ex[k]).slice(0, k === 'fecha_prevista' ? 10 : 9999)) !== v(datos[k])).map(k => k + ': ' + v(k === 'fecha_prevista' ? fmtF_(String(ex[k]).slice(0, 10)) : ex[k]) + ' → ' + v(k === 'fecha_prevista' ? fmtF_(datos[k]) : datos[k]));
+      actualizar_('Gestiones', 'id', id, datos);
+      log_(u.nombre, antes !== g.fecha_prevista ? 'Extendió gestión' : 'Editó gestión', id + ' · ' + t.id + ' · ' + (dif.join(' | ') || 'sin cambios') + (antes !== g.fecha_prevista ? ' · motivo: ' + g.motivo : ''));
+    }
+    if (r.cid) cache_().put('cid:' + r.cid, id, 21600);
+    return { id: id };
+  });
+}
+function cerrarGestion_(r) {
+  const u = puedeCargar_(sesion_(r.token));
+  const mot = String(r.motivo || '').trim();
+  if (!mot) throw new Error('Contá por qué se cierra sin cargar el documento.');
+  return conLock_(() => {
+    const g = leerSi_('Gestiones').find(x => x.id === r.id);
+    if (!g) throw new Error('Gestión inexistente.');
+    if (g.estado === 'Cerrada') return true;
+    actualizar_('Gestiones', 'id', g.id, { estado: 'Cerrada', cerrada_el: ahora_(), cerrada_por: u.nombre, cierre: mot });
+    log_(u.nombre, 'Cerró gestión', g.id + ' · ' + g.tema_id + ' · sin documento · ' + mot);
+    return true;
+  });
+}
+
+// ===================== RESPALDO MENSUAL Y EVOLUCIÓN =====================
+const RESPALDOS_A_GUARDAR = 12;
+function instalarRespaldo_() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'respaldoMensual').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('respaldoMensual').timeBased().onMonthDay(1).atHour(4).inTimezone(ZONA).create();
+}
+// El día 1: guarda el cumplimiento del mes que terminó y copia la planilla en "Respaldos" (quedan los últimos 12).
+function respaldoMensual() {
+  const hoy = hoy_(), d = new Date(hoy.slice(0, 7) + '-01T12:00:00'); d.setDate(0);
+  const fin = Utilities.formatDate(d, ZONA, 'yyyy-MM-dd'), mes = fin.slice(0, 7);
+  try { guardarEvolucion_(mes, fin); } catch (e) { log_('Sistema', 'Error al guardar evolución', String(e.message || e)); }
+  try {
+    const dest = carpeta_('Respaldos', true), nombre = 'Respaldo ' + mes + ' · ' + ss_().getName();
+    DriveApp.getFileById(ss_().getId()).makeCopy(nombre, dest);
+    const L = []; const it = dest.getFiles(); while (it.hasNext()) L.push(it.next());
+    L.filter(f => /^Respaldo \d{4}-\d{2}/.test(f.getName())).sort((a, b) => b.getName().localeCompare(a.getName())).slice(RESPALDOS_A_GUARDAR).forEach(f => f.setTrashed(true));
+    log_('Sistema', 'Respaldo mensual', nombre);
+  } catch (e) { log_('Sistema', 'Error en el respaldo mensual', String(e.message || e)); }
+}
+function guardarEvolucion_(mes, fin) {
+  hojaSi_('Evolucion');
+  if (leer_('Evolucion').some(x => String(x.mes).slice(0, 7) === mes)) return;
+  const regs = leer_('Registros').filter(r => r.fecha ? String(r.fecha).slice(0, 10) <= fin : +r.anio && +r.anio <= +fin.slice(0, 4));
+  const gs = leerSi_('Gestiones'), E = leer_('Temas').map(t => estadoTema_(t, regs, fin)).filter(Boolean);
+  const c = k => E.filter(e => e.est === k).length, cuentan = E.filter(e => ['Vigente', 'Por vencer', 'Vencido', 'Falta documento', 'Sin registro'].indexOf(e.est) >= 0).length;
+  const enG = E.filter(e => e.est === 'Vencido' && gs.some(g => String(g.tema_id).trim() === String(e.t.id).trim() && String(g.creado_el).slice(0, 10) <= fin && (g.estado !== 'Cerrada' || String(g.cerrada_el).slice(0, 10) > fin))).length;
+  agregar_('Evolucion', { mes: "'" + mes, cumplimiento: cuentan ? Math.round((c('Vigente') + c('Por vencer')) / cuentan * 1000) / 10 : '', temas_cuentan: cuentan,
+    vigentes: c('Vigente'), por_vencer: c('Por vencer'), vencidos: c('Vencido'), en_gestion: enG, falta_documento: c('Falta documento'), sin_registro: c('Sin registro'), guardado_el: ahora_() });
 }
 
 // ===================== INSTALACIÓN (se ejecuta desde el editor) =====================
@@ -676,6 +951,7 @@ function instalar() {
   informe.push('Carpeta raíz: ' + raiz_().getName());
   carpeta_(CARPETA_NC, true);
   asegurarHojaAnio_();
+  instalarRespaldo_(); informe.push('Respaldo mensual: el día 1 de cada mes (se guardan los últimos ' + RESPALDOS_A_GUARDAR + ')');
   const c = instalarAvisos();
   informe.push('Avisos: ' + (c.dias.length ? c.dias.map(d => DIAS_SEM[d]).join(', ') + ' a las ' + c.hora + ' h' : 'desactivados'));
   log_('Sistema', 'Instaló servidor v' + VERSION, '');

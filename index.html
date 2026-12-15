@@ -309,6 +309,69 @@ html.big .pdia{width:58px} html.big .pdia b{font-size:22px} html.big .pdia span{
 .updbox{background:#fff;border-radius:18px;padding:24px 20px;max-width:420px;width:100%;text-align:center}
 .updbox .logo{margin:0 auto 12px;background:var(--acc)}
 .updbox h1{margin:0 0 8px}
+.li.usado{background:#f4f6ef}
+.yausado{display:block;color:var(--warn);font-weight:800;font-size:12.5px;margin-top:2px}
+html.big .yausado{font-size:17px}
+
+/* ===== HOY + EN GESTIÓN ===== */
+.hoycnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.hoycnt a{border-radius:12px;padding:8px 10px;text-decoration:none;border:1.5px solid}
+.hoycnt b{display:block;font-size:26px;line-height:1.1} .hoycnt span{font-size:12px;font-weight:800}
+.hoycnt .v{background:var(--badb);border-color:var(--bad);color:#6e120c} .hoycnt .g{background:var(--defb);border-color:var(--def);color:#17466f} .hoycnt .p{background:var(--warnb);border-color:var(--warn);color:#5c4400}
+.hoyit{background:#fff;border:1px solid var(--line);border-left:5px solid var(--bad);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.hoyit.g{border-left-color:var(--def)} .hoyit.p{border-left-color:#c99a00}
+.hoyh{display:block;text-decoration:none} .hoyh b{display:block} .hoyh span{font-size:12.5px;color:var(--mut)}
+.hoyg{margin-top:6px;background:var(--defb);border:1px solid var(--def);border-radius:10px;padding:6px 10px;color:#17466f;font-size:12.5px;font-weight:700}
+.gcard{border-color:var(--def);background:#f5f9fe}
+@media (min-width:900px){.hoyits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+html.big .hoycnt b{font-size:32px} html.big .hoycnt span{font-size:16px} html.big .hoyh span,html.big .hoyg{font-size:17px}
+
+/* ===== EVOLUCIÓN + INSPECCIÓN ===== */
+.evobars{display:flex;gap:6px;align-items:flex-end;height:300px;box-sizing:border-box;padding:14px 10px 10px}
+.evobars .eb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;min-width:0}
+.evobars i{display:block;width:70%;border-radius:5px 5px 0 0;min-height:2px}
+.evobars .evv{font-weight:800;font-size:12px} .evobars .ec{font-size:10px;color:var(--mut);text-align:center;line-height:1.1} .evobars .em{font-size:12px;color:var(--mut)}
+.inspw{display:flex;flex-direction:column;gap:16px}
+.inspdoc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+table.insp td{vertical-align:top} table.insp tr.rub td{background:var(--sea2);font-weight:800}
+@media (min-width:1100px){.inspw{flex-direction:row;align-items:flex-start}.inspctl{width:340px;flex:none;position:sticky;top:calc(var(--hdr,56px) + 14px)}.inspdoc{flex:1;min-width:0}}
+html.big .evobars .evv{font-size:15px} html.big .evobars .em{font-size:15px}
+
+/* ===== NOTAS, ADJUNTOS, BUSCADOR ===== */
+.nota{border-top:1px solid var(--line);padding:8px 0}
+.notas .row+.nota,.notas .nota:first-child{border-top:0}
+.nota.pq{color:var(--acc)}
+.adjs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.adj{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff}
+.adj .lnk{border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:6px 8px;display:inline-flex;align-items:center;gap:4px;text-align:left;color:var(--ink)}
+.adj .lnk small{font-weight:400;color:var(--mut);margin-left:4px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adj .x2{border:0;background:none;cursor:pointer;padding:6px 8px;color:var(--mut)}
+html.big .adj .lnk{font-size:16px} html.big .nota{font-size:19px}
+
+/* ===== ÍCONOS ===== */
+.ico{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.icw{display:contents}
+nav.bot a b .ico{width:24px;height:24px;vertical-align:middle}
+nav.bot a.plus b .ico{width:26px;height:26px;vertical-align:-6px;stroke-width:2.6}
+.docopts .btn b .ico{width:26px;height:26px}
+nav.side a .ico{width:20px;height:20px;opacity:.9}
+.busb{color:#fff;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px}
+.busb .ico{width:22px;height:22px} .busb:hover{background:rgba(255,255,255,.1)}
+html.big .busb{width:48px;height:48px} html.big .busb .ico{width:26px;height:26px}
+html.big nav.bot a b .ico{width:30px;height:30px}
+
+/* ===== GUÍA ===== */
+.gsec{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.gsec summary{display:flex;align-items:center;gap:8px;padding:14px 16px;font-weight:800;font-size:17px;cursor:pointer;list-style:none}
+.gsec summary::-webkit-details-marker{display:none}
+.gsec summary::after{content:'›';transform:rotate(90deg);font-size:20px;color:var(--mut)} .gsec[open] summary::after{transform:rotate(-90deg)}
+.gchip{font-size:12px;font-weight:800;background:var(--sea2);border-radius:10px;padding:2px 9px}
+.gbody{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px}
+.gpaso{display:flex;gap:10px;align-items:flex-start} .gpaso>span{flex:none;width:26px;height:26px;border-radius:13px;background:var(--acc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.gpaso div div{color:var(--mut)}
+.gbox{background:#f6f7f1;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.gnew{display:block;text-decoration:none;border-color:var(--sea);background:var(--sea2)}
+html.big .gsec summary{font-size:21px} html.big .gpaso>span{width:32px;height:32px;font-size:16px}
 @media print{
   header.top,nav.bot,nav.side,.noprint,.fab,.toast{display:none!important}
   main{margin:0!important;padding:0!important}
@@ -319,6 +382,7 @@ html.big .pdia{width:58px} html.big .pdia b{font-size:22px} html.big .pdia span{
   .tw{max-height:none;overflow:visible}
   table.t th{position:static}
   .plan-cel{display:none!important} .pgrid.plan-pc{display:block!important} .plan-top{display:none!important}
+  .inspdoc{border:0;padding:0} .inspw{display:block} table.insp a{color:#1f5f99} .evobars{break-inside:avoid}
 }
 </style>
 </head>
@@ -334,7 +398,7 @@ html.big .pdia{width:58px} html.big .pdia b{font-size:22px} html.big .pdia span{
 // ============ CONFIGURACIÓN ============
 // La dirección del servidor se configura en config.js (más fácil de editar en GitHub).
 const API_URL = String(window.API_URL || '');
-const VERSION_APP = '2.6.0';
+const VERSION_APP = '3.1.1';
 // Modo de lectura: 'normal' o 'grande'. Lo elige cada persona y queda en el dispositivo.
 function modoLectura() { try { return localStorage.getItem('cumpl_modo') === 'grande' ? 'grande' : 'normal'; } catch (e) { return 'normal'; } }
 function setModoLectura(m) { try { localStorage.setItem('cumpl_modo', m); } catch (e) {} document.documentElement.classList.toggle('big', m === 'grande'); }
@@ -414,7 +478,7 @@ async function api(accion, p) {
   catch (e) { const er = new Error('Sin conexión con el servidor.'); er.red = true; throw er; }
   let j;
   try { j = await res.json(); } catch (e) { const er = new Error('El servidor no respondió bien (' + res.status + '). Probá de nuevo en un rato.'); er.red = true; throw er; }
-  if (!j.ok) { const er = new Error(j.error || 'Error'); er.sesion = j.sesion; if (j.sesion && accion !== 'datos') sesionVencida(); throw er; }
+  if (!j.ok) { const er = new Error(j.error || 'Error'); er.sesion = j.sesion; er.codigo = j.codigo || ''; if (j.sesion && accion !== 'datos') sesionVencida(); throw er; }
   return j.data;
 }
 function sesionVencida() { if (!S.ses) return; S.ses = null; LS.del('cumpl_ses'); toast('Tu sesión venció. Ingresá de nuevo.', true); render(); }
@@ -426,6 +490,7 @@ async function encolar(accion, payload, resumen) {
   sincronizar(true);
   return it;
 }
+let CONFLICTOS = [];
 async function procesarCola() {
   const L = await DB.all();
   for (const it of L) {
@@ -433,10 +498,32 @@ async function procesarCola() {
     try { await api(it.accion, it.payload); await DB.del(it.id); }
     catch (e) {
       if (e.red || e.sesion) throw e;
-      it.estado = 'error'; it.error = e.message; await DB.put(it);
+      it.estado = 'error'; it.error = e.message; it.codigo = e.codigo || ''; await DB.put(it);
+      if (it.codigo) CONFLICTOS.push(it.id);
     }
   }
   S.cola = await DB.all();
+}
+// Otra persona ya cargó lo mismo: se muestra qué pasó y se decide qué hacer con la carga propia.
+const temaDeItem = it => it.payload.reg ? it.payload.reg.tema_id : ((S.data && S.data.regs.find(r => String(r.n) === String(it.payload.n))) || {}).tema_id;
+async function decidirConflicto(it, alTerminar) {
+  const tid = temaDeItem(it), t = tid ? tema(tid) : null, reemplazo = it.codigo === 'CAMBIADO';
+  modal(reemplazo ? 'Alguien ya cargó un documento acá' : 'Esto ya estaba cargado', `<div class="small muted">${h(it.resumen || '')}</div>
+    <div class="sel" style="background:var(--warnb);border-color:var(--warn);margin-top:10px">⚠ ${h(it.error)}</div>
+    <p class="small">Tu carga quedó guardada en el teléfono sin enviar. Elegí qué hacer:</p>
+    <div class="row" style="flex-direction:column;align-items:stretch;gap:8px">
+      ${t ? `<a class="btn sec" href="#tema/${encodeURIComponent(sid(t.id))}" data-ver>Ver el tema y lo que ya está</a>` : ''}
+      <button class="btn ghost" data-des>Descartar mi carga (ya está hecho)</button>
+      <button class="btn acc" data-for>${reemplazo ? 'Reemplazar por el mío igual' : 'Guardar igual (es otro distinto)'}</button></div>`, (mb, cerrar) => {
+    const v = mb.querySelector('[data-ver]'); if (v) v.onclick = () => cerrar();
+    mb.querySelector('[data-des]').onclick = async () => { await DB.del(it.id); S.cola = await DB.all(); pintarSync(); cerrar(); toast('Descartada.'); if (alTerminar) alTerminar(); };
+    mb.querySelector('[data-for]').onclick = async () => { it.payload.forzar = true; it.estado = 'pendiente'; it.error = ''; it.codigo = ''; await DB.put(it); cerrar(); toast('Enviando…'); await sincronizar(true); if (alTerminar) alTerminar(); };
+  });
+}
+async function mostrarConflictos() {
+  if (!CONFLICTOS.length || document.querySelector('.modal-bg') || document.querySelector('.updlock')) return;
+  const id = CONFLICTOS.shift(), it = (await DB.all()).find(x => x.id === id);
+  if (it) decidirConflicto(it, mostrarConflictos);
 }
 async function sincronizar(silencioso) {
   if (S.sync || !S.ses) return;
@@ -454,6 +541,7 @@ async function sincronizar(silencioso) {
     if (!silencioso && e.red) toast('Sin señal: trabajás con los datos guardados. Lo cargado se envía solo cuando vuelva la conexión.');
   } finally {
     S.sync = false; S.cola = await DB.all(); pintarSync(); render();
+    setTimeout(mostrarConflictos, 300);
   }
 }
 function pintarSync() {
@@ -472,19 +560,36 @@ const anioReg = r => r.fecha ? +String(r.fecha).slice(0, 4) : +r.anio || null;
 const fechaEf = (r, hoy) => r.fecha ? String(r.fecha).slice(0, 10) : (r.anio + '-07-01' < hoy ? r.anio + '-07-01' : hoy);
 const sid = v => String(v == null ? '' : v).trim();
 const regsDe = id => (S.data ? S.data.regs : []).filter(r => sid(r.tema_id) === sid(id));
-function estado(t) {
-  const hoy = HOY();
+function estado(t) { return estadoEn(t); }
+// Estado de un tema a una fecha dada (para la evolución); sin fecha = hoy.
+function estadoEn(t, hoyX, regsX) {
+  const hoy = hoyX || HOY();
   if (t.activo === 'No') return { est: 'Inactivo' };
   if (String(t.frecuencia) === 'Sin vencimiento') return { est: 'Sin vencimiento' };
   if (!(+t.dias > 0)) return { est: 'Sin frecuencia' };
-  const L = regsDe(t.id).filter(r => String(r.tipo).indexOf('Realizado') === 0 && (r.fecha || r.anio));
+  const L = (regsX || regsDe(t.id)).filter(r => String(r.tipo).indexOf('Realizado') === 0 && (r.fecha || r.anio));
   L.sort((a, b) => fechaEf(b, hoy).localeCompare(fechaEf(a, hoy)) || (b.fecha ? 1 : 0) - (a.fecha ? 1 : 0) || (+b.n || 0) - (+a.n || 0));
-  const last = L[0];
-  if (!last) return { est: 'Sin registro' };
-  const prox = addDays(fechaEf(last, hoy), +t.dias), dr = diffDays(prox, hoy);
+  const last = L[0], g = hoyX ? null : gestionDe(t.id);
+  if (!last) return { est: 'Sin registro', g: g };
+  const ve = /^\d{4}-\d{2}-\d{2}/.test(String(last.vence_el || '')) ? String(last.vence_el).slice(0, 10) : '';   // el certificado con vencimiento propio manda
+  const prox = ve || addDays(fechaEf(last, hoy), +t.dias), dr = diffDays(prox, hoy);
   const est = dr < 0 ? 'Vencido' : last.tipo === 'Realizado sin documento' ? 'Falta documento' : dr <= (+t.aviso1 || 30) ? 'Por vencer' : 'Vigente';
-  return { est: est, prox: prox, dr: dr, last: last, exacta: !!last.fecha };
+  return { est: est, prox: prox, dr: dr, last: last, exacta: !!last.fecha, g: g, porCert: !!ve };
 }
+// ---- En gestión, roles y "lo mío" ----
+const gestionDe = id => ((S.data && S.data.gestiones) || []).find(g => g.estado !== 'Cerrada' && sid(g.tema_id) === sid(id)) || null;
+const puedeCargar = () => !!(S.ses && S.ses.user && S.ses.user.rol !== 'Consulta');
+function coincideU(lista, u) {
+  u = u || S.ses.user; const nom = String(u.nombre || '').toLowerCase(), mail = String(u.mail || '').toLowerCase(), pri = nom.split(/\s+/)[0];
+  return String(lista || '').toLowerCase().split(/[;,\n]/).map(x => x.trim()).filter(Boolean).some(tk => tk === mail || tk === nom || tk === pri || nom.indexOf(tk) === 0 || tk.indexOf(nom) === 0);
+}
+const esMio = t => esAdmin() || (S.ses.user.rol === 'Consulta') || coincideU(t.avisar_a);
+const ATENCION = ['Vencido', 'Falta documento', 'Sin registro'];
+function pillE(e) {
+  if (e.g && ['Vencido', 'Falta documento', 'Por vencer', 'Sin registro'].indexOf(e.est) >= 0) return `<span class="pill" style="color:var(--def);background:var(--defb);border:1px solid var(--def)">${h(e.est)} · en gestión</span>`;
+  return pill(e.est);
+}
+const textoGestion = g => 'En gestión' + (g.proveedor ? ' · ' + g.proveedor : '') + ' · fecha prevista ' + fmtD(String(g.fecha_prevista).slice(0, 10)) + (String(g.fecha_prevista).slice(0, 10) < HOY() ? ' (ya pasó)' : '');
 const CUENTAN = ['Vigente', 'Por vencer', 'Vencido', 'Falta documento', 'Sin registro'];
 function cumplHoy(temas) {
   const E = temas.map(estado), d = E.filter(e => CUENTAN.indexOf(e.est) >= 0).length;
@@ -567,8 +672,8 @@ function docPicker(el, st, opciones) {
         <button class="btn sm sec" type="button" data-act="prevpdf">👁 Ver cómo queda el PDF</button></div>
         <div class="thumbs">${f.map((x, i) => `<div class="thumb"><img src="${x.url}" alt=""><span class="n">${i + 1}</span><div class="acts">
           <button type="button" data-mv="${i}" data-d="-1" aria-label="Mover antes">◀</button><button type="button" data-rm="${i}" aria-label="Quitar">✕</button><button type="button" data-mv="${i}" data-d="1" aria-label="Mover después">▶</button></div></div>`).join('')}</div>` : ''}
-      ${st.pdf ? `<div class="sel">📄<div class="grow"><b>${h(st.pdf.name)}</b><div class="small muted">${Math.round(st.pdf.size / 1024)} KB</div></div><button class="btn sm sec" type="button" data-act="vpdf">👁 Ver</button><button class="btn sm ghost" type="button" data-act="qpdf">Quitar</button></div>` : ''}
-      ${st.drive ? `<div class="sel">☁️<div class="grow"><b>${h(st.drive.nombre)}</b><div class="small muted">${h(st.drive.ruta || 'Cumplimiento tecnico')}</div></div><button class="btn sm sec" type="button" data-act="vdrive">👁 Ver</button><button class="btn sm ghost" type="button" data-act="qdrive">Quitar</button></div>` : ''}
+      ${st.pdf ? `<div class="sel">📄<div class="grow"><b>${h(st.pdf.name)}</b><div class="small muted">${Math.round(st.pdf.size / 1024)} KB</div>${usosDeArchivo(null, st.pdf.name).length ? `<div class="yausado">⚠ Ya hay un archivo con este nombre en: ${h(usosDeArchivo(null, st.pdf.name).join(' / '))}. Revisá que no sea el mismo.</div>` : ''}</div><button class="btn sm sec" type="button" data-act="vpdf">👁 Ver</button><button class="btn sm ghost" type="button" data-act="qpdf">Quitar</button></div>` : ''}
+      ${st.drive ? `<div class="sel">☁️<div class="grow"><b>${h(st.drive.nombre)}</b><div class="small muted">${h(st.drive.ruta || 'Cumplimiento tecnico')}</div>${usosDeArchivo(st.drive.id).length ? `<div class="yausado">⚠ Este archivo ya está cargado en: ${h(usosDeArchivo(st.drive.id).join(' / '))}</div>` : ''}</div><button class="btn sm sec" type="button" data-act="vdrive">👁 Ver</button><button class="btn sm ghost" type="button" data-act="qdrive">Quitar</button></div>` : ''}
       ${tieneDoc(st) && !opciones.sinNombre ? `<label class="f">${st.drive ? 'Nombre del archivo en Drive (si lo cambiás, se renombra)' : 'Nombre con el que se guarda en Drive'}</label>
         <div class="row"><input class="i grow" data-nom value="${h(st.nombre)}" placeholder="Nombre del archivo"><span class="small muted">${h(extDe(st))}</span></div>
         ${opciones.sugerido ? '<div class="small"><a href="#" data-act="sug">Usar nombre sugerido</a></div>' : ''}` : ''}`;
@@ -666,6 +771,13 @@ function crearDock(el, wrap, E) {
   };
 }
 
+// Archivos de Drive que ya están vinculados a algún registro (para no cargar dos veces lo mismo).
+function usosDeArchivo(id, nombre) {
+  if (!S.data) return [];
+  const nom = String(nombre || '').toLowerCase();
+  return S.data.regs.filter(r => (id && r.link === 'file:' + id) || (!id && nom && String(r.archivo || '').toLowerCase() === nom))
+    .map(r => { const t = tema(r.tema_id); return (t ? t.tema : r.tema_id) + ' · ' + (r.fecha ? fmtD(r.fecha) : r.anio); });
+}
 // ============ NAVEGADOR DE DRIVE ============
 function drivePicker(o) {
   let cerrar;
@@ -685,11 +797,13 @@ function drivePicker(o) {
           (o.soloCarpeta && !q ? `<button class="btn acc block" data-elegir>Elegir esta carpeta${rutaActual ? ': ' + h(rutaActual) : ''}</button>` : '') +
           `<div class="list" style="margin-top:8px">` +
           r.carpetas.map(c => `<div class="li" data-f="${c.id}">📁<div class="nm"><b>${h(c.nombre)}</b>${c.ruta ? `<span>${h(c.ruta)}</span>` : ''}</div>›</div>`).join('') +
-          (o.soloCarpeta ? '' : (r.archivos.length ? '<div class="small muted" style="padding:8px 12px">Tocá 👁 para ver el archivo antes de elegirlo.</div>' : '') + r.archivos.map(a => `<div class="li" data-a="${a.id}">${/pdf/.test(a.mime) ? '📄' : /image/.test(a.mime) ? '🖼️' : '📎'}<div class="nm"><b>${h(a.nombre)}</b><span>${h(a.ruta ? a.ruta + ' · ' : '')}${fmtD(a.fecha)} · ${a.kb} KB</span></div><button class="btn sm ghost" type="button" data-pv="${a.id}" aria-label="Vista previa">👁</button></div>`).join('')) +
+          (o.soloCarpeta ? '' : (r.archivos.length ? '<div class="small muted" style="padding:8px 12px">Tocá 👁 para ver el archivo antes de elegirlo.</div>' : '') + r.archivos.map(a => { const u = usosDeArchivo(a.id); return `<div class="li ${u.length ? 'usado' : ''}" data-a="${a.id}">${/pdf/.test(a.mime) ? '📄' : /image/.test(a.mime) ? '🖼️' : '📎'}<div class="nm"><b>${h(a.nombre)}</b><span>${h(a.ruta ? a.ruta + ' · ' : '')}${fmtD(a.fecha)} · ${a.kb} KB</span>${u.length ? `<span class="yausado">✓ Ya cargado en: ${h(u.join(' / '))}</span>` : ''}</div><button class="btn sm ghost" type="button" data-pv="${a.id}" aria-label="Vista previa">👁</button></div>`; }).join('')) +
           (!r.carpetas.length && (o.soloCarpeta || !r.archivos.length) ? '<div class="li muted">Vacío</div>' : '') + `</div>`;
         body.querySelectorAll('[data-f]').forEach(x => x.onclick = () => abrir(x.dataset.f || null));
         body.querySelectorAll('[data-pv]').forEach(x => x.onclick = ev => { ev.stopPropagation(); verDoc('file:' + x.dataset.pv, 'Vista previa'); });
-        body.querySelectorAll('[data-a]').forEach(x => x.onclick = () => { const a = r.archivos.find(y => y.id === x.dataset.a); cerrar(); o.onFile({ id: a.id, nombre: a.nombre, ruta: a.ruta }); });
+        body.querySelectorAll('[data-a]').forEach(x => x.onclick = () => { const a = r.archivos.find(y => y.id === x.dataset.a), u = usosDeArchivo(a.id);
+          if (u.length && !confirm('Este archivo ya está cargado en:\n' + u.join('\n') + '\n\n¿Usarlo igual?')) return;
+          cerrar(); o.onFile({ id: a.id, nombre: a.nombre, ruta: a.ruta }); });
         const el = body.querySelector('[data-elegir]'); if (el) el.onclick = () => { cerrar(); o.onFolder(rutaActual); };
       } catch (e) { body.innerHTML = `<div class="err">${h(e.message)}</div>`; }
     };
@@ -778,6 +892,48 @@ async function verDoc(ref, titulo) {
   });
 }
 
+
+// ============ ÍCONOS (línea, se ven igual en todos los teléfonos) ============
+const ICO = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  alert: '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.01"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  grid: '<rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M8.5 3v3M15.5 3v3M9 14h1M14 14h1M9 17h1"/>',
+  cal: '<rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M8.5 3v3M15.5 3v3"/>',
+  folders: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 11h18"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  print: '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+  tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  clip: '<path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/>',
+  pencil: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+  cloud: '<path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.7 3.7 0 0 1 17.5 18z"/>',
+  wrench: '<path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-2 2-1.3-1.3a4 4 0 0 1-5-5L4 17.4 6.6 20l8.7-8.7"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+  zap: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3"/>'
+};
+const ic = (n, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n] || ''}</svg>`;
+// Los textos con emoji (botones, menús) se cambian por íconos de línea al mostrarse.
+const EMO = { '🏠': 'home', '📋': 'list', '➕': 'plus', '⚠️': 'alert', '⚠': 'alert', '☰': 'menu', '🗓️': 'grid', '📅': 'cal', '🗂️': 'folders', '📁': 'folder', '🖨️': 'print', '📷': 'camera',
+  '🏷️': 'tag', '⚙️': 'gear', '📄': 'doc', '👁': 'eye', '📎': 'clip', '✎': 'pencil', '🖼️': 'image', '☁️': 'cloud', '🔧': 'wrench', '🔍': 'search', '⚡': 'zap' };
+const EMO_RE = new RegExp('(' + Object.keys(EMO).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')️?', 'g');
+function iconizar(root) {
+  if (!root || root.nodeType !== 1 && root.nodeType !== 11) return;
+  const W = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L = [];
+  while (W.nextNode()) { const n = W.currentNode; EMO_RE.lastIndex = 0; if (EMO_RE.test(n.nodeValue) && n.parentElement && !n.parentElement.closest('textarea,input,option,.inspdoc,svg,.toast')) L.push(n); }
+  L.forEach(n => { const sp = document.createElement('span'); sp.className = 'icw';
+    sp.innerHTML = h(n.nodeValue).replace(EMO_RE, m => ic(EMO[m.replace('️', '')] || EMO[m])).replace(/(<\/svg>)\s+/g, '$1&nbsp;');
+    n.parentNode.replaceChild(sp, n); });
+}
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) iconizar(n); else if (n.nodeType === 3 && n.parentElement) iconizar(n.parentElement); }))).observe(document.documentElement, { childList: true, subtree: true });
+
 // ============ RUTEO ============
 const RUTAS = {};
 function ruta() { const s = decodeURIComponent(location.hash.slice(1) || 'inicio'); const [v, ...a] = s.split('/'); return { v: v, a: a }; }
@@ -788,8 +944,8 @@ function shell(vista) {
   const nvenc = S.data ? temas().map(estado).filter(e => e.est === 'Vencido').length : 0;
   const ncv = S.data ? S.data.ncs.filter(n => n.estado !== 'Cerrada' && n.compromiso && n.compromiso < HOY()).length : 0;
   const on = v => vista === v ? 'on' : '';
-  const side = [['inicio', '🏠', 'Inicio'], ['temas', '📋', 'Temas'], ['cargar', '➕', 'Cargar documentos'], ['nc', '⚠️', 'No conformidades'],
-    ['matriz', '🗓️', 'Matriz por año'], ['plan', '📅', 'Plan 12 meses'], ['informe', '🖨️', 'Informe gerencia'], ['qr', '📷', 'Escanear QR'], ['etiquetas', '🏷️', 'Etiquetas QR']]
+  const side = [['inicio', '🏠', 'Hoy'], ['buscar', '🔍', 'Buscar'], ['temas', '📋', 'Temas']].concat(puedeCargar() ? [['cargar', '➕', 'Cargar documentos']] : []).concat([['nc', '⚠️', 'No conformidades'],
+    ['matriz', '🗓️', 'Matriz por año'], ['plan', '📅', 'Plan 12 meses'], ['inspeccion', '🗂️', 'Carpeta para inspección'], ['informe', '🖨️', 'Informe gerencia'], ['qr', '📷', 'Escanear QR'], ['etiquetas', '🏷️', 'Etiquetas QR'], ['ayuda', '📋', 'Guía de uso']])
     .concat(esAdmin() ? [['admin', '⚙️', 'Administración']] : []).concat([['mas', '☰', 'Más']]);
   return `
   <nav class="side">
@@ -799,15 +955,16 @@ function shell(vista) {
   </nav>
   <header class="top">
     <div class="t">Cumplimiento técnico<small>FLENI Escobar${S.data ? ' · datos de ' + new Date(S.data.t || Date.now()).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''}</small></div>
+    <a href="#buscar" class="busb" aria-label="Buscar" title="Buscar">${ic('search')}</a>
     <button id="syncb" class="syncb" title="Sincronizar"></button>
   </header>
   <main><div class="wrap" id="main"></div></main>
   <nav class="bot">
-    <a href="#inicio" class="${on('inicio')}"><b>🏠</b>Inicio</a>
+    <a href="#inicio" class="${on('inicio')}"><b>🏠</b>Hoy</a>
     <a href="#temas" class="${on('temas') || on('tema')}"><b>📋</b>Temas${nvenc ? `<span class="badge">${nvenc}</span>` : ''}</a>
-    <a href="#cargar" class="plus ${on('cargar')}"><b>+</b>Cargar</a>
+    ${puedeCargar() ? `<a href="#cargar" class="plus ${on('cargar')}"><b>+</b>Cargar</a>` : `<a href="#plan" class="${on('plan')}"><b>📅</b>Plan</a>`}
     <a href="#nc" class="${on('nc')}"><b>⚠️</b>NC${ncv ? `<span class="badge">${ncv}</span>` : ''}</a>
-    <a href="#mas" class="${['mas', 'matriz', 'plan', 'informe', 'admin', 'qr', 'etiquetas'].indexOf(vista) >= 0 ? 'on' : ''}"><b>☰</b>Más</a>
+    <a href="#mas" class="${['mas', 'matriz', 'plan', 'informe', 'inspeccion', 'admin', 'qr', 'etiquetas', 'ayuda'].indexOf(vista) >= 0 ? 'on' : ''}"><b>☰</b>Más</a>
   </nav>`;
 }
 function render() {
@@ -883,21 +1040,39 @@ RUTAS.inicio = main => {
   const urg = E.filter(x => ['Vencido', 'Falta documento', 'Por vencer'].indexOf(x.e.est) >= 0).sort((a, b) => EST[a.e.est][2] - EST[b.e.est][2] || (a.e.dr || 0) - (b.e.dr || 0));
   const ncv = S.data.ncs.filter(n => n.estado !== 'Cerrada' && n.compromiso && n.compromiso < hoy);
   const err = S.cola.filter(x => x.estado === 'error');
+  const M = E.filter(x => esMio(x.t)), todos = esAdmin() || S.ses.user.rol === 'Consulta';
+  const venc = M.filter(x => ATENCION.indexOf(x.e.est) >= 0 && !x.e.g).sort((a, b) => (a.e.dr || 0) - (b.e.dr || 0));
+  const enG = M.filter(x => x.e.g && x.e.est !== 'Vigente');
+  const prox30 = M.filter(x => !x.e.g && x.e.dr != null && x.e.dr >= 0 && x.e.dr <= 30 && x.e.est !== 'Falta documento').sort((a, b) => a.e.dr - b.e.dr);
+  const misNC = S.data.ncs.filter(n => n.estado !== 'Cerrada' && (todos ? (n.compromiso && n.compromiso < hoy) : coincideU(n.responsable)));
+  const pc = puedeCargar();
+  const itemHoy = (x, tipo) => { const t = x.t, e = x.e, tid = encodeURIComponent(sid(t.id));
+    return `<div class="hoyit ${tipo}"><a class="hoyh" href="#tema/${tid}"><b>${h(t.tema)}</b><span>${e.est === 'Sin registro' ? 'Sin ningún registro' : e.dr < 0 ? 'Venció hace ' + (-e.dr) + ' días' : e.est === 'Falta documento' ? 'Falta el documento' : 'Vence el ' + fmtD(e.prox) + ' (en ' + e.dr + ' d)'}${t.frecuencia ? ' · ' + h(t.frecuencia) : ''}${t.proveedor ? ' · ' + h(t.proveedor) : ''}</span></a>
+      ${e.g ? `<div class="hoyg">${h(textoGestion(e.g))}</div>` : ''}
+      ${pc ? `<div class="row" style="margin-top:8px">${e.g ? `<a class="btn sm sec grow" href="#tema/${tid}">Ver gestión</a>` : `<button class="btn sm sec grow" data-gest="${h(sid(t.id))}">Poner en gestión</button>`}<a class="btn sm acc grow" href="#cargar/${tid}">Cargar documento</a></div>` : ''}</div>`; };
   main.innerHTML = `
-    <h1>Hola, ${h(S.ses.user.nombre)}</h1>
+    <h1 style="margin-bottom:2px">Hola, ${h(S.ses.user.nombre)}</h1>
+    <div class="small muted" style="margin-bottom:12px">${todos ? 'Todo lo que necesita atención' : 'Lo tuyo para hoy · temas donde figurás en "Avisar a"'}</div>
+    ${LS.get('cumpl_guia_vista', 0) ? '' : '<a class="card gnew" href="#ayuda"><b>¿Primera vez en la app?</b> Mirá la guía de uso: 3 minutos, según tu rol. ›</a>'}
+    <div class="hoycnt"><a href="#hoy-v" class="v"><b>${venc.length}</b><span>para atender</span></a><a href="#hoy-g" class="g"><b>${enG.length}</b><span>en gestión</span></a><a href="#hoy-p" class="p"><b>${prox30.length}</b><span>en 30 días</span></a></div>
+    ${venc.length ? `<h2 id="hoy-v">Vencido o sin documento</h2>${venc.map(x => itemHoy(x, 'v')).join('')}` : ''}
+    ${enG.length ? `<h2 id="hoy-g">En gestión</h2>${enG.map(x => itemHoy(x, 'g')).join('')}` : ''}
+    ${prox30.length ? `<h2 id="hoy-p">Próximos 30 días</h2>${prox30.map(x => itemHoy(x, 'p')).join('')}` : ''}
+    ${!venc.length && !enG.length && !prox30.length ? '<div class="card">Nada pendiente para vos en los próximos 30 días 🎉</div>' : ''}
+    ${misNC.length ? `<h2>${todos ? 'No conformidades vencidas' : 'Tus no conformidades'}</h2><div class="list">${misNC.map(liNC).join('')}</div>` : ''}
+    <h2>Resumen general</h2>
     ${S.cola.length ? `<a class="card" href="#mas" style="display:block;text-decoration:none;border-color:var(--acc)"><b style="color:var(--acc)">${S.cola.length} carga(s) sin enviar${err.length ? ` · ${err.length} con error` : ''}</b><div class="small muted">${S.online ? 'Se están enviando…' : 'Se envían solas cuando vuelva la señal.'} Tocá para ver.</div></a>` : ''}
     <div class="card"><div class="kpi"><div class="v">${pct(hoyP)}</div><div class="grow"><b>Cumplimiento hoy</b><div class="small muted">${cnt['Vigente'] + cnt['Por vencer']} de ${CUENTAN.reduce((s, k) => s + cnt[k], 0)} temas al día</div>
       <div class="bar"><i style="width:${(hoyP || 0) * 100}%;background:${barCol(hoyP)}"></i></div></div></div>
       <div class="small muted" style="margin-top:8px">Año ${y} a la fecha: <b>${pct(anioP)}</b> · <a href="#matriz">ver por año</a></div></div>
     <div class="estgrid">${['Vencido', 'Falta documento', 'Por vencer', 'Vigente', 'Sin registro', 'Sin frecuencia'].map(k => `<a class="est" href="#temas/${encodeURIComponent(k)}" style="color:${EST[k][0]};background:${EST[k][1]}"><b>${cnt[k]}</b><span>${k}</span></a>`).join('')}</div>
-    <h2>Lo urgente</h2>
-    <div class="list">${urg.slice(0, 12).map(x => liTema(x.t, x.e)).join('') || '<div class="li muted">Nada urgente 🎉</div>'}</div>
-    ${urg.length > 12 ? `<a class="btn ghost block" href="#temas/Urgentes">Ver los ${urg.length}</a>` : ''}
-    ${ncv.length ? `<h2>No conformidades vencidas</h2><div class="list">${ncv.map(liNC).join('')}</div>` : ''}`;
+    `;
+  main.querySelectorAll('.hoycnt a').forEach(a => a.onclick = ev => { ev.preventDefault(); const d = document.getElementById(a.getAttribute('href').slice(1)); if (d) d.scrollIntoView({ behavior: 'smooth' }); });
+  main.querySelectorAll('[data-gest]').forEach(b => b.onclick = () => gestionForm(tema(b.dataset.gest)));
 };
 function liTema(t, e) {
   e = e || estado(t);
-  return `<a class="li" href="#tema/${encodeURIComponent(sid(t.id))}">${pill(e.est)}<div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}${e.prox ? ' · próx. ' + fmtD(e.prox) : ''}</span></div>
+  return `<a class="li" href="#tema/${encodeURIComponent(sid(t.id))}">${pillE(e)}<div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}${e.prox ? ' · próx. ' + fmtD(e.prox) : ''}${e.g ? ' · <b style="color:var(--def)">' + h(textoGestion(e.g)) + '</b>' : ''}</span></div>
     <div class="dias" style="color:${e.dr < 0 ? 'var(--bad)' : e.dr <= (+t.aviso1 || 30) ? 'var(--warn)' : 'var(--mut)'}">${e.dr == null ? '' : e.dr < 0 ? 'hace ' + (-e.dr) + ' d' : e.dr + ' d'}</div></a>`;
 }
 
@@ -935,26 +1110,60 @@ const evReg = r => `<div class="ev ${r.tipo === 'No realizado' ? 'nr' : r.tipo !
         ${r.observaciones ? `<div class="small">✎ ${h(r.observaciones)}</div>` : ''}
         <div class="row" style="margin-top:6px">
           ${r.link ? `<button class="btn sm sec" data-ver="${h(r.link)}">${r.link.indexOf('folder:') === 0 ? '📁 Ver archivos' : '📄 Ver'}</button>` : r.tipo !== 'No realizado' ? '<span class="small" style="color:var(--doc);font-weight:700">Sin documento</span>' : ''}
-          <button class="btn sm ${r.link ? 'ghost' : 'sec'}" data-vinc="${r.n}">${r.link ? 'Cambiar documento' : r.tipo === 'No realizado' ? '📎 Apareció: cargar documento' : '📎 Cargar documento'}</button>
+          ${!puedeCargar() ? '' : ''}<button class="btn sm ${r.link ? 'ghost' : 'sec'} ${puedeCargar() ? '' : 'hidden'}" data-vinc="${r.n}">${r.link ? 'Cambiar documento' : r.tipo === 'No realizado' ? '📎 Apareció: cargar documento' : '📎 Cargar documento'}</button>
+          ${puedeCargar() && r.link ? `<button class="btn sm ghost" data-adj="${r.n}" title="Agregar otro archivo a este registro">+ Archivo</button>` : ''}
           ${esAdmin() ? `<button class="btn sm ghost" data-edit="${r.n}">Editar</button>` : ''}
-        </div></div>`;
+        </div>${adjuntosDe(r).length ? `<div class="adjs">${adjuntosDe(r).map(a => `<span class="adj"><button class="lnk" data-ver="${h(a.link)}">${ic('clip')} ${h(a.etiqueta)}<small>${h(a.archivo)}</small></button>${esAdmin() ? `<button class="x2" data-qadj="${r.n}" data-l="${h(a.link)}" aria-label="Quitar ${h(a.etiqueta)}">✕</button>` : ''}</span>`).join('')}</div>` : ''}</div>`;
+const adjuntosDe = r => { try { return JSON.parse(r.adjuntos || '[]'); } catch (e) { return []; } };
+const ETIQUETAS = ['Informe técnico', 'Planilla de mediciones', 'Certificado de calibración', 'Fotos', 'Factura / remito', 'Otro'];
+// Agregar otro archivo a un registro que ya existe
+function agregarAdjunto(t, r) {
+  const st = { fotos: [] };
+  modal('Agregar archivo', `<div class="small muted">${h(t.tema)} · ${r.fecha ? fmtD(r.fecha) : 'año ' + h(r.anio)}</div>
+    <label class="f">¿Qué es?</label><select class="i" data-et>${ETIQUETAS.map(x => `<option>${x}</option>`).join('')}</select>
+    <div data-dp style="margin-top:10px"></div><button class="btn acc block" style="margin-top:14px" data-ok disabled>Agregar</button>`, (mb, cerrar) => {
+    const ok = mb.querySelector('[data-ok]'), et = mb.querySelector('[data-et]');
+    docPicker(mb.querySelector('[data-dp]'), st, { carpeta: t.carpeta, onChange: () => ok.disabled = !tieneDoc(st), sugerido: () => (r.fecha || r.anio) + ' ' + t.tema + ' - ' + et.value });
+    ok.onclick = async () => {
+      ok.disabled = true; ok.textContent = 'Preparando…';
+      try { const p = await docPayload(st, (r.fecha || r.anio) + ' ' + t.tema + ' - ' + et.value);
+        await encolar('agregar_adjunto', Object.assign({ n: r.n, etiqueta: et.value }, p), et.value + ' · ' + t.tema); cerrar(); toast('Listo. Se envía en segundo plano.'); }
+      catch (e) { toast(e.message, true); ok.disabled = false; ok.textContent = 'Agregar'; }
+    };
+  });
+}
+// Botones de un registro (ficha y ventana del año)
+function bindRegs(cont, t, L, antes) {
+  cont.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => verDoc(b.dataset.ver, t.tema));
+  cont.querySelectorAll('[data-vinc]').forEach(b => b.onclick = () => { if (antes) antes(); vincularDoc(t, L.find(r => String(r.n) === b.dataset.vinc)); });
+  cont.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { if (antes) antes(); editarRegistro(L.find(r => String(r.n) === b.dataset.edit)); });
+  cont.querySelectorAll('[data-adj]').forEach(b => b.onclick = () => { if (antes) antes(); agregarAdjunto(t, L.find(r => String(r.n) === b.dataset.adj)); });
+  cont.querySelectorAll('[data-qadj]').forEach(b => b.onclick = async () => {
+    if (!confirm('¿Quitar este archivo del registro? Sigue en Drive.')) return;
+    try { await api('quitar_adjunto', { n: b.dataset.qadj, link: b.dataset.l }); toast('Quitado.'); sincronizar(true); } catch (e) { toast(e.red ? 'Hace falta conexión.' : e.message, true); }
+  });
+}
 RUTAS.tema = async (main, a) => {
   const t = tema(a[0]);
   if (!t) { main.innerHTML = `<div class="card">No encontré el tema ${h(a[0])}. <a href="#temas">Volver</a></div>`; return; }
   const e = estado(t), cola = (await DB.all()).filter(x => x.accion === 'guardar_registro' && x.payload.reg.tema_id === t.id);
   const R = regsDe(t.id).slice().sort((x, y) => fechaEf(y, HOY()).localeCompare(fechaEf(x, HOY())) || (+y.n) - (+x.n));
   const ncs = S.data.ncs.filter(n => n.tema_id === t.id);
+  const notas = ((S.data.notas) || []).filter(n => sid(n.tema_id) === sid(t.id)).sort((a, b) => String(b.fecha_hora).localeCompare(String(a.fecha_hora)));
+  const notasCola = (await DB.all()).filter(x => x.accion === 'guardar_nota' && sid(x.payload.tema_id) === sid(t.id));
   main.innerHTML = `
     <div class="small muted"><a href="#temas">‹ Temas</a> · ${h(t.id)} · ${h(t.rubro)}</div>
     <h1 style="margin-top:6px">${h(t.tema)}</h1>
     <div class="card">
-      <div class="row">${pill(e.est)}<span class="grow small"><b>${h(textoDias(e))}</b>${e.prox ? ' · próxima ' + fmtD(e.prox) : ''}</span></div>
+      <div class="row">${pillE(e)}<span class="grow small"><b>${h(textoDias(e))}</b>${e.prox ? ' · próxima ' + fmtD(e.prox) : ''}${e.porCert ? ' (según el certificado)' : ''}</span></div>
       ${e.last ? `<div class="small muted" style="margin-top:6px">Última: ${e.exacta ? fmtD(e.last.fecha) : 'año ' + h(e.last.anio) + ' (sin fecha exacta)'}</div>` : ''}
       <div class="row" style="margin-top:12px">
-        <a class="btn acc grow" href="#cargar/${encodeURIComponent(sid(t.id))}">➕ Cargar documentos</a>
+        ${puedeCargar() ? `<a class="btn acc grow" href="#cargar/${encodeURIComponent(sid(t.id))}">➕ Cargar documentos</a>` : ''}
+        ${puedeCargar() && !e.g && ['Vencido', 'Falta documento', 'Por vencer', 'Sin registro'].indexOf(e.est) >= 0 ? '<button class="btn sec grow" id="pgest">🔧 Poner en gestión</button>' : ''}
         ${e.last && e.last.link ? `<button class="btn sec grow" data-ver="${h(e.last.link)}">📄 Último documento</button>` : ''}
       </div>
     </div>
+    ${e.g ? htmlGestion(t, e.g) : ''}
     <h2>Cumplimiento por año</h2>
     <div class="yrs">${AÑOS().map(y => { const c = anual(t, y); return `<button type="button" data-anio="${y}" style="background:${y === 2022 ? 'var(--nab)' : colorPct(c.p)}" aria-label="Ver ${y}"><span>${y}</span><b>${c.esp == null ? (c.hechas || '–') : pct(c.p)}</b><span class="small">${c.esp == null ? '' : c.hechas + '/' + c.esp}${c.obs.length ? ' ✎' : ''}</span></button>`; }).join('')}</div>
     <div class="small muted" style="margin-top:6px">Tocá un año para ver sus documentos o cargar uno.</div>
@@ -963,8 +1172,14 @@ RUTAS.tema = async (main, a) => {
       ${cola.map(x => `<div class="ev pq"><div class="d">${x.payload.reg.fecha ? fmtD(x.payload.reg.fecha) : x.payload.reg.anio} · ${h(x.payload.reg.tipo)}</div><div class="small" style="color:var(--acc);font-weight:700">${x.estado === 'error' ? '⚠ Error al enviar: ' + h(x.error) : '⇡ Pendiente de envío'}</div></div>`).join('')}
       ${R.map(evReg).join('') || (cola.length ? '' : '<div class="muted">Sin registros todavía.</div>')}
     </div>
+    <h2>Notas</h2>
+    <div class="card notas">
+      ${puedeCargar() ? `<div class="row" style="align-items:flex-end"><textarea class="i grow" id="nt" rows="2" placeholder="Ej.: Llamé a Matafuegos, vienen el jueves 18."></textarea><button class="btn sec" id="ntok">Agregar</button></div>` : ''}
+      ${notasCola.map(x => `<div class="nota pq"><div class="small"><b>${h(S.ses.user.nombre)}</b> · pendiente de envío</div><div>${h(x.payload.texto)}</div></div>`).join('')}
+      ${notas.map(n => `<div class="nota"><div class="small muted"><b>${h(n.usuario)}</b> · ${h(String(n.fecha_hora))}${esAdmin() || n.usuario === S.ses.user.nombre ? ` · <a href="#" data-bn="${h(n.id)}">borrar</a>` : ''}</div><div style="white-space:pre-wrap">${h(n.texto)}</div></div>`).join('') || (notasCola.length ? '' : '<div class="small muted">Todavía no hay notas. Sirven para dejar en qué quedó el tema: llamados, visitas, pedidos.</div>')}
+    </div>
     ${ncs.length ? `<h2>No conformidades</h2><div class="list">${ncs.map(liNC).join('')}</div>` : ''}
-    <div class="row noprint"><a class="btn ghost" href="#nc/nueva/${encodeURIComponent(sid(t.id))}">⚠️ Nueva no conformidad</a>${esAdmin() ? `<a class="btn ghost" href="#admin/tema/${encodeURIComponent(sid(t.id))}">Editar tema</a>` : ''}</div>
+    <div class="row noprint">${puedeCargar() ? `<a class="btn ghost" href="#nc/nueva/${encodeURIComponent(sid(t.id))}">⚠️ Nueva no conformidad</a>` : ''}${esAdmin() ? `<button class="btn ghost" id="fa" type="button">⚙️ Frecuencia y avisos</button><a class="btn ghost" href="#admin/tema/${encodeURIComponent(sid(t.id))}">Editar tema</a>` : ''}</div>
     <h2>Datos del tema</h2>
     <div class="card kv">
       <div>Sector / equipo</div><div>${h(t.sector) || '–'}</div>
@@ -977,10 +1192,18 @@ RUTAS.tema = async (main, a) => {
       <div>Carpeta</div><div class="small">${h(t.carpeta)}${t.subcarpeta_anio ? ' / ' + h(t.subcarpeta_anio) : ''}</div>
       ${t.notas ? `<div>Notas</div><div>${h(t.notas)}</div>` : ''}
     </div>`;
-  main.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => verDoc(b.dataset.ver, t.tema));
-  main.querySelectorAll('[data-vinc]').forEach(b => b.onclick = () => vincularDoc(t, R.find(r => String(r.n) === b.dataset.vinc)));
-  main.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editarRegistro(R.find(r => String(r.n) === b.dataset.edit)));
+  bindRegs(main, t, R);
+  const nok = $('#ntok'); if (nok) nok.onclick = async () => { const tx = $('#nt').value.trim(); if (!tx) return; const d = new Date();
+    await encolar('guardar_nota', { tema_id: t.id, texto: tx, cuando: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) }, 'Nota · ' + t.tema); RUTAS.tema(main, a); };
+  main.querySelectorAll('[data-bn]').forEach(b => b.onclick = async ev => { ev.preventDefault(); if (!confirm('¿Borrar esta nota?')) return;
+    try { await api('borrar_nota', { id: b.dataset.bn }); toast('Nota borrada.'); sincronizar(true); } catch (e) { toast(e.red ? 'Hace falta conexión.' : e.message, true); } });
   main.querySelectorAll('[data-anio]').forEach(b => b.onclick = () => verAnio(t, +b.dataset.anio, cola));
+  const pg = $('#pgest'); if (pg) pg.onclick = () => gestionForm(t);
+  const ge = main.querySelector('[data-gedit]'); if (ge) ge.onclick = () => gestionForm(t, e.g);
+  const ant = ((S.data.gestiones) || []).filter(g => g.estado === 'Cerrada' && sid(g.tema_id) === sid(t.id));
+  if (ant.length) main.insertAdjacentHTML('beforeend', `<h2>Gestiones anteriores</h2><div class="list">${ant.reverse().map(g => `<div class="li"><div class="nm"><b>${h(g.id)} · prevista ${fmtD(String(g.fecha_prevista).slice(0, 10))}${g.proveedor ? ' · ' + h(g.proveedor) : ''}</b><span>Cerrada ${h(g.cerrada_el)} por ${h(g.cerrada_por)} · ${h(g.cierre)}</span></div>${g.presupuesto_link ? `<button class="btn sm ghost" data-ver="${h(g.presupuesto_link)}">📄</button>` : ''}</div>`).join('')}</div>`);
+  main.querySelectorAll('.list [data-ver]').forEach(b => b.onclick = () => verDoc(b.dataset.ver, t.tema));
+  const fa = $('#fa'); if (fa) fa.onclick = () => editarFrecAvisos(t, () => { if (location.hash.indexOf('#tema/') === 0) render(); });
   main.querySelector('a.btn.acc[href^="#cargar/"]').addEventListener('click', () => { if (CARGA) delete CARGA.anioSel; });
 };
 // Documentos de un tema en un año, con opción de cargar uno para ese año.
@@ -991,16 +1214,14 @@ function verAnio(t, y, cola) {
   modal(t.tema + ' · ' + y, `<div class="row"><div class="grow"><b style="font-size:20px">${c.esp == null ? (c.hechas ? c.hechas + ' realizado(s)' : 'Sin exigencia este año') : pct(c.p)}</b>
       <div class="small muted">${c.esp == null ? (y === 2022 ? '2022 queda como antecedente, no cuenta para el %.' : '') : c.hechas + ' de ' + c.esp + ' esperado(s)' + (y === +HOY().slice(0, 4) ? ' a la fecha' : '')}</div></div></div>
     ${falta ? `<div class="sel" style="background:var(--warnb);border-color:var(--warn)">⚠ Falta${falta > 1 ? 'n' : ''} ${falta} documento${falta > 1 ? 's' : ''} de ${y}. Si lo tenés (en Drive o en papel), cargalo acá.</div>` : ''}
-    <a class="btn acc block" style="margin-top:12px" href="#cargar/${encodeURIComponent(sid(t.id))}" data-cargar>➕ Cargar documento de ${y}</a>
+    <a class="btn acc block ${puedeCargar() ? '' : 'hidden'}" style="margin-top:12px" href="#cargar/${encodeURIComponent(sid(t.id))}" data-cargar>➕ Cargar documento de ${y}</a>
     <h2>Registros de ${y}</h2>
     <div class="card" style="margin-bottom:0">
       ${pend.map(x => `<div class="ev pq"><div class="d">${x.payload.reg.fecha ? fmtD(x.payload.reg.fecha) : x.payload.reg.anio} · ${h(x.payload.reg.tipo)}</div><div class="small" style="color:var(--acc);font-weight:700">⇡ Pendiente de envío</div></div>`).join('')}
       ${L.map(evReg).join('') || (pend.length ? '' : '<div class="muted">No hay nada cargado de este año.</div>')}
     </div>`, (mb, cerrar) => {
     mb.querySelector('[data-cargar]').onclick = ev => { ev.preventDefault(); cerrar(); nuevaCarga(t.id); CARGA.anioSel = y; if (y !== +HOY().slice(0, 4)) { CARGA.fecha = ''; CARGA.anio = y; } ir('cargar/' + encodeURIComponent(sid(t.id))); };
-    mb.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => verDoc(b.dataset.ver, t.tema));
-    mb.querySelectorAll('[data-vinc]').forEach(b => b.onclick = () => { cerrar(); vincularDoc(t, L.find(r => String(r.n) === b.dataset.vinc)); });
-    mb.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { cerrar(); editarRegistro(L.find(r => String(r.n) === b.dataset.edit)); });
+    bindRegs(mb, t, L, cerrar);
   });
 }
 function vincularDoc(t, r) {
@@ -1021,7 +1242,7 @@ function vincularDoc(t, r) {
       ok.disabled = true; ok.textContent = 'Preparando…';
       try {
         const p = await docPayload(st, (fe || r.fecha || r.anio) + ' ' + t.tema);
-        const extra = { n: r.n, observaciones: ob };
+        const extra = { n: r.n, observaciones: ob, previo: r.link || '' };
         if (fe && fe !== String(r.fecha || '').slice(0, 10)) extra.fecha = fe;
         await encolar('vincular', Object.assign(extra, p), 'Documento de ' + t.tema + ' · ' + (fe ? fmtD(fe) : r.anio || fmtD(r.fecha)));
         cerrar(); toast('Listo. Se envía en segundo plano.');
@@ -1047,17 +1268,100 @@ function editarRegistro(r) {
       try { await api('editar_registro', { n: r.n, campos: c }); cerrar(); toast('Registro corregido.'); sincronizar(true); } catch (e) { toast(e.message, true); }
     };
     mb.querySelector('[data-del]').onclick = async () => {
-      if (!confirm('¿Borrar este registro? El archivo queda en Drive.')) return;
-      try { await api('borrar_registro', { n: r.n }); cerrar(); toast('Registro borrado.'); sincronizar(true); } catch (e) { toast(e.message, true); }
+      const motivo = prompt('¿Por qué lo borrás? (queda anotado; el registro va a la papelera y se puede restaurar desde Administración)', '');
+      if (motivo === null) return;
+      try { await api('borrar_registro', { n: r.n, motivo: motivo.trim() }); cerrar(); toast('Registro borrado. Está en la papelera de Administración.'); sincronizar(true); } catch (e) { toast(e.message, true); }
     };
   });
 }
 
+// Cambio rápido de frecuencia y avisos de un tema (solo administrador), desde Cargar o desde la ficha.
+function editarFrecAvisos(t, alGuardar) {
+  const users = S.data.users.filter(u => u.activo !== 'No').map(u => u.nombre);
+  const av0 = String(t.avisar_a || '').toLowerCase().split(/[;,]/).map(x => x.trim()).filter(Boolean);
+  const marcado = u => { const n = u.toLowerCase(), p = n.split(/\s+/)[0]; return av0.some(k => k === n || k === p || n.indexOf(k) === 0); };
+  const e = estado(t);
+  modal('Frecuencia y avisos', `<div class="small muted">${h(t.tema)}${t.sector ? ' · ' + h(t.sector) : ''}</div>
+    <label class="f">Frecuencia</label><select class="i" data-fr><option value="">A definir</option>${Object.keys(FREC).map(f => `<option ${t.frecuencia === f ? 'selected' : ''}>${f}</option>`).join('')}</select>
+    <div class="small" data-prev style="margin-top:6px"></div>
+    <div class="row" style="margin-top:4px">${[1, 2, 3].map(i => `<div class="grow"><label class="f">Aviso ${i}${i === 1 ? ' (días antes)' : ''}</label><input class="i" type="number" min="0" data-av="${i}" value="${h(t['aviso' + i])}"></div>`).join('')}</div>
+    <label class="f">Avisar a</label><div class="chips" data-avs style="flex-wrap:wrap">${users.map(u => `<button type="button" class="chip ${marcado(u) ? 'on' : ''}" data-n="${h(u)}">${h(u)}</button>`).join('')}</div>
+    <div class="small muted">Si no elegís a nadie, le llega al administrador. El cambio queda en el historial con el antes y el después.</div>
+    <button class="btn acc block" style="margin-top:14px" data-ok>Guardar</button>`, (mb, cerrar) => {
+    const fr = mb.querySelector('[data-fr]'), pv = mb.querySelector('[data-prev]');
+    const prev = () => { const d = FREC[fr.value];
+      pv.innerHTML = !fr.value ? 'Sin frecuencia: no cuenta para el cumplimiento ni genera avisos.' : d === 0 ? 'Sin vencimiento: no genera avisos.' :
+        e.last ? `Con el último registro (${e.exacta ? fmtD(e.last.fecha) : 'año ' + h(e.last.anio)}), la próxima fecha sería <b>${fmtD(addDays(fechaEf(e.last, HOY()), d))}</b>.` : 'Todavía no tiene registros.'; };
+    fr.onchange = prev; prev();
+    mb.querySelectorAll('[data-avs] .chip').forEach(c => c.onclick = () => c.classList.toggle('on'));
+    mb.querySelector('[data-ok]').onclick = async () => {
+      const o = Object.assign({}, t, { frecuencia: fr.value, dias: fr.value in FREC ? FREC[fr.value] : '' });
+      mb.querySelectorAll('[data-av]').forEach(i => o['aviso' + i.dataset.av] = i.value.trim());
+      o.avisar_a = [...mb.querySelectorAll('[data-avs] .chip.on')].map(c => c.dataset.n).join('; ');
+      const b = mb.querySelector('[data-ok]'); b.disabled = true; b.textContent = 'Guardando…';
+      try { await api('guardar_tema', { tema: o, nuevo: false }); cerrar(); toast('Frecuencia y avisos guardados.'); await sincronizar(true); if (alGuardar) alGuardar(); }
+      catch (er) { toast(er.red ? 'Para cambiar la frecuencia hace falta conexión.' : er.message, true); b.disabled = false; b.textContent = 'Guardar'; }
+    };
+  });
+}
+
+
+// ============ EN GESTIÓN ============
+function gestionForm(t, g) {
+  g = g || gestionDe(t.id);
+  const st = { fotos: [] }, e = estado(t), editar = !!g;
+  modal(editar ? 'Gestión ' + g.id : 'Poner en gestión', `<div class="small muted">${h(t.tema)} · ${h(e.est === 'Vencido' ? 'vencido hace ' + (-e.dr) + ' días' : e.est)}</div>
+    <div class="sel small" style="display:block;background:var(--defb);border-color:var(--def);margin-top:8px">Sigue contando como <b>${h(e.est.toLowerCase())}</b> en el cumplimiento, pero se ve que ya se está resolviendo. Los avisos por mail de este tema se pausan hasta la fecha prevista.</div>
+    <label class="f">Presupuesto ${editar && g.presupuesto_archivo ? '(ya cargado: ' + h(g.presupuesto_archivo) + '; elegí otro solo si cambia)' : '(opcional)'}</label><div data-dp></div>
+    <div class="row"><div class="grow"><label class="f">Proveedor</label><input class="i" data-pr value="${h(editar ? g.proveedor : t.proveedor || '')}"></div>
+    <div style="width:140px"><label class="f">Monto (opcional)</label><input class="i" data-mo value="${h(editar ? g.monto : '')}" placeholder="$"></div></div>
+    <label class="f">Fecha prevista de ejecución</label><input class="i" type="date" data-fp min="${hoyISO()}" value="${h(editar ? String(g.fecha_prevista).slice(0, 10) : '')}">
+    ${editar ? `<div data-motw class="hidden"><label class="f">¿Por qué cambia la fecha? (queda en el historial)</label><input class="i" data-mot placeholder="Ej.: demora en la orden de compra"></div>` : ''}
+    <label class="f">Nota</label><textarea class="i" data-no placeholder="Ej.: aprobado por Infraestructura, falta orden de compra">${h(editar ? g.nota : '')}</textarea>
+    <button class="btn acc block" style="margin-top:14px" data-ok>Guardar</button>
+    ${editar ? '<button class="btn ghost block" style="margin-top:8px" data-cerrar>Cerrar la gestión sin documento</button>' : '<div class="small muted" style="text-align:center;margin-top:8px">Cuando se cargue el documento, la gestión se cierra sola.</div>'}`, (mb, cerrar) => {
+    docPicker(mb.querySelector('[data-dp]'), st, { carpeta: t.carpeta, sugerido: () => 'Presupuesto ' + (mb.querySelector('[data-pr]').value || '') + ' ' + hoyISO() });
+    const fp = mb.querySelector('[data-fp]'), mw = mb.querySelector('[data-motw]');
+    if (mw) fp.oninput = () => mw.classList.toggle('hidden', fp.value === String(g.fecha_prevista).slice(0, 10));
+    mb.querySelector('[data-ok]').onclick = async () => {
+      const gg = { id: editar ? g.id : '', tema_id: t.id, fecha_prevista: fp.value, proveedor: mb.querySelector('[data-pr]').value.trim(), monto: mb.querySelector('[data-mo]').value.trim(), nota: mb.querySelector('[data-no]').value.trim() };
+      if (!gg.fecha_prevista) return toast('Poné la fecha prevista de ejecución.', true);
+      if (editar && gg.fecha_prevista !== String(g.fecha_prevista).slice(0, 10)) { gg.motivo = mb.querySelector('[data-mot]').value.trim(); if (!gg.motivo) return toast('Contá por qué cambia la fecha prevista.', true); }
+      const b = mb.querySelector('[data-ok]'); b.disabled = true; b.textContent = 'Guardando…';
+      try {
+        const p = tieneDoc(st) ? await docPayload(st, 'Presupuesto ' + (gg.proveedor || '') + ' ' + hoyISO()) : {};
+        await encolar('guardar_gestion', Object.assign({ g: gg }, p), 'Gestión · ' + t.tema);
+        cerrar(); toast(S.online ? 'Guardado.' : 'Guardado en el teléfono. Se envía cuando haya señal.');
+      } catch (er) { toast(er.message, true); b.disabled = false; b.textContent = 'Guardar'; }
+    };
+    const cb = mb.querySelector('[data-cerrar]');
+    if (cb) cb.onclick = async () => {
+      const mot = prompt('¿Por qué se cierra sin cargar el documento? (ej.: se canceló, se cambió de proveedor)', ''); if (!mot) return;
+      try { await api('cerrar_gestion', { id: g.id, motivo: mot }); cerrar(); toast('Gestión cerrada.'); sincronizar(true); } catch (er) { toast(er.red ? 'Para cerrar la gestión hace falta conexión.' : er.message, true); }
+    };
+  });
+}
+function htmlGestion(t, g) {
+  const venc = String(g.fecha_prevista).slice(0, 10) < HOY();
+  return `<div class="card gcard"><div class="row"><b class="grow" style="color:var(--def)">🔧 En gestión</b><span class="small muted">${h(g.id)}</span></div>
+    <div class="kv" style="margin-top:6px">
+      <div>Fecha prevista</div><div><b ${venc ? 'style="color:var(--bad)"' : ''}>${fmtD(String(g.fecha_prevista).slice(0, 10))}${venc ? ' · ya pasó' : ''}</b></div>
+      ${g.proveedor ? `<div>Proveedor</div><div>${h(g.proveedor)}</div>` : ''}${g.monto ? `<div>Monto</div><div>${h(g.monto)}</div>` : ''}
+      ${g.nota ? `<div>Nota</div><div>${h(g.nota)}</div>` : ''}
+      <div>Cargó</div><div>${h(g.creado_por)} · ${h(g.creado_el)}</div>
+      ${g.extensiones ? `<div>Cambios de fecha</div><div class="small">${String(g.extensiones).split('\n').map(h).join('<br>')}</div>` : ''}
+    </div>
+    <div class="row" style="margin-top:10px">${g.presupuesto_link ? `<button class="btn sm sec" data-ver="${h(g.presupuesto_link)}">📄 Ver presupuesto</button>` : ''}
+      ${puedeCargar() ? '<button class="btn sm ghost" data-gedit>Cambiar fecha / editar</button>' : ''}</div></div>`;
+}
+
 // ============ PANTALLA: CARGAR RENOVACIÓN ============
 let CARGA = null;
-function nuevaCarga(id) { CARGA = { tema_id: id || '', tipo: 'Realizado', doc: { fotos: [] }, fecha: hoyISO(), soloAnio: false, anio: new Date().getFullYear(), resultado: 'Conforme', proveedor: '', certificado: '', cantidad: 1, observaciones: '' }; }
+function nuevaCarga(id) { CARGA = { tema_id: id || '', tipo: 'Realizado', doc: { fotos: [] }, extras: [], fecha: hoyISO(), soloAnio: false, anio: new Date().getFullYear(), resultado: 'Conforme', proveedor: '', certificado: '', cantidad: 1, observaciones: '' }; }
 RUTAS.cargar = (main, a) => {
+  if (!puedeCargar()) { main.innerHTML = '<div class="card">Tu usuario es de <b>consulta</b>: podés ver todo, pero no cargar documentos. Si necesitás cargar, pedíselo al administrador.</div>'; return; }
   if (!CARGA || (a[0] && sid(CARGA.tema_id) !== sid(a[0]))) nuevaCarga(a[0]);
+  if (!CARGA.extras) CARGA.extras = [];
   if (a[0] && !tema(a[0])) toast('No encontré el tema ' + a[0] + ' en los datos. Tocá ⟳ para sincronizar.', true);
   const C = CARGA, t = tema(C.tema_id);
   if (!t) {
@@ -1069,15 +1373,22 @@ RUTAS.cargar = (main, a) => {
   }
   const e = estado(t);
   main.innerHTML = `<div class="cargawrap" id="cw"><div class="cform"><div class="small muted"><a href="#tema/${encodeURIComponent(sid(t.id))}">‹ ${h(t.tema)}</a></div><h1 style="margin-top:6px">Cargar documentos</h1>
-    <div class="card"><div class="row"><div class="grow"><b>${h(t.tema)}</b><div class="small muted">${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}</div></div>${pill(e.est)}<button class="btn sm ghost" id="otro">Cambiar</button></div></div>
+    <div class="card"><div class="row"><div class="grow"><b>${h(t.tema)}</b><div class="small muted">${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}</div></div>${pill(e.est)}<button class="btn sm ghost" id="otro">Cambiar</button></div>
+      <div class="row small" style="margin-top:8px"><span class="grow muted">Frecuencia: <b>${h(t.frecuencia || 'a definir')}</b> · avisos ${[t.aviso1, t.aviso2, t.aviso3].filter(x => +x).join('/') || '—'} días antes${t.avisar_a ? ' · a ' + h(t.avisar_a) : ''}</span>
+      ${esAdmin() ? '<button class="btn sm ghost" id="fa" type="button">⚙️ Cambiar</button>' : ''}</div></div>
     <div class="card"><b>1 · ¿Qué pasó?</b>
       <div class="seg" style="margin-top:10px">${['Realizado', 'Realizado sin documento', 'No realizado'].map(x => `<button type="button" data-tipo="${x}" class="${C.tipo === x ? 'on' : ''}">${x === 'Realizado' ? 'Se hizo, con documento' : x === 'Realizado sin documento' ? 'Se hizo, sin papel' : 'No se hizo'}</button>`).join('')}</div></div>
-    <div class="card ${C.tipo === 'Realizado' ? '' : 'hidden'}"><b>2 · Documento</b><div class="small muted">Sacale una foto a cada hoja del certificado, elegí el PDF o un archivo que ya esté en Drive.</div><div id="dp" style="margin-top:10px"></div></div>
+    <div class="card ${C.tipo === 'Realizado' ? '' : 'hidden'}"><b>2 · Documento</b><div class="small muted">Sacale una foto a cada hoja del certificado, elegí el PDF o un archivo que ya esté en Drive.</div><div id="dp" style="margin-top:10px"></div>
+      <div class="extras"><div class="small" style="font-weight:700;margin-top:12px">Otros archivos del mismo trabajo <span class="muted" style="font-weight:400">(opcional: informe técnico, mediciones, factura…)</span></div>
+        ${C.extras.map((x, i) => `<div class="sel">${ic('clip')}<div class="grow"><b>${h(x.etiqueta)}</b><div class="small muted">${h(x.st.pdf ? x.st.pdf.name : x.st.drive ? x.st.drive.nombre : x.st.fotos.length + ' foto(s)')}</div></div><button class="btn sm ghost" type="button" data-qx="${i}">Quitar</button></div>`).join('')}
+        <button class="btn sm sec" type="button" id="addx" style="margin-top:8px">+ Agregar otro archivo</button></div></div>
     <div class="card"><b>${C.tipo === 'Realizado' ? '3' : '2'} · Datos</b>
       ${C.anioSel ? `<div class="sel small" style="margin-top:8px">Cargando un documento de <b>${C.anioSel}</b>. Poné la fecha que figura en el documento.</div>` : ''}
       <div class="row"><div class="grow"><label class="f">Fecha de ejecución</label><input class="i" type="date" id="fe" ${C.anioSel ? `min="${C.anioSel}-01-01"` : ''} max="${C.anioSel && C.anioSel < +hoyISO().slice(0, 4) ? C.anioSel + '-12-31' : hoyISO()}" value="${h(C.fecha)}" ${C.soloAnio ? 'disabled' : ''}></div></div>
       <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="sa" ${C.soloAnio ? 'checked' : ''}> No sé la fecha exacta, solo el año</label>
       <div id="anw" class="${C.soloAnio ? '' : 'hidden'}"><label class="f">Año</label><input class="i" type="number" id="an" value="${h(C.anio)}" min="2015" max="${new Date().getFullYear()}"></div>
+      ${C.tipo !== 'Realizado' ? '' : `<label class="small" style="display:flex;gap:6px;align-items:center;margin-top:12px;font-weight:700"><input type="checkbox" id="vcb" ${C.venceEl ? 'checked' : ''}> El certificado trae su propio vencimiento</label>
+        <div id="vcw" class="${C.venceEl ? '' : 'hidden'}"><label class="f">Válido hasta (lo que dice el certificado)</label><input class="i" type="date" id="vce" value="${h(C.venceEl || '')}"><div class="small" id="vci" style="margin-top:6px"></div></div>`}
       ${C.tipo === 'No realizado' ? '' : `<label class="f">Resultado</label><select class="i" id="re">${['Conforme', 'Con observaciones', 'No conforme'].map(x => `<option ${C.resultado === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
       <div class="row"><div class="grow"><label class="f">Proveedor</label><input class="i" id="pr" value="${h(C.proveedor || t.proveedor || '')}" list="provs"></div>
       <div style="width:95px"><label class="f">Cantidad</label><input class="i" type="number" min="1" id="ca" value="${h(C.cantidad)}"></div></div>
@@ -1096,16 +1407,30 @@ RUTAS.cargar = (main, a) => {
   const leer = () => {
     C.fecha = $('#fe').value; C.soloAnio = $('#sa').checked; C.anio = +$('#an').value;
     const v = s => { const x = $(s); return x ? x.value.trim() : ''; };
+    C.venceEl = $('#vcb') && $('#vcb').checked ? v('#vce') : '';
     C.resultado = v('#re'); C.proveedor = v('#pr'); C.certificado = v('#ce'); C.cantidad = +v('#ca') || 1; C.observaciones = v('#ob');
   };
   main.querySelectorAll('[data-tipo]').forEach(b => b.onclick = () => { leer(); C.tipo = b.dataset.tipo; RUTAS.cargar(main, [t.id]); });
   $('#otro').onclick = () => { leer(); C.tema_id = ''; ir('cargar'); };
+  main.querySelectorAll('[data-qx]').forEach(b => b.onclick = () => { leer(); C.extras.splice(+b.dataset.qx, 1); RUTAS.cargar(main, [t.id]); });
+  const ax = $('#addx'); if (ax) ax.onclick = () => { leer(); const st = { fotos: [] };
+    modal('Agregar otro archivo', `<label class="f">¿Qué es?</label><select class="i" data-et>${ETIQUETAS.map(x => `<option>${x}</option>`).join('')}</select><div data-dp style="margin-top:10px"></div>
+      <button class="btn acc block" style="margin-top:14px" data-ok disabled>Agregar</button>`, (mb, cerrar) => {
+      const ok = mb.querySelector('[data-ok]'), et = mb.querySelector('[data-et]');
+      docPicker(mb.querySelector('[data-dp]'), st, { carpeta: t.carpeta, onChange: () => ok.disabled = !tieneDoc(st), sugerido: () => (C.fecha || hoyISO()) + ' ' + t.tema + ' - ' + et.value });
+      ok.onclick = () => { C.extras.push({ etiqueta: et.value, st: st }); cerrar(); RUTAS.cargar(main, [t.id]); };
+    }); };
+  const fa = $('#fa'); if (fa) fa.onclick = () => { leer(); editarFrecAvisos(t, () => { if (location.hash.indexOf('#cargar') === 0) RUTAS.cargar(main, [t.id]); }); };
+  const vinfo = () => { const vi = $('#vci'); if (!vi) return; const f = $('#fe').value, ve = $('#vce').value; if (!f || !ve || !(+t.dias > 0)) { vi.textContent = ''; return; }
+    const pf = addDays(f, +t.dias); vi.innerHTML = `Por la frecuencia (${h(t.frecuencia)}) vencería el ${fmtD(pf)}. Se usa la fecha del certificado: <b>${fmtD(ve)}</b>${ve < pf ? ', que es antes' : ve > pf ? ', que es después' : ''}.`; };
+  if ($('#vcb')) { $('#vcb').onchange = () => { $('#vcw').classList.toggle('hidden', !$('#vcb').checked); vinfo(); }; $('#vce').oninput = vinfo; $('#fe').addEventListener('input', vinfo); vinfo(); }
   $('#sa').onchange = () => { $('#anw').classList.toggle('hidden', !$('#sa').checked); $('#fe').disabled = $('#sa').checked; };
   if (C.tipo === 'Realizado') docPicker($('#dp'), C.doc, { carpeta: t.carpeta, onChange: () => sync(true), ver: i => sync(true, i), sugerido: () => ((($('#sa') && $('#sa').checked) ? $('#an').value : ($('#fe') && $('#fe').value)) || hoyISO()) + ' ' + t.tema });
   sync(false);
   $('#ok').onclick = async () => {
     leer();
-    const reg = { tema_id: t.id, tipo: C.tipo, resultado: C.tipo === 'No realizado' ? '' : C.resultado, proveedor: C.proveedor, certificado: C.certificado, cantidad: C.cantidad > 1 ? C.cantidad : '', observaciones: C.observaciones };
+    if (C.venceEl && C.venceEl <= (C.soloAnio ? C.anio + '-01-01' : C.fecha)) return toast('"Válido hasta" tiene que ser posterior a la fecha de ejecución.', true);
+    const reg = { vence_el: C.tipo === 'Realizado' ? C.venceEl || '' : '', tema_id: t.id, tipo: C.tipo, resultado: C.tipo === 'No realizado' ? '' : C.resultado, proveedor: C.proveedor, certificado: C.certificado, cantidad: C.cantidad > 1 ? C.cantidad : '', observaciones: C.observaciones };
     if (C.soloAnio) { if (!(C.anio >= 2000 && C.anio <= new Date().getFullYear())) return toast('Poné un año válido.', true); reg.anio = C.anio; }
     else { if (!C.fecha) return toast('Poné la fecha de ejecución.', true); if (C.fecha > hoyISO()) return toast('La fecha no puede ser futura.', true);
       if (C.anioSel && +C.fecha.slice(0, 4) !== C.anioSel && !confirm('La fecha es de ' + C.fecha.slice(0, 4) + ', no de ' + C.anioSel + '. ¿Guardar igual?')) return; reg.fecha = C.fecha; }
@@ -1114,6 +1439,7 @@ RUTAS.cargar = (main, a) => {
     const b = $('#ok'); b.disabled = true; b.textContent = C.doc.fotos && C.doc.fotos.length ? 'Armando el PDF…' : 'Guardando…';
     try {
       const p = C.tipo === 'Realizado' ? await docPayload(C.doc, (reg.fecha || reg.anio) + ' ' + t.tema) : {};
+      if (C.tipo === 'Realizado' && C.extras.length) p.extras = await Promise.all(C.extras.map(async x => Object.assign({ etiqueta: x.etiqueta }, await docPayload(x.st, (reg.fecha || reg.anio) + ' ' + t.tema + ' - ' + x.etiqueta))));
       await encolar('guardar_registro', Object.assign({ reg: reg }, p), t.tema + ' · ' + (reg.fecha ? fmtD(reg.fecha) : reg.anio));
       CARGA = null; toast(S.online ? 'Guardado. Enviando…' : 'Guardado en el teléfono. Se envía cuando haya señal.');
       ir('tema/' + encodeURIComponent(sid(t.id)));
@@ -1138,11 +1464,12 @@ RUTAS.nc = async (main, a) => {
     <div class="chips" style="margin-bottom:10px">${[['abiertas', 'Abiertas'], ['vencidas', 'Vencidas'], ['cerradas', 'Cerradas']].map(g => `<button class="chip ${FNC === g[0] ? 'on' : ''}" data-g="${g[0]}">${g[1]} (${grupos[g[0]].length})</button>`).join('')}</div>
     ${cola.length ? `<div class="card small" style="border-color:var(--acc)">⇡ ${cola.length} no conformidad(es) pendientes de envío</div>` : ''}
     <div class="list">${grupos[FNC].map(liNC).join('') || '<div class="li muted">No hay.</div>'}</div>
-    <a class="btn acc fab" href="#nc/nueva">＋ Nueva</a>`;
+    ${puedeCargar() ? '<a class="btn acc fab" href="#nc/nueva">＋ Nueva</a>' : ''}`;
   main.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { FNC = b.dataset.g; RUTAS.nc(main, []); });
 };
 function ncForm(main, n, temaId) {
-  const adm = esAdmin(), cerrada = n && n.estado === 'Cerrada', soloLectura = cerrada && !adm;
+  const adm = esAdmin(), cerrada = n && n.estado === 'Cerrada', soloLectura = (cerrada && !adm) || !puedeCargar();
+  if (!n && !puedeCargar()) { main.innerHTML = '<div class="card">Tu usuario es de <b>consulta</b>: no puede abrir no conformidades.</div>'; return; }
   const st = { origen: { fotos: [] }, evid: { fotos: [] } };
   const T = temas(), users = (S.data.users || []).map(u => u.nombre);
   const v = n || { fecha: hoyISO(), tema_id: temaId || '', estado: 'Abierta' };
@@ -1197,7 +1524,7 @@ RUTAS.mas = async main => {
     <div class="card"><div class="row"><div class="grow small">${L.length ? L.length + ' carga(s) sin enviar' : 'Todo enviado.'}${S.data && S.data.t ? '<br><span class="muted">Última sincronización: ' + new Date(S.data.t).toLocaleString('es-AR') + '</span>' : ''}${S.lastErr ? '<br><span style="color:var(--bad)">' + h(S.lastErr) + '</span>' : ''}</div>
       <button class="btn sm" id="sy">⟳ Sincronizar</button></div>
       ${L.map(x => `<div class="sel" style="${x.estado === 'error' ? 'background:var(--badb);border-color:var(--bad)' : ''}"><div class="grow small"><b>${h(x.resumen)}</b><br>${x.estado === 'error' ? '⚠ ' + h(x.error) : 'Pendiente · ' + new Date(x.creado).toLocaleString('es-AR')}</div>
-        ${x.estado === 'error' ? `<button class="btn sm sec" data-re="${x.id}">Reintentar</button>` : ''}<button class="btn sm ghost" data-de="${x.id}">Descartar</button></div>`).join('')}
+        ${x.estado === 'error' && x.codigo ? `<button class="btn sm sec" data-cf="${x.id}">Decidir</button>` : x.estado === 'error' ? `<button class="btn sm sec" data-re="${x.id}">Reintentar</button>` : ''}<button class="btn sm ghost" data-de="${x.id}">Descartar</button></div>`).join('')}
     </div>
     <h2>Modo de lectura</h2>
     <div class="card">${htmlModoLectura()}<p class="small muted" style="margin:10px 0 0">Queda guardado en este teléfono o computadora.</p></div>
@@ -1206,6 +1533,8 @@ RUTAS.mas = async main => {
       <a class="li" href="#qr">📷<div class="nm"><b>Escanear QR de un equipo</b></div>›</a>
       <a class="li" href="#matriz">🗓️<div class="nm"><b>Matriz de cumplimiento por año</b></div>›</a>
       <a class="li" href="#plan">📅<div class="nm"><b>Plan de vencimientos 12 meses</b></div>›</a>
+      <a class="li" href="#ayuda">📋<div class="nm"><b>Guía de uso</b><span>Cómo usar la app, según tu rol</span></div>›</a>
+      <a class="li" href="#inspeccion">🗂️<div class="nm"><b>Carpeta para inspección</b><span>PDF con el estado y los documentos de cada tema</span></div>›</a>
       <a class="li" href="#informe">🖨️<div class="nm"><b>Informe para gerencia</b><span>Para imprimir o guardar en PDF</span></div>›</a>
       <a class="li" href="#etiquetas">🏷️<div class="nm"><b>Etiquetas QR para los equipos</b></div>›</a>
       ${esAdmin() ? '<a class="li" href="#admin">⚙️<div class="nm"><b>Administración</b><span>Temas, usuarios, avisos, actividad</span></div>›</a>' : ''}
@@ -1215,6 +1544,7 @@ RUTAS.mas = async main => {
     <p class="small muted" style="text-align:center">App v${VERSION_APP}${S.data ? ' · servidor v' + h(S.data.version || '') : ''}</p>`;
   $('#sy').onclick = () => sincronizar(false);
   main.querySelectorAll('[data-modo]').forEach(b => b.onclick = () => { setModoLectura(b.dataset.modo); RUTAS.mas(main); });
+  main.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => decidirConflicto(L.find(y => y.id === b.dataset.cf), () => RUTAS.mas(main)));
   main.querySelectorAll('[data-re]').forEach(b => b.onclick = async () => { const x = L.find(y => y.id === b.dataset.re); x.estado = 'pendiente'; x.error = ''; await DB.put(x); sincronizar(false); });
   main.querySelectorAll('[data-de]').forEach(b => b.onclick = async () => { if (!confirm('¿Descartar esta carga? Se pierde lo que no se envió.')) return; await DB.del(b.dataset.de); S.cola = await DB.all(); RUTAS.mas(main); pintarSync(); });
   $('#out').onclick = async () => {
@@ -1242,7 +1572,8 @@ RUTAS.matriz = main => {
 const PLAN = { mes: 0, agr: 'tema', rubro: '' };
 function fechasPlan(t, e, s, f) {
   if (!e.prox || !(+t.dias > 0)) return [];
-  const out = []; let P = e.prox < HOY() ? HOY() : e.prox;
+  const fpg = e.g ? String(e.g.fecha_prevista).slice(0, 10) : '';
+  const out = []; let P = e.prox < HOY() ? (fpg && fpg >= HOY() ? fpg : HOY()) : e.prox;
   while (P <= f && out.length < 400) { if (P >= s) out.push(P); P = addDays(P, +t.dias); }
   return out;
 }
@@ -1289,8 +1620,176 @@ RUTAS.plan = main => {
   const on = main.querySelector('.pmeses .on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
 };
 
+
+// ============ EVOLUCIÓN DEL CUMPLIMIENTO ============
+// Se calcula con los registros (cómo estaba todo el último día de cada mes). Si el día 1 se guardó el número
+// "al cierre" y después alguien cargó algo atrasado, se muestran los dos.
+function cumplEn(T, fecha) {
+  const y = +fecha.slice(0, 4), regs = S.data.regs.filter(r => r.fecha ? String(r.fecha).slice(0, 10) <= fecha : +r.anio && +r.anio <= y);
+  const E = T.filter(t => !(+t.exigible_desde > y)).map(t => estadoEn(t, fecha, regs.filter(r => sid(r.tema_id) === sid(t.id))));
+  const d = E.filter(e => CUENTAN.indexOf(e.est) >= 0).length;
+  return d ? E.filter(e => e.est === 'Vigente' || e.est === 'Por vencer').length / d : null;
+}
+function finDeMes(y, m) { const d = new Date(y, m + 1, 0); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+let EVO_Y = null;
+function htmlEvolucion(T) {
+  const hoy = HOY(), cy = +hoy.slice(0, 4), y = EVO_Y || cy, MC = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const cierre = {}; ((S.data && S.data.evol) || []).forEach(x => { const k = String(x.mes).replace(/^'/, '').slice(0, 7); if (x.cumplimiento !== '' && x.cumplimiento != null) cierre[k] = +x.cumplimiento; });
+  const M = []; for (let m = 0; m < 12; m++) { const f = finDeMes(y, m); if (f.slice(0, 7) > hoy.slice(0, 7)) break; const ff = f > hoy ? hoy : f; M.push({ m: m, f: ff, v: cumplEn(T, ff), c: cierre[f.slice(0, 7)] }); }
+  const val = M.filter(x => x.v != null), pri = val[0], ult = val[val.length - 1];
+  const rubros = [...new Set(T.map(t => t.rubro))];
+  return `<h2>Evolución del cumplimiento</h2>
+    <div class="row noprint" style="margin-bottom:8px"><span class="small muted grow">Cumplimiento al último día de cada mes${y === cy ? ' (el mes en curso, a hoy)' : ''}.</span>
+      <select class="i" id="evy" style="width:auto">${AÑOS().filter(a => a >= 2023).map(a => `<option ${a === y ? 'selected' : ''}>${a}</option>`).join('')}</select></div>
+    <div class="row" style="gap:10px;margin-bottom:10px">
+      ${ult ? `<div class="card" style="margin:0"><div class="small muted">${MC[ult.m]} ${y}</div><div style="font-size:26px;font-weight:800">${pct(ult.v)}</div></div>` : ''}
+      ${pri && pri !== ult ? `<div class="card" style="margin:0"><div class="small muted">${MC[pri.m]} ${y}</div><div style="font-size:26px;font-weight:800">${pct(pri.v)}</div></div>
+        <div class="card" style="margin:0;background:${ult.v >= pri.v ? 'var(--okb)' : 'var(--badb)'}"><div class="small">Cambio en el año</div><div style="font-size:26px;font-weight:800">${ult.v >= pri.v ? '+' : ''}${Math.round((ult.v - pri.v) * 100)} pts</div></div>` : ''}
+    </div>
+    <div class="card evobars">${M.map(x => `<div class="eb"><span class="evv">${pct(x.v)}</span>${x.c != null && x.v != null && Math.abs(x.c - x.v * 100) >= 0.5 ? `<span class="ec">al cierre ${Math.round(x.c)}%</span>` : ''}<i style="height:${Math.round((x.v || 0) * 220)}px;background:${x === ult ? 'var(--acc)' : 'var(--ink)'}"></i><span class="em">${MC[x.m]}</span></div>`).join('')}</div>
+    ${ult ? `<div class="card"><b>Por rubro · ${MC[ult.m]}${pri && pri !== ult ? ' (y cambio desde ' + MC[pri.m] + ')' : ''}</b>
+      ${rubros.map(r => { const L = T.filter(t => t.rubro === r), a = cumplEn(L, ult.f), b = pri ? cumplEn(L, pri.f) : null; if (a == null) return '';
+        const d = b == null ? null : Math.round((a - b) * 100);
+        return `<div class="row" style="margin-top:8px;flex-wrap:nowrap"><span style="width:150px" class="small">${h(r)}</span><div class="bar grow" style="margin:0"><i style="width:${a * 100}%;background:${barCol(a)}"></i></div><b style="width:48px;text-align:right">${pct(a)}</b>${d == null || pri === ult ? '' : `<span class="small" style="width:60px;font-weight:800;color:${d >= 0 ? 'var(--ok)' : 'var(--bad)'}">${d >= 0 ? '+' : ''}${d} pts</span>`}</div>`; }).join('')}</div>` : ''}`;
+}
+
+
+// ============ CARPETA PARA INSPECCIÓN ============
+// Un documento para imprimir/guardar en PDF con el estado y el último documento de cada tema (con link a Drive).
+const linkDrive = l => !l ? '' : /^https?:/.test(l) ? l : String(l).indexOf('folder:') === 0 ? 'https://drive.google.com/drive/folders/' + String(l).slice(7) : 'https://drive.google.com/file/d/' + String(l).replace(/^file:/, '') + '/view';
+const INSP = { rubros: null, venc: true, hist: false, nc: true };
+RUTAS.inspeccion = main => {
+  const T = temas().filter(t => t.activo !== 'No'), rubros = [...new Set(T.map(t => t.rubro))], hoy = HOY();
+  if (!INSP.rubros) INSP.rubros = rubros.slice();
+  const firma = LS.get('cumpl_firma', S.ses.user.nombre);
+  const sel = T.filter(t => INSP.rubros.indexOf(t.rubro) >= 0).map(t => ({ t: t, e: estado(t) })).filter(x => INSP.venc || ['Vencido', 'Sin registro'].indexOf(x.e.est) < 0);
+  const ultDoc = t => regsDe(t.id).filter(r => r.link && r.tipo === 'Realizado').sort((a, b) => fechaEf(b, hoy).localeCompare(fechaEf(a, hoy)))[0];
+  const EE = sel.filter(x => CUENTAN.indexOf(x.e.est) >= 0), cnt = k => sel.filter(x => x.e.est === k).length;
+  const ncA = S.data.ncs.filter(n => n.estado !== 'Cerrada' && sel.some(x => sid(x.t.id) === sid(n.tema_id)));
+  const filas = rubros.filter(r => INSP.rubros.indexOf(r) >= 0).map(r => { const L = sel.filter(x => x.t.rubro === r); if (!L.length) return '';
+    return `<tr class="rub"><td colspan="5">${h(r)}</td></tr>` + L.map(x => { const d = ultDoc(x.t), e = x.e;
+      const hist = INSP.hist ? regsDe(x.t.id).filter(rr => rr.tipo === 'Realizado' && (anioReg(rr) || 0) >= +hoy.slice(0, 4) - 2 && rr !== d).sort((a, b) => fechaEf(b, hoy).localeCompare(fechaEf(a, hoy))) : [];
+      return `<tr><td><b>${h(x.t.tema)}</b>${x.t.sector && x.t.sector !== 'General' ? `<div class="small muted">${h(x.t.sector)}</div>` : ''}${x.t.norma ? `<div class="small muted">${h(x.t.norma)}</div>` : ''}</td>
+        <td>${e.last ? (e.exacta ? fmtD(e.last.fecha) : 'año ' + h(e.last.anio)) : '—'}</td><td>${e.prox ? fmtD(e.prox) : '—'}</td>
+        <td>${pillE(e)}${e.g ? `<div class="small">${h(textoGestion(e.g))}</div>` : ''}</td>
+        <td>${d ? `<a href="${h(linkDrive(d.link))}" target="_blank" rel="noopener">${h(d.archivo || 'Ver documento')}</a>` : '<span class="muted">—</span>'}${hist.map(rr => `<div class="small">${rr.fecha ? fmtD(rr.fecha) : rr.anio}: ${rr.link ? `<a href="${h(linkDrive(rr.link))}" target="_blank" rel="noopener">${h(rr.archivo || 'documento')}</a>` : 'sin documento'}</div>`).join('')}</td></tr>`; }).join(''); }).join('');
+  main.innerHTML = `<div class="inspw">
+    <div class="inspctl noprint">
+      <h1 style="margin:0">Carpeta para inspección</h1>
+      <div class="small muted" style="margin:4px 0 10px">Un PDF con el estado y el último documento de cada tema, para mostrar a la ART, a un inspector o a una auditoría.</div>
+      <div class="card"><b>Qué incluir</b>
+        <div class="chips" style="flex-wrap:wrap;margin-top:8px">${rubros.map(r => `<button type="button" class="chip ${INSP.rubros.indexOf(r) >= 0 ? 'on' : ''}" data-rub="${h(r)}">${h(r)}</button>`).join('')}</div>
+        <div class="small" style="margin-top:6px"><a href="#" data-todos>Todos</a> · <a href="#" data-ninguno>Ninguno</a></div>
+        <label class="small" style="display:flex;gap:6px;margin-top:10px"><input type="checkbox" data-op="venc" ${INSP.venc ? 'checked' : ''}> Mostrar vencidos y sin registro (con su gestión si la hay)</label>
+        <label class="small" style="display:flex;gap:6px;margin-top:6px"><input type="checkbox" data-op="hist" ${INSP.hist ? 'checked' : ''}> Incluir documentos de los últimos 3 años</label>
+        <label class="small" style="display:flex;gap:6px;margin-top:6px"><input type="checkbox" data-op="nc" ${INSP.nc ? 'checked' : ''}> Incluir no conformidades abiertas</label>
+        <label class="f">Firma</label><input class="i" id="ifi" value="${h(firma)}">
+      </div>
+      <button class="btn acc block" onclick="window.print()">🖨️ Generar PDF</button>
+      <div class="small muted" style="margin-top:8px">En la ventana de impresión elegí "Guardar como PDF". Cada documento va con su link a Drive: quien lo reciba necesita tener acceso a la carpeta.</div>
+    </div>
+    <div class="inspdoc">
+      <div class="row" style="align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:10px"><div class="grow"><b style="font-size:18px">Carpeta de cumplimiento técnico</b><div class="muted">FLENI · Sede Escobar · Higiene y Seguridad</div></div>
+        <div class="small" style="text-align:right">Emitido ${fmtD(hoy)}<br>${h(firma)}</div></div>
+      <div class="row" style="gap:24px;margin:12px 0"><div><div class="small muted">Cumplimiento hoy</div><div style="font-size:26px;font-weight:800">${pct(EE.length ? EE.filter(x => x.e.est === 'Vigente' || x.e.est === 'Por vencer').length / EE.length : null)}</div></div>
+        <div><div class="small muted">Temas incluidos</div><div style="font-size:26px;font-weight:800">${sel.length}</div></div>
+        <div><div class="small muted">Vencidos</div><div style="font-size:26px;font-weight:800;color:var(--bad)">${cnt('Vencido')}</div>${sel.filter(x => x.e.est === 'Vencido' && x.e.g).length ? `<div class="small">${sel.filter(x => x.e.est === 'Vencido' && x.e.g).length} en gestión</div>` : ''}</div></div>
+      <table class="t insp"><thead><tr><th>Tema</th><th>Último</th><th>Válido hasta</th><th>Estado</th><th>Documento</th></tr></thead><tbody>${filas || '<tr><td colspan="5" class="muted">Elegí al menos un rubro.</td></tr>'}</tbody></table>
+      ${INSP.nc && ncA.length ? `<h2>No conformidades abiertas</h2><table class="t insp"><thead><tr><th>N°</th><th>Hallazgo</th><th>Tema</th><th>Responsable</th><th>Compromiso</th></tr></thead><tbody>${ncA.map(n => { const tn = tema(n.tema_id); return `<tr><td>${h(n.id)}</td><td>${h(n.hallazgo)}</td><td>${h(tn ? tn.tema : n.tema_id)}</td><td>${h(n.responsable || '')}</td><td>${n.compromiso ? fmtD(n.compromiso) : '—'}</td></tr>`; }).join('')}</tbody></table>` : ''}
+      <div class="small muted" style="margin-top:14px">Generado con la app de cumplimiento técnico · Los documentos están en Google Drive (Cumplimiento técnico).</div>
+    </div></div>`;
+  main.querySelectorAll('[data-rub]').forEach(b => b.onclick = () => { const r = b.dataset.rub, i = INSP.rubros.indexOf(r); if (i >= 0) INSP.rubros.splice(i, 1); else INSP.rubros.push(r); RUTAS.inspeccion(main); });
+  main.querySelector('[data-todos]').onclick = e => { e.preventDefault(); INSP.rubros = rubros.slice(); RUTAS.inspeccion(main); };
+  main.querySelector('[data-ninguno]').onclick = e => { e.preventDefault(); INSP.rubros = []; RUTAS.inspeccion(main); };
+  main.querySelectorAll('[data-op]').forEach(c => c.onchange = () => { INSP[c.dataset.op] = c.checked; RUTAS.inspeccion(main); });
+  $('#ifi').onchange = () => { LS.set('cumpl_firma', $('#ifi').value.trim()); RUTAS.inspeccion(main); };
+};
+
+
+
+// ============ GUÍA DE USO (dentro de la app) ============
+// Cada uno ve abierta la parte de su rol; el resto queda plegado.
+RUTAS.ayuda = main => {
+  const rol = S.ses.user.rol, adm = rol === 'Administrador', con = rol === 'Consulta';
+  const paso = (n, t, x) => `<div class="gpaso"><span>${n}</span><div><b>${t}</b><div>${x}</div></div></div>`;
+  const sec = (id, tit, chip, abierto, html) => `<details class="gsec" ${abierto ? 'open' : ''} id="g-${id}"><summary><span class="grow">${tit}</span><span class="gchip">${chip}</span></summary><div class="gbody">${html}</div></details>`;
+  const colores = [['Vencido', 'var(--bad)', 'var(--badb)'], ['Falta documento', 'var(--doc)', 'var(--docb)'], ['Por vencer', 'var(--warn)', 'var(--warnb)'], ['Vigente', 'var(--ok)', 'var(--okb)'], ['En gestión', 'var(--def)', 'var(--defb)']];
+  main.innerHTML = `<h1>Guía de uso</h1>
+    <div class="small muted" style="margin-bottom:12px">Tu rol: <b>${h(rol)}</b>. Tu parte está abierta; tocá un título para ver las demás.</div>
+    ${sec('todos', 'Primeros pasos', 'Para todos', true, `
+      ${paso(1, 'Entrar', 'Tu mail de FLENI y el código de 6 dígitos que te llega (mirá también en correo no deseado). Creá tu clave: desde ahí entrás con mail y clave. En el celular la sesión dura 30 días.')}
+      ${paso(2, 'Instalarla en el celular', 'Android: menú ⋮ → Agregar a pantalla de inicio. iPhone: en Safari, Compartir → Agregar a inicio. Usá siempre el ícono: lo cargado sin señal queda ahí.')}
+      ${paso(3, 'Letra grande', 'Más → Modo de lectura → Modo letra grande (o "Aa Ver con letra grande" al entrar). Queda guardado en ese teléfono.')}
+      ${paso(4, 'La pantalla Hoy', 'Lo que hay que atender, lo que está en gestión y lo que vence en 30 días. Tocá un tema para ver su ficha.')}
+      <div class="gbox"><b>Qué significa cada color</b><div class="row" style="margin-top:6px">${colores.map(c => `<span class="pill" style="color:${c[1]};background:${c[2]};border:1px solid ${c[1]}">${c[0]}</span>`).join('')}</div>
+        <div class="small muted" style="margin-top:6px">Cuentan como cumplidos los vigentes y los por vencer. En gestión sigue contando como vencido, pero se ve que ya se está resolviendo.</div></div>
+      <div class="gbox"><b>Buscar</b>: la lupa de arriba busca N° de OT, proveedor, nombre de archivo, notas y temas.</div>
+      <div class="gbox"><b>Versión nueva</b>: si aparece el cartel, tocá Actualizar ahora. Lo que no se envió queda guardado.</div>`)}
+    ${con ? '' : sec('cargar', 'Cargar documentos', 'Carga', !adm, `
+      ${paso(1, 'Abrí Cargar', 'El botón + Cargar (abajo en el medio) o Cargar documentos en la ficha del tema. También con el QR del equipo: Más → Escanear QR.')}
+      ${paso(2, 'Elegí el tema y qué pasó', '<b>Se hizo, con documento</b> (lo normal), <b>Se hizo, sin papel</b> (todavía no llegó) o <b>No se hizo</b> (explicá por qué).')}
+      ${paso(3, 'Agregá el documento', 'Una foto por hoja (se unen en un PDF), un PDF del teléfono o un archivo que ya esté en Drive.')}
+      ${paso(4, 'Miralo mientras completás', 'Queda abierto: en la PC al costado, en el celular arriba (Agrandar, Achicar u Ocultar).')}
+      ${paso(5, 'Completá y guardá', 'La fecha que figura en el papel (no la de hoy), el resultado, el proveedor y el N° de certificado u OT.')}
+      <div class="gbox"><b>¿No sabés la fecha exacta?</b> Tildá "No sé la fecha exacta, solo el año". Para un documento de otro año, entrá desde la ficha tocando ese año.</div>
+      <div class="gbox"><b>Más de un archivo</b>: + Agregar otro archivo (informe técnico, mediciones, factura…). En un registro que ya existe: + Archivo.</div>
+      <div class="gbox"><b>Certificado con fecha de vencimiento</b>: tildá "El certificado trae su propio vencimiento" y poné la fecha "válido hasta". Manda sobre la frecuencia.</div>`)}
+    ${con ? '' : sec('situ', 'Situaciones del día a día', 'Carga', false, `
+      <div class="gbox"><b>Sin señal</b>: cargá igual. Se guarda en el teléfono y se envía solo. Arriba vas a ver "⇡ 1 sin enviar". Para revisarlo: Más → Envíos.</div>
+      <div class="gbox"><b>"Esto ya estaba cargado"</b>: otra persona ya cargó el mismo tema con la misma fecha, o el mismo archivo. Elegí Descartar mi carga (si es lo mismo) o Guardar igual (si es otro trabajo). Nada se pisa sin preguntar.</div>
+      <div class="gbox"><b>Poner en gestión</b>: para algo vencido que ya se está resolviendo. En Hoy o en la ficha: presupuesto (opcional), proveedor, monto, fecha prevista y una nota. Sigue contando como vencido pero se ve en azul, y los mails de ese tema se pausan hasta la fecha prevista. Si cambia la fecha, pide el motivo. Se cierra sola al cargar el documento.</div>
+      <div class="gbox"><b>Notas</b>: al final de la ficha del tema, dejá en qué quedó ("Llamé a Lab. Norte, vienen el jueves 18").</div>
+      <div class="gbox"><b>No conformidades</b>: en la ficha, Nueva no conformidad: hallazgo, acción, responsable, fecha de compromiso y fotos. La cierra el administrador.</div>`)}
+    ${sec('consulta', 'Ver el estado y los informes', 'Consulta', con, `
+      <div class="gbox"><b>Hoy</b>: vencidos, en gestión (con proveedor y fecha prevista) y lo que vence en 30 días.</div>
+      <div class="gbox"><b>Informe gerencia</b>: cumplimiento de hoy y de cada año, evolución mes a mes y por rubro. Imprimir / PDF para guardarlo.</div>
+      <div class="gbox"><b>Plan 12 meses</b>: qué hay que hacer cada mes; en la PC, por tema o por proveedor.</div>
+      <div class="gbox"><b>Carpeta para inspección</b>: elegís los rubros y genera un PDF con el estado y el link al último documento de cada tema.</div>
+      <div class="small muted">Cumplimiento hoy = temas vigentes o por vencer sobre los que tienen frecuencia. Si alguien carga tarde un documento de un mes pasado, la evolución muestra también el número "al cierre".</div>`)}
+    ${adm ? sec('admin', 'Configurar y corregir', 'Administrador', true, `
+      <div class="gbox"><b>Temas, frecuencia y avisos</b>: Administración → Temas, o Frecuencia y avisos en la ficha. Los mails salen los días y la hora de Administración → Avisos.</div>
+      <div class="gbox"><b>Usuarios y roles</b>: Administración → Usuarios → + Autorizar usuario (Carga, Consulta o Administrador). Para quitar el acceso: Activo = No.</div>
+      <div class="gbox"><b>Corregir, borrar y restaurar</b>: Editar en el registro. Borrar pide el motivo y lo manda a la papelera (Administración → Papelera → Restaurar). El archivo sigue en Drive.</div>
+      <div class="gbox"><b>Historial y respaldo</b>: Administración → Actividad (últimos 300; la hoja "Actividad" tiene todo). El día 1 de cada mes se copia la planilla en Drive → Respaldos.</div>
+      ${paso(1, 'Actualizar el servidor', 'Reemplazar Code.gs y guardar; si la versión lo pide, ejecutar instalar una vez.')}
+      ${paso(2, 'Publicar', 'Implementar → Administrar implementaciones → editar → Nueva versión. La dirección /exec no cambia.')}
+      ${paso(3, 'App', 'Subir index.html y sw.js a GitHub. Siempre primero el servidor y después la app.')}`) : ''}
+    ${sec('problemas', 'Si algo no anda', 'Para todos', false, `<div class="tw" style="max-height:none"><table class="t"><thead><tr><th>Qué pasa</th><th>Qué hacer</th></tr></thead><tbody>
+      ${[['No llega el código', 'Mirá en correo no deseado. Si no está, que el administrador revise tu mail en Usuarios.'], ['"⇡ 1 sin enviar"', 'Una carga guardada sin señal. Se envía sola; si no, Más → Envíos → Sincronizar.'],
+        ['Una carga quedó con error', 'Más → Envíos: leé el motivo. Si dice que ya estaba cargado, tocá Decidir.'], ['"Tu sesión venció"', 'Entrá de nuevo. Lo que estaba sin enviar no se pierde.'],
+        ['No se ve la vista previa', 'Tocá Abrir en pestaña o Ver. El archivo está igual en Drive.'], ['No veo lo último', 'Tocá el botón de arriba a la derecha para sincronizar.'],
+        ['Cargué en el tema equivocado', 'Avisale al administrador: lo corrige o lo borra.'], ['No encuentro un documento', 'La lupa busca por N° de OT, proveedor o nombre de archivo.']].map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
+      <div class="gbox" style="margin-top:10px">¿Sigue sin andar? Escribí a <b>seguridadhig@fleni.org.ar</b> contando qué estabas haciendo, con una captura si podés.</div>`)}`;
+  LS.set('cumpl_guia_vista', 1);
+};
+
+// ============ BUSCADOR GENERAL ============
+// Busca en temas, registros (archivo, N° de OT, proveedor, observaciones, otros archivos), notas, gestiones y no conformidades.
+let BQ = '';
+const norm = x => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+RUTAS.buscar = main => {
+  main.innerHTML = `<h1>Buscar</h1><input class="i" id="bq" type="search" placeholder="N° de OT, proveedor, archivo, tema, nota…" value="${h(BQ)}" autocomplete="off"><div id="br" style="margin-top:12px"></div>`;
+  const pintar = () => {
+    const q = norm(BQ.trim()), tok = q.split(/\s+/).filter(Boolean), ok = txt => tok.every(k => norm(txt).indexOf(k) >= 0);
+    if (q.length < 2) { $('#br').innerHTML = '<div class="small muted">Escribí al menos 2 letras. Busca en temas, documentos, N° de certificado u OT, proveedores, notas, gestiones y no conformidades.</div>'; return; }
+    const tn = id => { const t = tema(id); return t ? t.tema : id; }, lt = id => '#tema/' + encodeURIComponent(sid(id));
+    const G = [
+      ['Temas', temas().filter(t => ok([t.tema, t.id, t.rubro, t.sector, t.proveedor, t.norma].join(' '))).map(t => `<a class="li" href="${lt(t.id)}">${pillE(estado(t))}<div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}${t.proveedor ? ' · ' + h(t.proveedor) : ''}</span></div>›</a>`)],
+      ['Documentos y registros', S.data.regs.filter(r => ok([r.archivo, r.certificado, r.proveedor, r.observaciones, r.resultado, tn(r.tema_id), adjuntosDe(r).map(a => a.etiqueta + ' ' + a.archivo).join(' ')].join(' '))).sort((a, b) => String(b.fecha || b.anio).localeCompare(String(a.fecha || a.anio))).map(r => `<div class="li"><div class="nm"><a href="${lt(r.tema_id)}"><b>${h(tn(r.tema_id))} · ${r.fecha ? fmtD(r.fecha) : h(r.anio)}</b></a><span>${[r.archivo, r.certificado && 'N° ' + r.certificado, r.proveedor].filter(Boolean).map(h).join(' · ')}${adjuntosDe(r).length ? ' · +' + adjuntosDe(r).length + ' archivo(s)' : ''}</span></div>${r.link ? `<button class="btn sm ghost" data-ver="${h(r.link)}" aria-label="Ver documento">${ic('doc')}</button>` : ''}</div>`)],
+      ['Notas', ((S.data.notas) || []).filter(n => ok(n.texto + ' ' + n.usuario + ' ' + tn(n.tema_id))).map(n => `<a class="li" href="${lt(n.tema_id)}"><div class="nm"><b>${h(tn(n.tema_id))}</b><span>${h(n.usuario)} · ${h(n.fecha_hora)} · ${h(String(n.texto).slice(0, 140))}</span></div>›</a>`)],
+      ['En gestión', ((S.data.gestiones) || []).filter(g => ok([g.proveedor, g.nota, g.presupuesto_archivo, g.monto, tn(g.tema_id), g.id].join(' '))).map(g => `<a class="li" href="${lt(g.tema_id)}"><div class="nm"><b>${h(tn(g.tema_id))} · ${h(g.id)}</b><span>${h(g.estado)} · prevista ${fmtD(String(g.fecha_prevista).slice(0, 10))}${g.proveedor ? ' · ' + h(g.proveedor) : ''}</span></div>›</a>`)],
+      ['No conformidades', S.data.ncs.filter(n => ok([n.id, n.hallazgo, n.accion, n.responsable, tn(n.tema_id)].join(' '))).map(liNC)]
+    ].filter(g => g[1].length);
+    $('#br').innerHTML = G.map(g => `<h2>${g[0]} (${g[1].length})</h2><div class="list">${g[1].slice(0, 40).join('')}</div>${g[1].length > 40 ? '<div class="small muted">Se muestran los primeros 40: afiná la búsqueda.</div>' : ''}`).join('') || '<div class="card">Sin resultados.</div>';
+    $('#br').querySelectorAll('[data-ver]').forEach(b => b.onclick = () => verDoc(b.dataset.ver, 'Documento'));
+  };
+  let tt; $('#bq').oninput = e => { BQ = e.target.value; clearTimeout(tt); tt = setTimeout(pintar, 200); };
+  pintar(); setTimeout(() => { const i = $('#bq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 50);
+};
+
 // ============ PANTALLA: INFORME ============
 RUTAS.informe = main => {
+  setTimeout(() => { const ey = $('#evy'); if (ey) ey.onchange = () => { EVO_Y = +ey.value; RUTAS.informe(main); }; }, 0);
   const T = temas(), E = T.map(t => ({ t: t, e: estado(t) })), Y = AÑOS().filter(y => y >= 2023), hoy = HOY();
   const rubros = [...new Set(T.map(t => t.rubro))];
   const cnt = k => E.filter(x => x.e.est === k).length;
@@ -1301,7 +1800,8 @@ RUTAS.informe = main => {
         <div><div class="small muted">Cumplimiento hoy</div><div style="font-size:30px;font-weight:800">${pct(cumplHoy(T))}</div></div>
         ${Y.slice().reverse().map(y => `<div><div class="small muted">${y}${y === +hoy.slice(0, 4) ? ' (a la fecha)' : ''}</div><div style="font-size:22px;font-weight:800">${pct(cumplAnio(T, y))}</div></div>`).join('')}
       </div>
-      <div class="small" style="margin-top:10px">Vigentes ${cnt('Vigente')} · Por vencer ${cnt('Por vencer')} · Vencidos ${cnt('Vencido')} · Falta documento ${cnt('Falta documento')} · Sin registro ${cnt('Sin registro')} · Sin frecuencia ${cnt('Sin frecuencia')} · No conformidades abiertas ${ncA.length}</div></div>
+      <div class="small" style="margin-top:10px">Vigentes ${cnt('Vigente')} · Por vencer ${cnt('Por vencer')} · Vencidos ${cnt('Vencido')}${E.filter(x => x.e.est === 'Vencido' && x.e.g).length ? ' (' + E.filter(x => x.e.est === 'Vencido' && x.e.g).length + ' en gestión con fecha prevista)' : ''} · Falta documento ${cnt('Falta documento')} · Sin registro ${cnt('Sin registro')} · Sin frecuencia ${cnt('Sin frecuencia')} · No conformidades abiertas ${ncA.length}</div></div>
+    ${htmlEvolucion(T)}
     <h2>Por rubro</h2>
     <div class="tw"><table class="t"><thead><tr><th>Rubro</th><th>Temas</th><th>Hoy</th>${Y.map(y => `<th>${y}</th>`).join('')}</tr></thead><tbody>
       ${rubros.map(r => { const L = T.filter(t => t.rubro === r); return `<tr><td>${h(r)}</td><td>${L.length}</td><td style="background:${colorPct(cumplHoy(L))}">${pct(cumplHoy(L))}</td>${Y.map(y => { const v = cumplAnio(L, y); return `<td style="background:${colorPct(v)}">${pct(v)}</td>`; }).join('')}</tr>`; }).join('')}
@@ -1380,19 +1880,28 @@ RUTAS.admin = (main, a) => {
     <button class="btn sm sec" id="nu">+ Autorizar usuario</button>
     <h2>Dirección de la app</h2>
     <div class="card"><div class="small muted">Va en los mails de aviso para abrir la app.</div><div class="row" style="margin-top:8px"><input class="i grow" id="ua" value="${h(D.cfg.url_app || (location.origin + location.pathname))}"><button class="btn" id="uag">Guardar</button></div></div>
+    <h2>Papelera de registros</h2>
+    <div class="small muted" style="margin-bottom:6px">Registros borrados en los últimos tiempos. Al restaurar vuelven a contar en el cumplimiento. Los archivos nunca se borraron de Drive.</div>
+    <div class="list">${(D.borrados || []).map((b, i) => { const tb = tema(b.tema_id); return `<div class="li"><div class="nm"><b>${h(tb ? tb.tema : b.tema_id)} · ${b.fecha ? fmtD(b.fecha) : h(b.anio)}</b>
+      <span>${h(b.tipo)}${b.archivo ? ' · ' + h(b.archivo) : ''} · borrado por ${h(b.borrado_por)} el ${h(b.borrado_el)}${b.motivo ? ' · motivo: ' + h(b.motivo) : ''}</span></div><button class="btn sm sec" data-rest="${i}">Restaurar</button></div>`; }).join('') || '<div class="li muted">La papelera está vacía.</div>'}</div>
     <h2>Actividad</h2>
     <div class="tw" style="max-height:50vh"><table class="t"><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr></thead><tbody>
       ${(D.log || []).map(l => `<tr><td style="white-space:nowrap">${h(l.fecha_hora)}</td><td>${h(l.usuario)}</td><td>${h(l.accion)}</td><td>${h(l.detalle)}</td></tr>`).join('')}</tbody></table></div>`;
   main.querySelectorAll('#avF label.chip').forEach(l => l.onclick = e => { e.preventDefault(); const c = l.querySelector('input'); c.checked = !c.checked; l.classList.toggle('on', c.checked); });
   $('#avG').onclick = async () => { try { const dias = [...main.querySelectorAll('#avF input:checked')].map(c => +c.value); await api('guardar_avisos', { dias: dias, hora: +$('#avH').value }); toast('Avisos guardados.'); sincronizar(true); } catch (e) { toast(e.message, true); } };
+  main.querySelectorAll('[data-rest]').forEach(b => b.onclick = async () => {
+    const x = D.borrados[+b.dataset.rest]; b.disabled = true; b.textContent = 'Restaurando…';
+    try { const r = await api('restaurar_registro', { n: x.n, borrado_el: x.borrado_el }); toast('Registro restaurado' + (String(r.n) !== String(x.n) ? ' con el N° ' + r.n : '') + '.'); await sincronizar(true); }
+    catch (e) { toast(e.message, true); b.disabled = false; b.textContent = 'Restaurar'; }
+  });
   $('#avA').onclick = async () => { try { const n = await api('enviar_avisos_ahora'); toast('Enviados ' + n + ' mail(s).'); sincronizar(true); } catch (e) { toast(e.message, true); } };
   $('#uag').onclick = async () => { try { await api('guardar_config', { url_app: $('#ua').value.trim() }); toast('Guardado.'); sincronizar(true); } catch (e) { toast(e.message, true); } };
   const userForm = u => modal(u ? 'Editar usuario' : 'Autorizar usuario', `
     <label class="f">Mail</label><input class="i" id="um" type="email" value="${h(u ? u.mail : '')}" ${u ? 'disabled' : ''} placeholder="nombre@fleni.org.ar">
     <label class="f">Nombre (el que se usa en "Avisar a")</label><input class="i" id="un" value="${h(u ? u.nombre : '')}">
-    <label class="f">Rol</label><select class="i" id="ur"><option ${u && u.rol === 'Carga' ? 'selected' : ''}>Carga</option><option ${u && u.rol === 'Administrador' ? 'selected' : ''}>Administrador</option></select>
+    <label class="f">Rol</label><select class="i" id="ur">${['Carga', 'Consulta', 'Administrador'].map(r => `<option ${u && u.rol === r ? 'selected' : ''}>${r}</option>`).join('')}</select>
     <label class="f">Activo</label><select class="i" id="uac"><option>Sí</option><option ${u && u.activo === 'No' ? 'selected' : ''}>No</option></select>
-    <div class="small muted" style="margin-top:6px">Carga: ve todo, carga documentos, cambia documentos y abre no conformidades. Administrador: además edita temas, corrige registros, cierra no conformidades y gestiona usuarios.</div>
+    <div class="small muted" style="margin-top:6px">Consulta: ve todo (estado, plan, informes, documentos) pero no carga ni cambia nada. Carga: ve todo, carga documentos, cambia documentos, pone temas en gestión y abre no conformidades. Administrador: además edita temas, corrige registros, cierra no conformidades y gestiona usuarios.</div>
     <div class="row" style="margin-top:14px"><button class="btn acc grow" id="ug">Guardar</button>${u ? '<button class="btn ghost" id="urs">Resetear clave</button>' : ''}</div>`, (mb, cerrar) => {
     mb.querySelector('#ug').onclick = async () => { try { await api('guardar_usuario', { mail: u ? u.mail : mb.querySelector('#um').value, nombre: mb.querySelector('#un').value.trim(), rol: mb.querySelector('#ur').value, activo: mb.querySelector('#uac').value }); cerrar(); toast('Usuario guardado.'); sincronizar(true); } catch (e) { toast(e.message, true); } };
     const rs = mb.querySelector('#urs'); if (rs) rs.onclick = async () => { if (!confirm('La persona va a tener que crear una clave nueva con el código por mail. ¿Seguir?')) return; try { await api('reset_clave', { mail: u.mail }); cerrar(); toast('Clave reseteada.'); sincronizar(true); } catch (e) { toast(e.message, true); } };
