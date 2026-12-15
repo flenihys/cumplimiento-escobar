@@ -372,6 +372,51 @@ html.big nav.bot a b .ico{width:30px;height:30px}
 .gbox{background:#f6f7f1;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .gnew{display:block;text-decoration:none;border-color:var(--sea);background:var(--sea2)}
 html.big .gsec summary{font-size:21px} html.big .gpaso>span{width:32px;height:32px;font-size:16px}
+
+
+/* ===== EDIFICIOS ===== */
+header.top{flex-wrap:wrap}
+.edbar{flex-basis:100%;display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:12px;padding:4px;margin-top:2px}
+header.top .edbar button{flex:1;white-space:nowrap;border:0;background:none;color:#c9d5dc;font:inherit;font-size:13px;font-weight:800;padding:7px 4px;border-radius:9px;cursor:pointer}
+header.top .edbar button.on{color:#fff}header.top .edbar button.eCR{background:#0e6e7e}header.top .edbar button.eCIM{background:#5b3c88}header.top .edbar button.eTodo{background:#fff;color:var(--ink)}
+@media (min-width:900px){.edbar{flex-basis:auto;width:380px;margin:0;order:2}header.top .t{order:1}.busb,.syncb{order:3}}
+.edtag{display:inline-block;font-size:11px;font-weight:800;border-radius:7px;padding:1px 7px;vertical-align:2px;white-space:nowrap}
+.edtag.eCR{background:#dff1f3;color:#0e6e7e}.edtag.eCIM{background:#ece5f6;color:#5b3c88}
+.edwhere{margin:-4px 0 10px}
+.edcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:10px}
+.edcol{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-top:6px solid;border-radius:14px;padding:12px}
+.edcol.eCR{border-top-color:#0e6e7e}.edcol.eCIM{border-top-color:#5b3c88}
+.edcol.on{box-shadow:0 0 0 2px var(--ink)}.edcol .edver{margin-top:6px;font-weight:800;color:var(--mut)}.edcol.on .edver{color:var(--ink)}
+.edpend{display:block;text-decoration:none;color:var(--ink);border:1.5px dashed var(--mut)}.edpend span{display:block;font-size:13px;color:var(--mut)}
+.edsel{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.edop{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.edop b{display:block}.edop .small{display:block;color:var(--mut)}
+.edop .rad{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);flex:none;position:relative}
+.edop.eCR .rad{border-color:#0e6e7e}.edop.eCIM .rad{border-color:#5b3c88}
+.edop.on{border-width:2px}.edop.on.eCR{border-color:#0e6e7e;background:#dff1f3}.edop.on.eCIM{border-color:#5b3c88;background:#ece5f6}.edop.on.eTodo{border-color:var(--ink);background:#f1f1ea}
+.edop.on .rad::after{content:'';position:absolute;inset:3px;border-radius:50%;background:currentColor}
+.edop.on.eCR .rad::after{background:#0e6e7e}.edop.on.eCIM .rad::after{background:#5b3c88}.edop.on.eTodo .rad::after{background:var(--ink)}
+.edadmin{display:grid;gap:14px}@media (min-width:1100px){.edadmin{grid-template-columns:1.3fr 1fr;align-items:start}}
+.edtab td,.edtab th{vertical-align:middle}.edtab th.eCR{color:#8fe0ea}.edtab th.eCIM{color:#d4c0f2}
+.edtab select.sm{padding:4px 6px;min-height:0;font-size:13px;width:auto}
+.edck{width:20px;height:20px}.edck.eCR{accent-color:#0e6e7e}.edck.eCIM{accent-color:#5b3c88}
+.edreg{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
+.edb.eCR{border:1.5px solid #0e6e7e;color:#0e6e7e;background:#fff}.edb.eCIM{border:1.5px solid #5b3c88;color:#5b3c88;background:#fff}
+@media (max-width:899px){.edbar.nocel{display:none}}
+html.big header.top .edbar button{font-size:16px;padding:9px 4px}@media (min-width:900px){html.big .edbar{width:440px}}html.big .edtag{font-size:14px}
+@media print{.edbar{display:none}}
+
+/* ===== EQUIPOS ===== */
+.eqchip{display:inline-block;background:var(--sea2);border-radius:8px;padding:1px 8px;font-size:12px;font-weight:800;color:var(--ink)}
+.eqqr{width:96px;flex:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px}
+.eqqr svg{width:100%;height:auto;display:block}
+.eqsel{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.gfechas{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.gf{background:var(--sea2);border:0;border-radius:8px;padding:2px 8px;font:inherit;font-size:12px;font-weight:700;color:var(--ink)}
+button.gf{cursor:pointer;text-decoration:underline dotted}
+.card.multi{border:2px solid var(--ink)}
+.tipoed{border-bottom:1px solid var(--line);padding:10px 0}
+html.big .eqchip,html.big .gf{font-size:16px} html.big .eqqr{width:120px}
 @media print{
   header.top,nav.bot,nav.side,.noprint,.fab,.toast{display:none!important}
   main{margin:0!important;padding:0!important}
@@ -398,7 +443,7 @@ html.big .gsec summary{font-size:21px} html.big .gpaso>span{width:32px;height:32
 // ============ CONFIGURACIÓN ============
 // La dirección del servidor se configura en config.js (más fácil de editar en GitHub).
 const API_URL = String(window.API_URL || '');
-const VERSION_APP = '3.1.1';
+const VERSION_APP = '3.3.0';
 // Modo de lectura: 'normal' o 'grande'. Lo elige cada persona y queda en el dispositivo.
 function modoLectura() { try { return localStorage.getItem('cumpl_modo') === 'grande' ? 'grande' : 'normal'; } catch (e) { return 'normal'; } }
 function setModoLectura(m) { try { localStorage.setItem('cumpl_modo', m); } catch (e) {} document.documentElement.classList.toggle('big', m === 'grande'); }
@@ -562,14 +607,34 @@ const sid = v => String(v == null ? '' : v).trim();
 const regsDe = id => (S.data ? S.data.regs : []).filter(r => sid(r.tema_id) === sid(id));
 function estado(t) { return estadoEn(t); }
 // Estado de un tema a una fecha dada (para la evolución); sin fecha = hoy.
+// ---- Equipos ----
+const todosEq = () => (S.data && S.data.equipos) || [];
+const equipos = () => todosEq().filter(e => e.activo !== 'No');
+const equipo = id => todosEq().find(e => String(e.id) === String(id));
+const tiposEq = () => (S.data && S.data.tipos) || [];
+const eqsDe = r => { const v = String(r.equipos || '').trim(); return !v || v === 'todos' ? '*' : v.split(',').map(x => x.trim()).filter(Boolean); };
+const aplicaEq = (r, id) => { const e = eqsDe(r); return e === '*' || e.indexOf(String(id)) >= 0; };
+const equiposDeTema = t => String(t.por_equipo) === 'Sí' && t.tipo_equipo ? equipos().filter(e => e.tipo === t.tipo_equipo && (!t._ed || !edLista(e.edificio).length || edLista(e.edificio).indexOf(t._ed) >= 0)) : [];
+const temasDeEquipo = e => todasUnidades().filter(t => String(t.por_equipo) === 'Sí' && t.tipo_equipo === e.tipo && (!t._ed || !edLista(e.edificio).length || edLista(e.edificio).indexOf(t._ed) >= 0));
+const datosEq = e => { try { return JSON.parse(e.datos || '{}'); } catch (x) { return {}; } };
+const nombresEq = r => { const e = eqsDe(r); return e === '*' ? (String(r.equipos) === 'todos' ? 'Todos los equipos' : '') : e.map(id => (equipo(id) || { nombre: id }).nombre).join(', '); };
+const RANGO = { 'Vencido': 0, 'Falta documento': 1, 'Sin registro': 2, 'Por vencer': 3, 'Vigente': 4 };
 function estadoEn(t, hoyX, regsX) {
+  const L = equiposDeTema(t);
+  if (!L.length || t.activo === 'No' || !(+t.dias > 0)) return estadoBaseC(t, hoyX, regsX);
+  const R = (regsX || regsDe(t.id)).filter(r => aplicaEd(r, t._ed));
+  const E = L.map(e => Object.assign(estadoBaseC(t, hoyX, R.filter(r => aplicaEq(r, e.id))), { eq: e }));
+  const w = E.slice().sort((a, b) => (RANGO[a.est] ?? 9) - (RANGO[b.est] ?? 9) || (a.dr || 0) - (b.dr || 0))[0];
+  return Object.assign({}, w, { eqs: E, eqTotal: E.length, eqMal: E.filter(x => x.est === w.est).length });
+}
+function estadoBaseC(t, hoyX, regsX) {
   const hoy = hoyX || HOY();
   if (t.activo === 'No') return { est: 'Inactivo' };
   if (String(t.frecuencia) === 'Sin vencimiento') return { est: 'Sin vencimiento' };
   if (!(+t.dias > 0)) return { est: 'Sin frecuencia' };
-  const L = (regsX || regsDe(t.id)).filter(r => String(r.tipo).indexOf('Realizado') === 0 && (r.fecha || r.anio));
+  const L = (regsX || regsDe(t.id)).filter(r => aplicaEd(r, t._ed) && String(r.tipo).indexOf('Realizado') === 0 && (r.fecha || r.anio));
   L.sort((a, b) => fechaEf(b, hoy).localeCompare(fechaEf(a, hoy)) || (b.fecha ? 1 : 0) - (a.fecha ? 1 : 0) || (+b.n || 0) - (+a.n || 0));
-  const last = L[0], g = hoyX ? null : gestionDe(t.id);
+  const last = L[0], g = hoyX ? null : gestionDe(t);
   if (!last) return { est: 'Sin registro', g: g };
   const ve = /^\d{4}-\d{2}-\d{2}/.test(String(last.vence_el || '')) ? String(last.vence_el).slice(0, 10) : '';   // el certificado con vencimiento propio manda
   const prox = ve || addDays(fechaEf(last, hoy), +t.dias), dr = diffDays(prox, hoy);
@@ -577,7 +642,7 @@ function estadoEn(t, hoyX, regsX) {
   return { est: est, prox: prox, dr: dr, last: last, exacta: !!last.fecha, g: g, porCert: !!ve };
 }
 // ---- En gestión, roles y "lo mío" ----
-const gestionDe = id => ((S.data && S.data.gestiones) || []).find(g => g.estado !== 'Cerrada' && sid(g.tema_id) === sid(id)) || null;
+const gestionDe = x => { const u = x && typeof x === 'object' ? x : null, id = u ? u.id : x; return ((S.data && S.data.gestiones) || []).find(g => g.estado !== 'Cerrada' && sid(g.tema_id) === sid(id) && (!u || aplicaEd(g, u._ed))) || null; };
 const puedeCargar = () => !!(S.ses && S.ses.user && S.ses.user.rol !== 'Consulta');
 function coincideU(lista, u) {
   u = u || S.ses.user; const nom = String(u.nombre || '').toLowerCase(), mail = String(u.mail || '').toLowerCase(), pri = nom.split(/\s+/)[0];
@@ -598,7 +663,7 @@ function cumplHoy(temas) {
 const AÑOS = () => { const c = +HOY().slice(0, 4), a = []; for (let y = 2022; y <= c; y++) a.push(y); return a; };
 function anual(t, y) {
   const hoy = HOY(), cur = +hoy.slice(0, 4), d = +t.dias;
-  const L = regsDe(t.id).filter(r => anioReg(r) === y);
+  const L = regsDeU(t).filter(r => anioReg(r) === y);
   const hechas = L.filter(r => r.tipo === 'Realizado').reduce((s, r) => s + (+r.cantidad > 1 ? +r.cantidad : 1), 0);
   let esp = null;
   if (d > 0 && t.activo !== 'No' && y >= (+t.exigible_desde || 2023) && y <= cur)
@@ -613,8 +678,31 @@ function ocurrencias(t, e, s, f) {
   const le = f < P ? 0 : Math.floor(diffDays(f, P) / d) + 1, lt = s <= P ? 0 : Math.floor((diffDays(s, P) - 1) / d) + 1;
   return Math.max(0, le - lt);
 }
-const temas = () => (S.data ? S.data.temas : []).slice().sort((a, b) => String(a.rubro).localeCompare(b.rubro, 'es') || String(a.tema).localeCompare(b.tema, 'es'));
+const temasBase = () => (S.data ? S.data.temas : []).slice().sort((a, b) => String(a.rubro).localeCompare(b.rubro, 'es') || String(a.tema).localeCompare(b.tema, 'es'));
 const tema = id => (S.data ? S.data.temas : []).find(t => sid(t.id) === sid(id));
+// ---- Edificios CR / CIM: un tema puede hacerse en uno o en los dos; cada edificio es una "unidad" con su estado y su frecuencia.
+const EDIFICIOS = ['CR', 'CIM'];
+const edLista = v => String(v || '').split(',').map(x => x.trim().toUpperCase()).filter(x => EDIFICIOS.indexOf(x) >= 0).filter((x, i, a) => a.indexOf(x) === i);
+const edsT = t => t ? edLista((t._base || t).edificios) : [];
+const dosEd = t => edsT(t).length > 1;
+const edCruzan = (a, b) => !a.length || !b.length || a.some(x => b.indexOf(x) >= 0);
+const aplicaEd = (r, ed) => !ed || edCruzan(edLista(r.edificio), [ed]);
+let EDI = LS.get('cumpl_edif', 'Todo');
+const frecEd = t => { try { return JSON.parse((t._base || t).frec_edificio || '{}') || {}; } catch (e) { return {}; } };
+function unidad(t, ed) {
+  t = t._base || t; if (!ed) return t;
+  const f = frecEd(t)[ed] || {}, u = Object.assign({}, t, { _ed: ed, _base: t });
+  if (edsT(t).length > 1 && f.frecuencia) { u.frecuencia = f.frecuencia; u.dias = +f.dias > 0 ? +f.dias : (FREC[f.frecuencia] != null ? FREC[f.frecuencia] : ''); }
+  return u;
+}
+const unidadesDe = t => { const E = edsT(t); return E.length ? E.map(ed => unidad(t, ed)) : [t]; };
+const todasUnidades = () => [].concat(...temasBase().map(unidadesDe));
+const temas = () => todasUnidades().filter(u => !u._ed || EDI === 'Todo' || u._ed === EDI);
+function temaU(id, ed) { const t = tema(id); if (!t) return null; const E = edsT(t); if (!E.length) return t; return unidad(t, E.indexOf(ed) >= 0 ? ed : E.indexOf(EDI) >= 0 ? EDI : E[0]); }
+const hrefU = t => encodeURIComponent(sid(t.id)) + (t._ed && dosEd(t) ? '/' + t._ed : '');
+const edTag = t => t && t._ed && EDI === 'Todo' ? ` <span class="edtag e${t._ed}">${t._ed}</span>` : '';
+const regsDeU = t => regsDe(t.id).filter(r => aplicaEd(r, t._ed));
+const sinClasificar = () => (S.data ? S.data.regs : []).filter(r => !edLista(r.edificio).length && dosEd(tema(r.tema_id)));
 const esAdmin = () => S.ses && S.ses.user && S.ses.user.rol === 'Administrador';
 const textoDias = e => e.dr == null ? '' : e.dr < 0 ? 'vencido hace ' + (-e.dr) + ' d' : e.dr === 0 ? 'vence hoy' : 'vence en ' + e.dr + ' d';
 
@@ -917,12 +1005,13 @@ const ICO = {
   wrench: '<path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-2 2-1.3-1.3a4 4 0 0 1-5-5L4 17.4 6.6 20l8.7-8.7"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
   zap: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+  factory: '<path d="M3 21V10l6 4V10l6 4V6l6 3v12z"/><path d="M7 17h2M12 17h2M17 17h1"/>',
   qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3"/>'
 };
 const ic = (n, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n] || ''}</svg>`;
 // Los textos con emoji (botones, menús) se cambian por íconos de línea al mostrarse.
 const EMO = { '🏠': 'home', '📋': 'list', '➕': 'plus', '⚠️': 'alert', '⚠': 'alert', '☰': 'menu', '🗓️': 'grid', '📅': 'cal', '🗂️': 'folders', '📁': 'folder', '🖨️': 'print', '📷': 'camera',
-  '🏷️': 'tag', '⚙️': 'gear', '📄': 'doc', '👁': 'eye', '📎': 'clip', '✎': 'pencil', '🖼️': 'image', '☁️': 'cloud', '🔧': 'wrench', '🔍': 'search', '⚡': 'zap' };
+  '🏷️': 'tag', '⚙️': 'gear', '📄': 'doc', '👁': 'eye', '📎': 'clip', '✎': 'pencil', '🖼️': 'image', '☁️': 'cloud', '🔧': 'wrench', '🔍': 'search', '⚡': 'zap', '🏭': 'factory' };
 const EMO_RE = new RegExp('(' + Object.keys(EMO).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')️?', 'g');
 function iconizar(root) {
   if (!root || root.nodeType !== 1 && root.nodeType !== 11) return;
@@ -944,7 +1033,7 @@ function shell(vista) {
   const nvenc = S.data ? temas().map(estado).filter(e => e.est === 'Vencido').length : 0;
   const ncv = S.data ? S.data.ncs.filter(n => n.estado !== 'Cerrada' && n.compromiso && n.compromiso < HOY()).length : 0;
   const on = v => vista === v ? 'on' : '';
-  const side = [['inicio', '🏠', 'Hoy'], ['buscar', '🔍', 'Buscar'], ['temas', '📋', 'Temas']].concat(puedeCargar() ? [['cargar', '➕', 'Cargar documentos']] : []).concat([['nc', '⚠️', 'No conformidades'],
+  const side = [['inicio', '🏠', 'Hoy'], ['buscar', '🔍', 'Buscar'], ['temas', '📋', 'Temas'], ['equipos', '🏭', 'Equipos']].concat(puedeCargar() ? [['cargar', '➕', 'Cargar documentos']] : []).concat([['nc', '⚠️', 'No conformidades'],
     ['matriz', '🗓️', 'Matriz por año'], ['plan', '📅', 'Plan 12 meses'], ['inspeccion', '🗂️', 'Carpeta para inspección'], ['informe', '🖨️', 'Informe gerencia'], ['qr', '📷', 'Escanear QR'], ['etiquetas', '🏷️', 'Etiquetas QR'], ['ayuda', '📋', 'Guía de uso']])
     .concat(esAdmin() ? [['admin', '⚙️', 'Administración']] : []).concat([['mas', '☰', 'Más']]);
   return `
@@ -957,6 +1046,7 @@ function shell(vista) {
     <div class="t">Cumplimiento técnico<small>FLENI Escobar${S.data ? ' · datos de ' + new Date(S.data.t || Date.now()).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''}</small></div>
     <a href="#buscar" class="busb" aria-label="Buscar" title="Buscar">${ic('search')}</a>
     <button id="syncb" class="syncb" title="Sincronizar"></button>
+    <div class="edbar${vista === 'cargar' ? ' nocel' : ''}" role="tablist" aria-label="Edificio">${['CR', 'CIM', 'Todo'].map(k => `<button type="button" data-edi="${k}" class="${EDI === k ? 'on e' + k : ''}" aria-selected="${EDI === k}">${k === 'Todo' ? 'Todo' : 'Edificio ' + k}</button>`).join('')}</div>
   </header>
   <main><div class="wrap" id="main"></div></main>
   <nav class="bot">
@@ -964,7 +1054,7 @@ function shell(vista) {
     <a href="#temas" class="${on('temas') || on('tema')}"><b>📋</b>Temas${nvenc ? `<span class="badge">${nvenc}</span>` : ''}</a>
     ${puedeCargar() ? `<a href="#cargar" class="plus ${on('cargar')}"><b>+</b>Cargar</a>` : `<a href="#plan" class="${on('plan')}"><b>📅</b>Plan</a>`}
     <a href="#nc" class="${on('nc')}"><b>⚠️</b>NC${ncv ? `<span class="badge">${ncv}</span>` : ''}</a>
-    <a href="#mas" class="${['mas', 'matriz', 'plan', 'informe', 'inspeccion', 'admin', 'qr', 'etiquetas', 'ayuda'].indexOf(vista) >= 0 ? 'on' : ''}"><b>☰</b>Más</a>
+    <a href="#mas" class="${['mas', 'matriz', 'plan', 'informe', 'inspeccion', 'admin', 'qr', 'etiquetas', 'ayuda', 'equipos', 'equipo'].indexOf(vista) >= 0 ? 'on' : ''}"><b>☰</b>Más</a>
   </nav>`;
 }
 function render() {
@@ -974,6 +1064,7 @@ function render() {
   const r = ruta();
   app.innerHTML = shell(r.v);
   $('#syncb').onclick = () => sincronizar(false);
+  document.querySelectorAll('[data-edi]').forEach(b => b.onclick = () => { EDI = b.dataset.edi; LS.set('cumpl_edif', EDI); render(); });
   pintarSync();
   const main = $('#main');
   if (!S.data) { main.innerHTML = `<div class="card"><b>Cargando los datos…</b><div class="muted small">${h(S.lastErr || 'La primera vez hace falta conexión.')}</div></div>`; return; }
@@ -1046,13 +1137,14 @@ RUTAS.inicio = main => {
   const prox30 = M.filter(x => !x.e.g && x.e.dr != null && x.e.dr >= 0 && x.e.dr <= 30 && x.e.est !== 'Falta documento').sort((a, b) => a.e.dr - b.e.dr);
   const misNC = S.data.ncs.filter(n => n.estado !== 'Cerrada' && (todos ? (n.compromiso && n.compromiso < hoy) : coincideU(n.responsable)));
   const pc = puedeCargar();
-  const itemHoy = (x, tipo) => { const t = x.t, e = x.e, tid = encodeURIComponent(sid(t.id));
-    return `<div class="hoyit ${tipo}"><a class="hoyh" href="#tema/${tid}"><b>${h(t.tema)}</b><span>${e.est === 'Sin registro' ? 'Sin ningún registro' : e.dr < 0 ? 'Venció hace ' + (-e.dr) + ' días' : e.est === 'Falta documento' ? 'Falta el documento' : 'Vence el ' + fmtD(e.prox) + ' (en ' + e.dr + ' d)'}${t.frecuencia ? ' · ' + h(t.frecuencia) : ''}${t.proveedor ? ' · ' + h(t.proveedor) : ''}</span></a>
+  const itemHoy = (x, tipo) => { const t = x.t, e = x.e, tid = hrefU(t);
+    return `<div class="hoyit ${tipo}"><a class="hoyh" href="#tema/${tid}"><b>${h(t.tema)}${edTag(t)}</b><span>${e.est === 'Sin registro' ? 'Sin ningún registro' : e.dr < 0 ? 'Venció hace ' + (-e.dr) + ' días' : e.est === 'Falta documento' ? 'Falta el documento' : 'Vence el ' + fmtD(e.prox) + ' (en ' + e.dr + ' d)'}${t.frecuencia ? ' · ' + h(t.frecuencia) : ''}${t.proveedor ? ' · ' + h(t.proveedor) : ''}</span></a>
       ${e.g ? `<div class="hoyg">${h(textoGestion(e.g))}</div>` : ''}
-      ${pc ? `<div class="row" style="margin-top:8px">${e.g ? `<a class="btn sm sec grow" href="#tema/${tid}">Ver gestión</a>` : `<button class="btn sm sec grow" data-gest="${h(sid(t.id))}">Poner en gestión</button>`}<a class="btn sm acc grow" href="#cargar/${tid}">Cargar documento</a></div>` : ''}</div>`; };
+      ${pc ? `<div class="row" style="margin-top:8px">${e.g ? `<a class="btn sm sec grow" href="#tema/${tid}">Ver gestión</a>` : `<button class="btn sm sec grow" data-gest="${h(sid(t.id) + '|' + (t._ed || ''))}">Poner en gestión</button>`}<a class="btn sm acc grow" href="#cargar/${tid}">Cargar documento</a></div>` : ''}</div>`; };
   main.innerHTML = `
     <h1 style="margin-bottom:2px">Hola, ${h(S.ses.user.nombre)}</h1>
-    <div class="small muted" style="margin-bottom:12px">${todos ? 'Todo lo que necesita atención' : 'Lo tuyo para hoy · temas donde figurás en "Avisar a"'}</div>
+    <div class="small muted" style="margin-bottom:12px">${EDI === 'Todo' ? 'Los dos edificios' : '<b>Edificio ' + EDI + '</b>'} · ${todos ? 'todo lo que necesita atención' : 'lo tuyo para hoy · temas donde figurás en "Avisar a"'}</div>
+    ${esAdmin() && (temasBase().some(t => !edsT(t).length) || sinClasificar().length) ? `<a class="card edpend" href="#admin/edificios"><b>Edificios para completar</b><span>${[temasBase().filter(t => !edsT(t).length).length ? temasBase().filter(t => !edsT(t).length).length + ' tema(s) sin edificio (se ven en los dos)' : '', sinClasificar().length ? sinClasificar().length + ' registro(s) para clasificar' : ''].filter(Boolean).join(' · ')}. Administración › Edificios ›</span></a>` : ''}
     ${LS.get('cumpl_guia_vista', 0) ? '' : '<a class="card gnew" href="#ayuda"><b>¿Primera vez en la app?</b> Mirá la guía de uso: 3 minutos, según tu rol. ›</a>'}
     <div class="hoycnt"><a href="#hoy-v" class="v"><b>${venc.length}</b><span>para atender</span></a><a href="#hoy-g" class="g"><b>${enG.length}</b><span>en gestión</span></a><a href="#hoy-p" class="p"><b>${prox30.length}</b><span>en 30 días</span></a></div>
     ${venc.length ? `<h2 id="hoy-v">Vencido o sin documento</h2>${venc.map(x => itemHoy(x, 'v')).join('')}` : ''}
@@ -1068,11 +1160,11 @@ RUTAS.inicio = main => {
     <div class="estgrid">${['Vencido', 'Falta documento', 'Por vencer', 'Vigente', 'Sin registro', 'Sin frecuencia'].map(k => `<a class="est" href="#temas/${encodeURIComponent(k)}" style="color:${EST[k][0]};background:${EST[k][1]}"><b>${cnt[k]}</b><span>${k}</span></a>`).join('')}</div>
     `;
   main.querySelectorAll('.hoycnt a').forEach(a => a.onclick = ev => { ev.preventDefault(); const d = document.getElementById(a.getAttribute('href').slice(1)); if (d) d.scrollIntoView({ behavior: 'smooth' }); });
-  main.querySelectorAll('[data-gest]').forEach(b => b.onclick = () => gestionForm(tema(b.dataset.gest)));
+  main.querySelectorAll('[data-gest]').forEach(b => b.onclick = () => { const [id, ed] = b.dataset.gest.split('|'); gestionForm(temaU(id, ed)); });
 };
 function liTema(t, e) {
   e = e || estado(t);
-  return `<a class="li" href="#tema/${encodeURIComponent(sid(t.id))}">${pillE(e)}<div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}${e.prox ? ' · próx. ' + fmtD(e.prox) : ''}${e.g ? ' · <b style="color:var(--def)">' + h(textoGestion(e.g)) + '</b>' : ''}</span></div>
+  return `<a class="li" href="#tema/${hrefU(t)}">${pillE(e)}<div class="nm"><b>${h(t.tema)}${edTag(t)}</b><span>${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}${e.prox ? ' · próx. ' + fmtD(e.prox) : ''}${e.eqTotal ? ' · <b>' + (e.est === 'Vigente' ? e.eqTotal + ' equipos al día' : e.eqMal + ' de ' + e.eqTotal + ' equipos: ' + e.est.toLowerCase()) + '</b>' : ''}${e.g ? ' · <b style="color:var(--def)">' + h(textoGestion(e.g)) + '</b>' : ''}</span></div>
     <div class="dias" style="color:${e.dr < 0 ? 'var(--bad)' : e.dr <= (+t.aviso1 || 30) ? 'var(--warn)' : 'var(--mut)'}">${e.dr == null ? '' : e.dr < 0 ? 'hace ' + (-e.dr) + ' d' : e.dr + ' d'}</div></a>`;
 }
 
@@ -1105,7 +1197,7 @@ RUTAS.temas = (main, a) => {
 
 // ============ PANTALLA: FICHA DEL TEMA ============
 const evReg = r => `<div class="ev ${r.tipo === 'No realizado' ? 'nr' : r.tipo !== 'Realizado' ? 'nd' : ''}">
-        <div class="d">${r.fecha ? fmtD(r.fecha) : h(r.anio) + ' (año)'} · ${h(r.tipo)}${+r.cantidad > 1 ? ' · ' + r.cantidad + ' ejecuciones' : ''}</div>
+        <div class="d">${r.fecha ? fmtD(r.fecha) : h(r.anio) + ' (año)'} · ${h(r.tipo)}${+r.cantidad > 1 ? ' · ' + r.cantidad + ' ejecuciones' : ''}${nombresEq(r) ? ` <span class="eqchip">${h(nombresEq(r))}</span>` : ''}</div>
         <div class="small muted">${[r.resultado, r.proveedor, r.certificado && 'N° ' + r.certificado, r.cargado_por && 'cargó ' + r.cargado_por].filter(Boolean).map(h).join(' · ')}</div>
         ${r.observaciones ? `<div class="small">✎ ${h(r.observaciones)}</div>` : ''}
         <div class="row" style="margin-top:6px">
@@ -1114,6 +1206,22 @@ const evReg = r => `<div class="ev ${r.tipo === 'No realizado' ? 'nr' : r.tipo !
           ${puedeCargar() && r.link ? `<button class="btn sm ghost" data-adj="${r.n}" title="Agregar otro archivo a este registro">+ Archivo</button>` : ''}
           ${esAdmin() ? `<button class="btn sm ghost" data-edit="${r.n}">Editar</button>` : ''}
         </div>${adjuntosDe(r).length ? `<div class="adjs">${adjuntosDe(r).map(a => `<span class="adj"><button class="lnk" data-ver="${h(a.link)}">${ic('clip')} ${h(a.etiqueta)}<small>${h(a.archivo)}</small></button>${esAdmin() ? `<button class="x2" data-qadj="${r.n}" data-l="${h(a.link)}" aria-label="Quitar ${h(a.etiqueta)}">✕</button>` : ''}</span>`).join('')}</div>` : ''}</div>`;
+// Registros de un mismo documento con varias fechas (mismo "grupo") se muestran juntos.
+function htmlHistorial(R) {
+  const vistos = {}, out = [];
+  R.forEach(r => {
+    if (!r.grupo) return out.push(evReg(r));
+    if (vistos[r.grupo]) return; vistos[r.grupo] = 1;
+    const G = R.filter(x => x.grupo === r.grupo).sort((a, b) => String(a.fecha || a.anio).localeCompare(String(b.fecha || b.anio)));
+    if (G.length === 1) return out.push(evReg(r));
+    const otros = [...new Set(S.data.regs.filter(x => x.grupo === r.grupo && sid(x.tema_id) !== sid(r.tema_id)).map(x => (tema(x.tema_id) || { tema: x.tema_id }).tema))];
+    const base = evReg(G[G.length - 1]).replace(/<div class="d">[\s\S]*?<\/div>/, `<div class="d">Documento con ${G.length} fechas · ${h(r.tipo)}${nombresEq(r) ? ` <span class="eqchip">${h(nombresEq(r))}</span>` : ''}</div>
+      <div class="gfechas">${G.map(x => esAdmin() ? `<button class="gf" data-edit="${x.n}" title="Corregir esta fecha">${x.fecha ? fmtD(x.fecha).slice(0, 5) + '/' + String(x.fecha).slice(2, 4) : x.anio}</button>` : `<span class="gf">${x.fecha ? fmtD(x.fecha).slice(0, 5) + '/' + String(x.fecha).slice(2, 4) : x.anio}</span>`).join('')}</div>
+      ${otros.length ? `<div class="small muted">También cargado en: ${h(otros.join(', '))}</div>` : ''}`);
+    out.push(base);
+  });
+  return out.join('');
+}
 const adjuntosDe = r => { try { return JSON.parse(r.adjuntos || '[]'); } catch (e) { return []; } };
 const ETIQUETAS = ['Informe técnico', 'Planilla de mediciones', 'Certificado de calibración', 'Fotos', 'Factura / remito', 'Otro'];
 // Agregar otro archivo a un registro que ya existe
@@ -1144,33 +1252,41 @@ function bindRegs(cont, t, L, antes) {
   });
 }
 RUTAS.tema = async (main, a) => {
-  const t = tema(a[0]);
+  const t = temaU(a[0], a[1]);
   if (!t) { main.innerHTML = `<div class="card">No encontré el tema ${h(a[0])}. <a href="#temas">Volver</a></div>`; return; }
-  const e = estado(t), cola = (await DB.all()).filter(x => x.accion === 'guardar_registro' && x.payload.reg.tema_id === t.id);
-  const R = regsDe(t.id).slice().sort((x, y) => fechaEf(y, HOY()).localeCompare(fechaEf(x, HOY())) || (+y.n) - (+x.n));
-  const ncs = S.data.ncs.filter(n => n.tema_id === t.id);
+  const e = estado(t), cola = (await DB.all()).filter(x => x.accion === 'guardar_registro' && x.payload.reg.tema_id === t.id && aplicaEd(x.payload.reg, t._ed));
+  const R = regsDeU(t).slice().sort((x, y) => fechaEf(y, HOY()).localeCompare(fechaEf(x, HOY())) || (+y.n) - (+x.n));
+  const ncs = S.data.ncs.filter(n => n.tema_id === t.id && aplicaEd(n, t._ed));
+  const EDS = edsT(t), sinC = R.filter(r => dosEd(t) && !edLista(r.edificio).length);
   const notas = ((S.data.notas) || []).filter(n => sid(n.tema_id) === sid(t.id)).sort((a, b) => String(b.fecha_hora).localeCompare(String(a.fecha_hora)));
   const notasCola = (await DB.all()).filter(x => x.accion === 'guardar_nota' && sid(x.payload.tema_id) === sid(t.id));
   main.innerHTML = `
     <div class="small muted"><a href="#temas">‹ Temas</a> · ${h(t.id)} · ${h(t.rubro)}</div>
     <h1 style="margin-top:6px">${h(t.tema)}</h1>
+    <div class="small muted edwhere">${EDS.length ? 'Se hace en ' + EDS.map(x => `<span class="edtag e${x}">${x}</span>`).join(' ') : 'Sin edificio asignado'}${esAdmin() ? ' · <a href="#admin/edificios">' + (EDS.length ? 'Cambiar edificios' : 'Asignar edificio') + '</a>' : ''}</div>
+    ${EDS.length > 1 ? `<div class="edcols">${EDS.map(x => { const u = unidad(t, x), ue = estado(u); return `<a class="edcol e${x} ${x === t._ed ? 'on' : ''}" href="#tema/${encodeURIComponent(sid(t.id))}/${x}"><div class="row" style="flex-wrap:nowrap"><b class="grow">Edificio ${x}</b>${pillE(ue)}</div><div class="small">${h(u.frecuencia || 'sin frecuencia')}${ue.prox ? ' · ' + (ue.dr < 0 ? 'venció ' : 'vence ') + fmtD(ue.prox) : ''}</div>${x === t._ed ? '<div class="small edver">Viendo este edificio</div>' : '<div class="small edver">Ver este edificio ›</div>'}</a>`; }).join('')}</div>
+      ${sinC.length && esAdmin() ? `<a class="card edpend" href="#admin/edificios"><b>${sinC.length} registro(s) para clasificar</b><span>Cargados antes de separar por edificio. Mientras no los clasifiques, cuentan para los dos. Clasificar ›</span></a>` : ''}
+      <h2 style="margin-top:14px">Edificio ${t._ed}</h2>` : ''}
     <div class="card">
       <div class="row">${pillE(e)}<span class="grow small"><b>${h(textoDias(e))}</b>${e.prox ? ' · próxima ' + fmtD(e.prox) : ''}${e.porCert ? ' (según el certificado)' : ''}</span></div>
       ${e.last ? `<div class="small muted" style="margin-top:6px">Última: ${e.exacta ? fmtD(e.last.fecha) : 'año ' + h(e.last.anio) + ' (sin fecha exacta)'}</div>` : ''}
       <div class="row" style="margin-top:12px">
-        ${puedeCargar() ? `<a class="btn acc grow" href="#cargar/${encodeURIComponent(sid(t.id))}">➕ Cargar documentos</a>` : ''}
+        ${puedeCargar() ? `<a class="btn acc grow" href="#cargar/${hrefU(t)}">➕ Cargar documentos${dosEd(t) ? ' ' + t._ed : ''}</a>` : ''}
         ${puedeCargar() && !e.g && ['Vencido', 'Falta documento', 'Por vencer', 'Sin registro'].indexOf(e.est) >= 0 ? '<button class="btn sec grow" id="pgest">🔧 Poner en gestión</button>' : ''}
         ${e.last && e.last.link ? `<button class="btn sec grow" data-ver="${h(e.last.link)}">📄 Último documento</button>` : ''}
       </div>
     </div>
     ${e.g ? htmlGestion(t, e.g) : ''}
+    ${e.eqs || String(t.por_equipo) === 'Sí' ? `<h2>Equipos (${(e.eqs || []).length})</h2>
+      <div class="list">${(e.eqs || []).map(x => `<a class="li" href="#equipo/${encodeURIComponent(x.eq.id)}">${pill(x.est)}<div class="nm"><b>${h(x.eq.nombre)}</b><span>${h(x.eq.ubicacion || x.eq.id)}${x.last ? ' · último ' + (x.exacta ? fmtD(x.last.fecha) : x.last.anio) : ''}${x.prox ? ' · vence ' + fmtD(x.prox) : ''}</span></div>›</a>`).join('') || `<div class="li muted">Todavía no hay equipos de tipo ${h(t.tipo_equipo || '—')}.</div>`}</div>
+      ${puedeCargar() ? '<button class="btn sm sec" id="neq" style="margin-bottom:8px">+ Equipo</button>' : ''}` : ''}
     <h2>Cumplimiento por año</h2>
     <div class="yrs">${AÑOS().map(y => { const c = anual(t, y); return `<button type="button" data-anio="${y}" style="background:${y === 2022 ? 'var(--nab)' : colorPct(c.p)}" aria-label="Ver ${y}"><span>${y}</span><b>${c.esp == null ? (c.hechas || '–') : pct(c.p)}</b><span class="small">${c.esp == null ? '' : c.hechas + '/' + c.esp}${c.obs.length ? ' ✎' : ''}</span></button>`; }).join('')}</div>
     <div class="small muted" style="margin-top:6px">Tocá un año para ver sus documentos o cargar uno.</div>
     <h2>Historial</h2>
     <div class="card">
       ${cola.map(x => `<div class="ev pq"><div class="d">${x.payload.reg.fecha ? fmtD(x.payload.reg.fecha) : x.payload.reg.anio} · ${h(x.payload.reg.tipo)}</div><div class="small" style="color:var(--acc);font-weight:700">${x.estado === 'error' ? '⚠ Error al enviar: ' + h(x.error) : '⇡ Pendiente de envío'}</div></div>`).join('')}
-      ${R.map(evReg).join('') || (cola.length ? '' : '<div class="muted">Sin registros todavía.</div>')}
+      ${htmlHistorial(R) || (cola.length ? '' : '<div class="muted">Sin registros todavía.</div>')}
     </div>
     <h2>Notas</h2>
     <div class="card notas">
@@ -1179,11 +1295,11 @@ RUTAS.tema = async (main, a) => {
       ${notas.map(n => `<div class="nota"><div class="small muted"><b>${h(n.usuario)}</b> · ${h(String(n.fecha_hora))}${esAdmin() || n.usuario === S.ses.user.nombre ? ` · <a href="#" data-bn="${h(n.id)}">borrar</a>` : ''}</div><div style="white-space:pre-wrap">${h(n.texto)}</div></div>`).join('') || (notasCola.length ? '' : '<div class="small muted">Todavía no hay notas. Sirven para dejar en qué quedó el tema: llamados, visitas, pedidos.</div>')}
     </div>
     ${ncs.length ? `<h2>No conformidades</h2><div class="list">${ncs.map(liNC).join('')}</div>` : ''}
-    <div class="row noprint">${puedeCargar() ? `<a class="btn ghost" href="#nc/nueva/${encodeURIComponent(sid(t.id))}">⚠️ Nueva no conformidad</a>` : ''}${esAdmin() ? `<button class="btn ghost" id="fa" type="button">⚙️ Frecuencia y avisos</button><a class="btn ghost" href="#admin/tema/${encodeURIComponent(sid(t.id))}">Editar tema</a>` : ''}</div>
+    <div class="row noprint">${puedeCargar() ? `<a class="btn ghost" href="#nc/nueva/${hrefU(t)}">⚠️ Nueva no conformidad</a>` : ''}${esAdmin() ? `<button class="btn ghost" id="fa" type="button">⚙️ Frecuencia y avisos</button><a class="btn ghost" href="#admin/tema/${encodeURIComponent(sid(t.id))}">Editar tema</a>` : ''}</div>
     <h2>Datos del tema</h2>
     <div class="card kv">
       <div>Sector / equipo</div><div>${h(t.sector) || '–'}</div>
-      <div>Frecuencia</div><div>${h(t.frecuencia) || '<i>a definir</i>'}${+t.dias ? ' (' + t.dias + ' días)' : ''}</div>
+      <div>Frecuencia</div><div>${h(t.frecuencia) || '<i>a definir</i>'}${+t.dias ? ' (' + t.dias + ' días)' : ''}${dosEd(t) ? ' · Edificio ' + t._ed : ''}</div>
       <div>Norma</div><div>${h(t.norma) || '–'} ${t.norma_verificada && t.norma_verificada !== 'Sí' ? `<span class="pill" style="background:var(--warnb);color:var(--warn)">${h(t.norma_verificada)}</span>` : ''}</div>
       <div>Riesgo</div><div>${h(t.riesgo) || '–'}</div>
       <div>Responsable</div><div>${h(t.responsable) || '–'}</div>
@@ -1198,9 +1314,10 @@ RUTAS.tema = async (main, a) => {
   main.querySelectorAll('[data-bn]').forEach(b => b.onclick = async ev => { ev.preventDefault(); if (!confirm('¿Borrar esta nota?')) return;
     try { await api('borrar_nota', { id: b.dataset.bn }); toast('Nota borrada.'); sincronizar(true); } catch (e) { toast(e.red ? 'Hace falta conexión.' : e.message, true); } });
   main.querySelectorAll('[data-anio]').forEach(b => b.onclick = () => verAnio(t, +b.dataset.anio, cola));
+  const neq = $('#neq'); if (neq) neq.onclick = () => equipoForm(null, t.tipo_equipo, () => RUTAS.tema(main, a));
   const pg = $('#pgest'); if (pg) pg.onclick = () => gestionForm(t);
   const ge = main.querySelector('[data-gedit]'); if (ge) ge.onclick = () => gestionForm(t, e.g);
-  const ant = ((S.data.gestiones) || []).filter(g => g.estado === 'Cerrada' && sid(g.tema_id) === sid(t.id));
+  const ant = ((S.data.gestiones) || []).filter(g => g.estado === 'Cerrada' && sid(g.tema_id) === sid(t.id) && aplicaEd(g, t._ed));
   if (ant.length) main.insertAdjacentHTML('beforeend', `<h2>Gestiones anteriores</h2><div class="list">${ant.reverse().map(g => `<div class="li"><div class="nm"><b>${h(g.id)} · prevista ${fmtD(String(g.fecha_prevista).slice(0, 10))}${g.proveedor ? ' · ' + h(g.proveedor) : ''}</b><span>Cerrada ${h(g.cerrada_el)} por ${h(g.cerrada_por)} · ${h(g.cierre)}</span></div>${g.presupuesto_link ? `<button class="btn sm ghost" data-ver="${h(g.presupuesto_link)}">📄</button>` : ''}</div>`).join('')}</div>`);
   main.querySelectorAll('.list [data-ver]').forEach(b => b.onclick = () => verDoc(b.dataset.ver, t.tema));
   const fa = $('#fa'); if (fa) fa.onclick = () => editarFrecAvisos(t, () => { if (location.hash.indexOf('#tema/') === 0) render(); });
@@ -1208,19 +1325,19 @@ RUTAS.tema = async (main, a) => {
 };
 // Documentos de un tema en un año, con opción de cargar uno para ese año.
 function verAnio(t, y, cola) {
-  const c = anual(t, y), L = regsDe(t.id).filter(r => anioReg(r) === y).sort((a, b) => fechaEf(b, HOY()).localeCompare(fechaEf(a, HOY())) || (+b.n) - (+a.n));
+  const c = anual(t, y), L = regsDeU(t).filter(r => anioReg(r) === y).sort((a, b) => fechaEf(b, HOY()).localeCompare(fechaEf(a, HOY())) || (+b.n) - (+a.n));
   const pend = (cola || []).filter(x => (x.payload.reg.fecha ? +String(x.payload.reg.fecha).slice(0, 4) : +x.payload.reg.anio) === y);
   const falta = c.esp != null ? Math.max(0, c.esp - c.hechas) : 0;
   modal(t.tema + ' · ' + y, `<div class="row"><div class="grow"><b style="font-size:20px">${c.esp == null ? (c.hechas ? c.hechas + ' realizado(s)' : 'Sin exigencia este año') : pct(c.p)}</b>
       <div class="small muted">${c.esp == null ? (y === 2022 ? '2022 queda como antecedente, no cuenta para el %.' : '') : c.hechas + ' de ' + c.esp + ' esperado(s)' + (y === +HOY().slice(0, 4) ? ' a la fecha' : '')}</div></div></div>
     ${falta ? `<div class="sel" style="background:var(--warnb);border-color:var(--warn)">⚠ Falta${falta > 1 ? 'n' : ''} ${falta} documento${falta > 1 ? 's' : ''} de ${y}. Si lo tenés (en Drive o en papel), cargalo acá.</div>` : ''}
-    <a class="btn acc block ${puedeCargar() ? '' : 'hidden'}" style="margin-top:12px" href="#cargar/${encodeURIComponent(sid(t.id))}" data-cargar>➕ Cargar documento de ${y}</a>
+    <a class="btn acc block ${puedeCargar() ? '' : 'hidden'}" style="margin-top:12px" href="#cargar/${hrefU(t)}" data-cargar>➕ Cargar documento de ${y}</a>
     <h2>Registros de ${y}</h2>
     <div class="card" style="margin-bottom:0">
       ${pend.map(x => `<div class="ev pq"><div class="d">${x.payload.reg.fecha ? fmtD(x.payload.reg.fecha) : x.payload.reg.anio} · ${h(x.payload.reg.tipo)}</div><div class="small" style="color:var(--acc);font-weight:700">⇡ Pendiente de envío</div></div>`).join('')}
       ${L.map(evReg).join('') || (pend.length ? '' : '<div class="muted">No hay nada cargado de este año.</div>')}
     </div>`, (mb, cerrar) => {
-    mb.querySelector('[data-cargar]').onclick = ev => { ev.preventDefault(); cerrar(); nuevaCarga(t.id); CARGA.anioSel = y; if (y !== +HOY().slice(0, 4)) { CARGA.fecha = ''; CARGA.anio = y; } ir('cargar/' + encodeURIComponent(sid(t.id))); };
+    mb.querySelector('[data-cargar]').onclick = ev => { ev.preventDefault(); cerrar(); nuevaCarga(t.id); CARGA.ed = dosEd(t) ? t._ed : ''; CARGA.anioSel = y; if (y !== +HOY().slice(0, 4)) { CARGA.fecha = ''; CARGA.anio = y; } ir('cargar/' + hrefU(t)); };
     bindRegs(mb, t, L, cerrar);
   });
 }
@@ -1281,7 +1398,7 @@ function editarFrecAvisos(t, alGuardar) {
   const av0 = String(t.avisar_a || '').toLowerCase().split(/[;,]/).map(x => x.trim()).filter(Boolean);
   const marcado = u => { const n = u.toLowerCase(), p = n.split(/\s+/)[0]; return av0.some(k => k === n || k === p || n.indexOf(k) === 0); };
   const e = estado(t);
-  modal('Frecuencia y avisos', `<div class="small muted">${h(t.tema)}${t.sector ? ' · ' + h(t.sector) : ''}</div>
+  modal('Frecuencia y avisos', `<div class="small muted">${h(t.tema)}${t.sector ? ' · ' + h(t.sector) : ''}${dosEd(t) ? ' · <b>Edificio ' + t._ed + '</b> (la frecuencia es de este edificio; los avisos son del tema)' : ''}</div>
     <label class="f">Frecuencia</label><select class="i" data-fr><option value="">A definir</option>${Object.keys(FREC).map(f => `<option ${t.frecuencia === f ? 'selected' : ''}>${f}</option>`).join('')}</select>
     <div class="small" data-prev style="margin-top:6px"></div>
     <div class="row" style="margin-top:4px">${[1, 2, 3].map(i => `<div class="grow"><label class="f">Aviso ${i}${i === 1 ? ' (días antes)' : ''}</label><input class="i" type="number" min="0" data-av="${i}" value="${h(t['aviso' + i])}"></div>`).join('')}</div>
@@ -1295,7 +1412,10 @@ function editarFrecAvisos(t, alGuardar) {
     fr.onchange = prev; prev();
     mb.querySelectorAll('[data-avs] .chip').forEach(c => c.onclick = () => c.classList.toggle('on'));
     mb.querySelector('[data-ok]').onclick = async () => {
-      const o = Object.assign({}, t, { frecuencia: fr.value, dias: fr.value in FREC ? FREC[fr.value] : '' });
+      const base = t._base || t, o = Object.assign({}, base);
+      if (t._ed && dosEd(t)) { const F = frecEd(base); F[t._ed] = { frecuencia: fr.value, dias: fr.value in FREC ? FREC[fr.value] : '' }; o.frec_edificio = JSON.stringify(F); }
+      else { o.frecuencia = fr.value; o.dias = fr.value in FREC ? FREC[fr.value] : ''; }
+      delete o._ed; delete o._base;
       mb.querySelectorAll('[data-av]').forEach(i => o['aviso' + i.dataset.av] = i.value.trim());
       o.avisar_a = [...mb.querySelectorAll('[data-avs] .chip.on')].map(c => c.dataset.n).join('; ');
       const b = mb.querySelector('[data-ok]'); b.disabled = true; b.textContent = 'Guardando…';
@@ -1306,11 +1426,107 @@ function editarFrecAvisos(t, alGuardar) {
 }
 
 
+
+// Bitácora de notas de un tema o de un equipo
+async function htmlNotas(id) {
+  const notas = ((S.data.notas) || []).filter(n => sid(n.tema_id) === sid(id)).sort((a, b) => String(b.fecha_hora).localeCompare(String(a.fecha_hora)));
+  const cola = (await DB.all()).filter(x => x.accion === 'guardar_nota' && sid(x.payload.tema_id) === sid(id));
+  return `<div class="card notas">
+      ${puedeCargar() ? `<div class="row" style="align-items:flex-end"><textarea class="i grow" data-nt rows="2" placeholder="Ej.: Mantenimiento cambió la válvula de seguridad."></textarea><button class="btn sec" data-ntok>Agregar</button></div>` : ''}
+      ${cola.map(x => `<div class="nota pq"><div class="small"><b>${h(S.ses.user.nombre)}</b> · pendiente de envío</div><div>${h(x.payload.texto)}</div></div>`).join('')}
+      ${notas.map(n => `<div class="nota"><div class="small muted"><b>${h(n.usuario)}</b> · ${h(String(n.fecha_hora))}${esAdmin() || n.usuario === S.ses.user.nombre ? ` · <a href="#" data-bn="${h(n.id)}">borrar</a>` : ''}</div><div style="white-space:pre-wrap">${h(n.texto)}</div></div>`).join('') || (cola.length ? '' : '<div class="small muted">Todavía no hay notas.</div>')}</div>`;
+}
+function bindNotas(cont, id, nombre, repintar) {
+  const ok = cont.querySelector('[data-ntok]'); if (ok) ok.onclick = async () => { const tx = cont.querySelector('[data-nt]').value.trim(); if (!tx) return; const d = new Date();
+    await encolar('guardar_nota', { tema_id: id, texto: tx, cuando: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) }, 'Nota · ' + nombre); repintar(); };
+  cont.querySelectorAll('[data-bn]').forEach(b => b.onclick = async ev => { ev.preventDefault(); if (!confirm('¿Borrar esta nota?')) return;
+    try { await api('borrar_nota', { id: b.dataset.bn }); toast('Nota borrada.'); sincronizar(true); } catch (e) { toast(e.red ? 'Hace falta conexión.' : e.message, true); } });
+}
+
+// ============ EQUIPOS ============
+let FEQ = '';
+RUTAS.equipos = (main, a) => {
+  if (a[0]) return RUTAS.equipo(main, a);
+  const pintar = () => {
+    const q = norm(FEQ), L = todosEq().filter(e => (EDI === 'Todo' || !edLista(e.edificio).length || edLista(e.edificio).indexOf(EDI) >= 0) && (!q || norm([e.id, e.nombre, e.tipo, e.ubicacion, e.marca, e.modelo, e.serie].join(' ')).indexOf(q) >= 0));
+    $('#eql').innerHTML = tiposEq().map(ti => { const M = L.filter(e => e.tipo === ti.tipo); if (!M.length) return '';
+      return `<h2>${h(ti.tipo)} (${M.length})</h2><div class="list">${M.map(e => { const es = estadoEquipo(e); return `<a class="li" href="#equipo/${encodeURIComponent(e.id)}">${es ? pill(es.est) : ''}<div class="nm"><b>${h(e.nombre)}${e.activo === 'No' ? ' (inactivo)' : ''}${edLista(e.edificio).map(x => ` <span class="edtag e${x}">${x}</span>`).join('')}</b><span>${h([e.id, e.ubicacion, e.marca].filter(Boolean).join(' · '))}</span></div>›</a>`; }).join('')}</div>`; }).join('')
+      || `<div class="card">${todosEq().length ? 'Sin resultados.' : 'Todavía no hay equipos. Se agregan con "+ Equipo" o al cargar un documento de un tema que se lleva por equipo.'}</div>`;
+  };
+  main.innerHTML = `<div class="row" style="margin-bottom:10px"><h1 class="grow" style="margin:0">Equipos</h1>${puedeCargar() ? '<button class="btn acc" id="neq">+ Equipo</button>' : ''}</div>
+    <input class="i" id="eqq" placeholder="🔍 Buscar por nombre, ubicación, marca, N° de serie…" value="${h(FEQ)}"><div id="eql" style="margin-top:6px"></div>`;
+  $('#eqq').oninput = e => { FEQ = e.target.value; pintar(); };
+  const n = $('#neq'); if (n) n.onclick = () => equipoForm(null, null, id => ir('equipo/' + encodeURIComponent(id)));
+  pintar();
+};
+// Estado del equipo = el peor de los temas que le aplican
+function estadoEquipo(e, T) {
+  const E = (T || temasDeEquipo(e)).map(t => { const x = estado(t); return (x.eqs || []).find(y => y.eq.id === e.id); }).filter(Boolean);
+  return E.sort((a, b) => (RANGO[a.est] ?? 9) - (RANGO[b.est] ?? 9))[0] || null;
+}
+RUTAS.equipo = async (main, a) => {
+  const e = equipo(a[0] === 'equipo' ? a[1] : a[0]);
+  if (!e) { main.innerHTML = `<div class="card">No encontré el equipo. <a href="#equipos">Volver</a></div>`; return; }
+  const T = temasDeEquipo(e), d = datosEq(e), ti = tiposEq().find(x => x.tipo === e.tipo) || { campos: [] };
+  const campos = [...new Set(ti.campos.concat(Object.keys(d)))];
+  const base = location.origin + location.pathname, q = qrcode(0, 'M'); q.addData(base + '#equipo/' + encodeURIComponent(e.id)); q.make();
+  const R = S.data.regs.filter(r => T.some(t => sid(t.id) === sid(r.tema_id) && aplicaEd(r, t._ed)) && aplicaEq(r, e.id)).sort((x, y) => fechaEf(y, HOY()).localeCompare(fechaEf(x, HOY())));
+  main.innerHTML = `<div class="small muted"><a href="#equipos">‹ Equipos</a> · ${h(e.tipo)}</div>
+    <div class="row" style="align-items:flex-start;margin-top:6px;flex-wrap:nowrap">
+      <div class="grow"><h1 style="margin:0">${h(e.nombre)}</h1><div class="muted">${edLista(e.edificio).length ? 'Edificio ' + edLista(e.edificio).join(' y ') + ' · ' : ''}${h(e.ubicacion || 'Sin ubicación')}</div>
+        <div class="row" style="margin-top:6px">${(() => { const es = estadoEquipo(e, T); return es ? pill(es.est) : ''; })()}<span class="eqchip">${h(e.id)}</span>${e.activo === 'No' ? '<span class="pill" style="background:var(--nab);color:var(--na)">Inactivo</span>' : ''}</div></div>
+      <div class="eqqr" title="QR del equipo">${q.createSvgTag({ cellSize: 3, margin: 1, scalable: true })}</div></div>
+    <div class="row" style="margin:12px 0">${e.foto ? `<button class="btn sm sec" data-ver="${h(e.foto)}">📷 Foto de la placa</button>` : ''}${puedeCargar() ? '<button class="btn sm sec" id="eqed">✎ Editar datos</button>' : ''}<a class="btn sm ghost" href="#etiquetas/eq/${encodeURIComponent(e.id)}">🏷️ Etiqueta QR</a></div>
+    <h2>Datos</h2>
+    <div class="card kv">
+      ${[['Marca', e.marca], ['Modelo', e.modelo], ['N° de serie', e.serie], ['Año', e.anio]].map(x => `<div>${x[0]}</div><div>${h(x[1]) || '–'}</div>`).join('')}
+      ${campos.map(k => `<div>${h(k)}</div><div>${h(d[k]) || '<span class="muted">sin cargar</span>'}</div>`).join('')}
+    </div>
+    <h2>Cumplimientos de este equipo</h2>
+    <div class="list">${T.map(t => { const x = (estado(t).eqs || []).find(y => y.eq.id === e.id) || {}; return `<div class="li"><div class="nm"><a href="#tema/${hrefU(t)}"><b>${h(t.tema)}${t._ed ? ` <span class="edtag e${t._ed}">${t._ed}</span>` : ''}</b></a><span>${h(t.frecuencia || '')}${x.prox ? ' · ' + (x.dr < 0 ? 'venció ' : 'vence ') + fmtD(x.prox) : ''}</span></div>${x.est ? pill(x.est) : ''}${puedeCargar() ? `<button class="btn sm sec" data-carg="${h(sid(t.id) + '|' + (t._ed || ''))}">Cargar</button>` : ''}</div>`; }).join('') || `<div class="li muted">Ningún tema se lleva por equipo para el tipo ${h(e.tipo)}. Se configura en el tema: "Se lleva por equipo".</div>`}</div>
+    <h2>Historial</h2>
+    <div class="card">${R.map(r => `<div class="ev"><div class="d">${r.fecha ? fmtD(r.fecha) : r.anio} · ${h((tema(r.tema_id) || { tema: r.tema_id }).tema)}</div><div class="small muted">${h([r.tipo, r.proveedor, r.certificado && 'N° ' + r.certificado, nombresEq(r)].filter(Boolean).join(' · '))}</div>${r.link ? `<button class="btn sm sec" data-ver="${h(r.link)}" style="margin-top:4px">📄 Ver</button>` : ''}</div>`).join('') || '<div class="muted">Sin registros todavía.</div>'}</div>
+    <h2>Notas</h2>${await htmlNotas(e.id)}`;
+  main.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => verDoc(b.dataset.ver, e.nombre));
+  main.querySelectorAll('[data-carg]').forEach(b => b.onclick = () => { const [id, ed] = b.dataset.carg.split('|'); nuevaCarga(id); CARGA.equipos = [e.id]; CARGA.ed = ed; ir('cargar/' + encodeURIComponent(id) + (ed && dosEd(tema(id)) ? '/' + ed : '')); });
+  const ed = $('#eqed'); if (ed) ed.onclick = () => equipoForm(e, null, () => RUTAS.equipo(main, a));
+  bindNotas(main, e.id, e.nombre, () => RUTAS.equipo(main, a));
+};
+function equipoForm(e, tipo, alGuardar) {
+  const st = { fotos: [] }, T = tiposEq(), d = e ? datosEq(e) : {};
+  let ti = e ? e.tipo : (tipo || (T[0] || {}).tipo);
+  modal(e ? 'Editar ' + e.nombre : 'Equipo nuevo', `<label class="f">Tipo</label><select class="i" data-tipo ${e ? 'disabled' : ''}>${T.map(x => `<option ${x.tipo === ti ? 'selected' : ''}>${h(x.tipo)}</option>`).join('')}</select>
+    <label class="f">Nombre</label><input class="i" data-k="nombre" value="${h(e ? e.nombre : '')}" placeholder="Ej.: Caldera 2, TGBT CIM, Grupo electrógeno 1">
+    <label class="f">Ubicación</label><input class="i" data-k="ubicacion" value="${h(e ? e.ubicacion : '')}" placeholder="Ej.: Sala de calderas, edificio A">
+    <label class="f">Edificio</label><select class="i" data-k="edificio"><option value="">—</option>${EDIFICIOS.map(x => `<option value="${x}" ${(e ? edLista(e.edificio).join(',') : (EDI !== 'Todo' ? EDI : '')) === x ? 'selected' : ''}>Edificio ${x}</option>`).join('')}</select>
+    <div class="row"><div class="grow"><label class="f">Marca</label><input class="i" data-k="marca" value="${h(e ? e.marca : '')}"></div><div class="grow"><label class="f">Modelo</label><input class="i" data-k="modelo" value="${h(e ? e.modelo : '')}"></div></div>
+    <div class="row"><div class="grow"><label class="f">N° de serie</label><input class="i" data-k="serie" value="${h(e ? e.serie : '')}"></div><div style="width:110px"><label class="f">Año</label><input class="i" data-k="anio" inputmode="numeric" value="${h(e ? e.anio : '')}"></div></div>
+    <b style="display:block;margin-top:14px">Datos técnicos <span class="small muted" style="font-weight:400">(todos opcionales)</span></b><div data-campos></div>
+    <label class="f">Foto de la placa ${e && e.foto ? '(ya cargada; elegí otra solo si cambia)' : '(opcional)'}</label><div data-dp></div>
+    ${e ? `<label class="f">Activo</label><select class="i" data-k="activo"><option ${e.activo !== 'No' ? 'selected' : ''}>Sí</option><option ${e.activo === 'No' ? 'selected' : ''}>No</option></select>` : ''}
+    <button class="btn acc block" style="margin-top:14px" data-ok>Guardar</button>`, (mb, cerrar) => {
+    const pc = () => { const x = T.find(y => y.tipo === ti) || { campos: [] }; const cs = [...new Set(x.campos.concat(Object.keys(d)))];
+      mb.querySelector('[data-campos]').innerHTML = cs.map(c => `<label class="f">${h(c)}</label><input class="i" data-c="${h(c)}" value="${h(d[c] || '')}">`).join('') || '<div class="small muted">Este tipo no tiene datos técnicos definidos.</div>'; };
+    pc(); mb.querySelector('[data-tipo]').onchange = ev => { ti = ev.target.value; pc(); };
+    docPicker(mb.querySelector('[data-dp]'), st, { sinDrive: false, sinNombre: true });
+    mb.querySelector('[data-ok]').onclick = async () => {
+      const o = { id: e ? e.id : '', tipo: ti, datos: {} };
+      mb.querySelectorAll('[data-k]').forEach(i => o[i.dataset.k] = i.value.trim());
+      mb.querySelectorAll('[data-c]').forEach(i => o.datos[i.dataset.c] = i.value.trim());
+      if (!o.nombre) return toast('Poné el nombre del equipo.', true);
+      const b = mb.querySelector('[data-ok]'); b.disabled = true; b.textContent = 'Guardando…';
+      try { const p = tieneDoc(st) ? await docPayload(st, 'Placa ' + o.nombre) : {};
+        const r = await api('guardar_equipo', Object.assign({ eq: o }, p)); cerrar(); toast(e ? 'Equipo actualizado.' : 'Equipo ' + r.id + ' creado.'); await sincronizar(true); if (alGuardar) alGuardar(r.id); }
+      catch (er) { toast(er.red ? 'Para guardar equipos hace falta conexión.' : er.message, true); b.disabled = false; b.textContent = 'Guardar'; }
+    };
+  });
+}
+
 // ============ EN GESTIÓN ============
 function gestionForm(t, g) {
-  g = g || gestionDe(t.id);
+  g = g || gestionDe(t);
   const st = { fotos: [] }, e = estado(t), editar = !!g;
-  modal(editar ? 'Gestión ' + g.id : 'Poner en gestión', `<div class="small muted">${h(t.tema)} · ${h(e.est === 'Vencido' ? 'vencido hace ' + (-e.dr) + ' días' : e.est)}</div>
+  modal(editar ? 'Gestión ' + g.id : 'Poner en gestión', `<div class="small muted">${h(t.tema)}${dosEd(t) ? ' · Edificio ' + t._ed : ''} · ${h(e.est === 'Vencido' ? 'vencido hace ' + (-e.dr) + ' días' : e.est)}</div>
     <div class="sel small" style="display:block;background:var(--defb);border-color:var(--def);margin-top:8px">Sigue contando como <b>${h(e.est.toLowerCase())}</b> en el cumplimiento, pero se ve que ya se está resolviendo. Los avisos por mail de este tema se pausan hasta la fecha prevista.</div>
     <label class="f">Presupuesto ${editar && g.presupuesto_archivo ? '(ya cargado: ' + h(g.presupuesto_archivo) + '; elegí otro solo si cambia)' : '(opcional)'}</label><div data-dp></div>
     <div class="row"><div class="grow"><label class="f">Proveedor</label><input class="i" data-pr value="${h(editar ? g.proveedor : t.proveedor || '')}"></div>
@@ -1324,7 +1540,7 @@ function gestionForm(t, g) {
     const fp = mb.querySelector('[data-fp]'), mw = mb.querySelector('[data-motw]');
     if (mw) fp.oninput = () => mw.classList.toggle('hidden', fp.value === String(g.fecha_prevista).slice(0, 10));
     mb.querySelector('[data-ok]').onclick = async () => {
-      const gg = { id: editar ? g.id : '', tema_id: t.id, fecha_prevista: fp.value, proveedor: mb.querySelector('[data-pr]').value.trim(), monto: mb.querySelector('[data-mo]').value.trim(), nota: mb.querySelector('[data-no]').value.trim() };
+      const gg = { id: editar ? g.id : '', tema_id: t.id, edificio: dosEd(t) ? t._ed : '', fecha_prevista: fp.value, proveedor: mb.querySelector('[data-pr]').value.trim(), monto: mb.querySelector('[data-mo]').value.trim(), nota: mb.querySelector('[data-no]').value.trim() };
       if (!gg.fecha_prevista) return toast('Poné la fecha prevista de ejecución.', true);
       if (editar && gg.fecha_prevista !== String(g.fecha_prevista).slice(0, 10)) { gg.motivo = mb.querySelector('[data-mot]').value.trim(); if (!gg.motivo) return toast('Contá por qué cambia la fecha prevista.', true); }
       const b = mb.querySelector('[data-ok]'); b.disabled = true; b.textContent = 'Guardando…';
@@ -1357,24 +1573,36 @@ function htmlGestion(t, g) {
 
 // ============ PANTALLA: CARGAR RENOVACIÓN ============
 let CARGA = null;
-function nuevaCarga(id) { CARGA = { tema_id: id || '', tipo: 'Realizado', doc: { fotos: [] }, extras: [], fecha: hoyISO(), soloAnio: false, anio: new Date().getFullYear(), resultado: 'Conforme', proveedor: '', certificado: '', cantidad: 1, observaciones: '' }; }
+function nuevaCarga(id) { CARGA = { tema_id: id || '', ed: '', tipo: 'Realizado', doc: { fotos: [] }, extras: [], equipos: null, multi: false, fechasExtra: [], otrosTemas: [], fecha: hoyISO(), soloAnio: false, anio: new Date().getFullYear(), resultado: 'Conforme', proveedor: '', certificado: '', cantidad: 1, observaciones: '' }; }
 RUTAS.cargar = (main, a) => {
   if (!puedeCargar()) { main.innerHTML = '<div class="card">Tu usuario es de <b>consulta</b>: podés ver todo, pero no cargar documentos. Si necesitás cargar, pedíselo al administrador.</div>'; return; }
   if (!CARGA || (a[0] && sid(CARGA.tema_id) !== sid(a[0]))) nuevaCarga(a[0]);
+  if (a[1] && EDIFICIOS.indexOf(a[1]) >= 0) CARGA.ed = a[1];
   if (!CARGA.extras) CARGA.extras = [];
+  if (!CARGA.fechasExtra) Object.assign(CARGA, { multi: false, fechasExtra: [], otrosTemas: [] });
   if (a[0] && !tema(a[0])) toast('No encontré el tema ' + a[0] + ' en los datos. Tocá ⟳ para sincronizar.', true);
   const C = CARGA, t = tema(C.tema_id);
   if (!t) {
     main.innerHTML = `<h1>Cargar documentos</h1><div class="small muted">1 · ¿De qué tema?</div>
       <div class="row" style="margin:10px 0"><input class="i grow" id="q" placeholder="🔍 Buscar tema…"><a class="btn sec" href="#qr">📷 QR</a></div><div class="list" id="tl"></div>`;
-    const pintar = () => { const q = $('#q').value.toLowerCase(); $('#tl').innerHTML = temas().filter(t => !q || [t.tema, t.id, t.sector, t.rubro].join(' ').toLowerCase().indexOf(q) >= 0).map(t => { const e = estado(t); return `<a class="li" href="#cargar/${encodeURIComponent(sid(t.id))}">${pill(e.est)}<div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}</span></div>›</a>`; }).join('') || '<div class="li muted">Sin resultados</div>'; };
+    const pintar = () => { const q = $('#q').value.toLowerCase(); $('#tl').innerHTML = temas().filter(t => !q || [t.tema, t.id, t.sector, t.rubro].join(' ').toLowerCase().indexOf(q) >= 0).map(t => { const e = estado(t); return `<a class="li" href="#cargar/${hrefU(t)}">${pill(e.est)}<div class="nm"><b>${h(t.tema)}${edTag(t)}</b><span>${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}</span></div>›</a>`; }).join('') || '<div class="li muted">Sin resultados</div>'; };
     $('#q').oninput = pintar; pintar(); setTimeout(() => $('#q').focus(), 50);
     return;
   }
-  const e = estado(t);
-  main.innerHTML = `<div class="cargawrap" id="cw"><div class="cform"><div class="small muted"><a href="#tema/${encodeURIComponent(sid(t.id))}">‹ ${h(t.tema)}</a></div><h1 style="margin-top:6px">Cargar documentos</h1>
-    <div class="card"><div class="row"><div class="grow"><b>${h(t.tema)}</b><div class="small muted">${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}</div></div>${pill(e.est)}<button class="btn sm ghost" id="otro">Cambiar</button></div>
-      <div class="row small" style="margin-top:8px"><span class="grow muted">Frecuencia: <b>${h(t.frecuencia || 'a definir')}</b> · avisos ${[t.aviso1, t.aviso2, t.aviso3].filter(x => +x).join('/') || '—'} días antes${t.avisar_a ? ' · a ' + h(t.avisar_a) : ''}</span>
+  const EDS = edsT(t);
+  if (EDS.length === 1) C.ed = EDS[0];
+  else if (EDS.length > 1 && !C.ed && EDS.indexOf(EDI) >= 0) C.ed = EDI;
+  else if (!EDS.length) C.ed = '';
+  const tu = EDS.length ? unidad(t, edLista(C.ed)[0] || EDS[0]) : t, e = estado(tu);
+  main.innerHTML = `<div class="cargawrap" id="cw"><div class="cform"><div class="small muted"><a href="#tema/${hrefU(tu)}">‹ ${h(t.tema)}</a></div><h1 style="margin-top:6px">Cargar documentos</h1>
+    <div class="card"><div class="row"><div class="grow"><b>${h(t.tema)}</b><div class="small muted">${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}${EDS.length ? ' · se hace en ' + EDS.join(' y ') : ''}</div></div>${EDS.length > 1 ? '' : pill(e.est)}<button class="btn sm ghost" id="otro">Cambiar</button></div>
+      ${EDS.length > 1 ? `<div class="edsel"><b>¿De qué edificio es este documento?</b>
+        ${EDS.map(x => { const u = unidad(t, x), ue = estado(u); return `<button type="button" class="edop e${x} ${C.ed === x ? 'on' : ''}" data-edc="${x}"><span class="rad"></span><span class="grow"><b>Edificio ${x}</b><span class="small">${h(u.frecuencia || 'sin frecuencia')} · ${h(ue.est.toLowerCase())}${ue.prox ? (ue.dr < 0 ? ' hace ' + (-ue.dr) + ' días' : ' hasta ' + fmtD(ue.prox)) : ''}</span></span></button>`; }).join('')}
+        <button type="button" class="edop eTodo ${C.ed === EDS.join(',') ? 'on' : ''}" data-edc="${EDS.join(',')}"><span class="rad"></span><span class="grow"><b>Los dos edificios</b><span class="small">Un mismo informe que cubre CR y CIM: cuenta para cada uno</span></span></button></div>` : ''}
+      ${equiposDeTema(t).length || String(t.por_equipo) === 'Sí' ? `<div class="eqsel"><b>¿A qué equipos corresponde este documento?</b>
+        <div class="chips" style="flex-wrap:wrap;margin-top:8px"><button type="button" class="chip ${C.equipos === 'todos' ? 'on' : ''}" data-eqs="todos">Todos (${equiposDeTema(t).length})</button>${equiposDeTema(t).map(x => `<button type="button" class="chip ${Array.isArray(C.equipos) && C.equipos.indexOf(x.id) >= 0 ? 'on' : ''}" data-eqs="${h(x.id)}">${h(x.nombre)}</button>`).join('')}${puedeCargar() ? '<button type="button" class="chip" data-eqs="+">+ Equipo nuevo</button>' : ''}</div>
+        <div class="small muted" style="margin-top:4px">Un certificado para todos → "Todos". Uno por equipo → elegí cuál (podés marcar varios).</div></div>` : ''}
+      <div class="row small" style="margin-top:8px"><span class="grow muted">Frecuencia${EDS.length > 1 ? ' en ' + (edLista(C.ed)[0] || EDS[0]) : ''}: <b>${h(tu.frecuencia || 'a definir')}</b> · avisos ${[t.aviso1, t.aviso2, t.aviso3].filter(x => +x).join('/') || '—'} días antes${t.avisar_a ? ' · a ' + h(t.avisar_a) : ''}</span>
       ${esAdmin() ? '<button class="btn sm ghost" id="fa" type="button">⚙️ Cambiar</button>' : ''}</div></div>
     <div class="card"><b>1 · ¿Qué pasó?</b>
       <div class="seg" style="margin-top:10px">${['Realizado', 'Realizado sin documento', 'No realizado'].map(x => `<button type="button" data-tipo="${x}" class="${C.tipo === x ? 'on' : ''}">${x === 'Realizado' ? 'Se hizo, con documento' : x === 'Realizado sin documento' ? 'Se hizo, sin papel' : 'No se hizo'}</button>`).join('')}</div></div>
@@ -1382,6 +1610,16 @@ RUTAS.cargar = (main, a) => {
       <div class="extras"><div class="small" style="font-weight:700;margin-top:12px">Otros archivos del mismo trabajo <span class="muted" style="font-weight:400">(opcional: informe técnico, mediciones, factura…)</span></div>
         ${C.extras.map((x, i) => `<div class="sel">${ic('clip')}<div class="grow"><b>${h(x.etiqueta)}</b><div class="small muted">${h(x.st.pdf ? x.st.pdf.name : x.st.drive ? x.st.drive.nombre : x.st.fotos.length + ' foto(s)')}</div></div><button class="btn sm ghost" type="button" data-qx="${i}">Quitar</button></div>`).join('')}
         <button class="btn sm sec" type="button" id="addx" style="margin-top:8px">+ Agregar otro archivo</button></div></div>
+    ${C.tipo === 'Realizado' ? `<div class="card ${C.multi ? 'multi' : ''}"><label style="display:flex;gap:8px;align-items:center;font-weight:800"><input type="checkbox" id="mult" ${C.multi ? 'checked' : ''} ${C.soloAnio ? 'disabled' : ''}> Este documento incluye varias fechas o vale para otros temas</label>
+      ${C.multi ? `<div class="small muted" style="margin:6px 0">Se crea un registro por fecha y por tema, todos con este mismo archivo.</div>
+        <b class="small">Otras fechas que trae el documento</b> <span class="small muted">(la principal va en Datos)</span>
+        ${C.fechasExtra.map((f, i) => `<div class="row" style="margin-top:6px;flex-wrap:nowrap"><input class="i grow" type="date" data-fx="${i}" max="${hoyISO()}" value="${h(f)}"><button type="button" class="btn sm ghost" data-qfx="${i}" aria-label="Quitar fecha">✕</button></div>`).join('')}
+        <button type="button" class="btn sm sec" id="addfx" style="margin-top:6px">+ Agregar fecha</button>
+        <b class="small" style="display:block;margin-top:12px">También vale para</b>
+        <div class="chips" style="flex-wrap:wrap;margin-top:6px">${C.otrosTemas.map((id, i) => `<button type="button" class="chip on" data-qot="${i}">${h((tema(id) || { tema: id }).tema)} ✕</button>`).join('')}</div>
+        <select class="i" id="addot" style="margin-top:6px"><option value="">+ Agregar otro tema…</option>${temasBase().filter(x => sid(x.id) !== sid(t.id) && C.otrosTemas.indexOf(x.id) < 0 && x.activo !== 'No').map(x => `<option value="${h(x.id)}">${h(x.tema)}</option>`).join('')}</select>
+        ${EDS.length ? '<div class="small muted" style="margin-top:4px">En los otros temas se carga para el mismo edificio, si se hacen ahí.</div>' : ''}
+        <div class="sel small" style="display:block;margin-top:10px;background:var(--okb);border-color:var(--ok)">Se van a crear <b>${(1 + C.fechasExtra.filter(Boolean).length) * (1 + C.otrosTemas.length)}</b> registro(s): ${1 + C.fechasExtra.filter(Boolean).length} fecha(s) × ${1 + C.otrosTemas.length} tema(s).</div>` : ''}</div>` : ''}
     <div class="card"><b>${C.tipo === 'Realizado' ? '3' : '2'} · Datos</b>
       ${C.anioSel ? `<div class="sel small" style="margin-top:8px">Cargando un documento de <b>${C.anioSel}</b>. Poné la fecha que figura en el documento.</div>` : ''}
       <div class="row"><div class="grow"><label class="f">Fecha de ejecución</label><input class="i" type="date" id="fe" ${C.anioSel ? `min="${C.anioSel}-01-01"` : ''} max="${C.anioSel && C.anioSel < +hoyISO().slice(0, 4) ? C.anioSel + '-12-31' : hoyISO()}" value="${h(C.fecha)}" ${C.soloAnio ? 'disabled' : ''}></div></div>
@@ -1408,10 +1646,24 @@ RUTAS.cargar = (main, a) => {
     C.fecha = $('#fe').value; C.soloAnio = $('#sa').checked; C.anio = +$('#an').value;
     const v = s => { const x = $(s); return x ? x.value.trim() : ''; };
     C.venceEl = $('#vcb') && $('#vcb').checked ? v('#vce') : '';
+    main.querySelectorAll('[data-fx]').forEach(i => C.fechasExtra[+i.dataset.fx] = i.value);
     C.resultado = v('#re'); C.proveedor = v('#pr'); C.certificado = v('#ce'); C.cantidad = +v('#ca') || 1; C.observaciones = v('#ob');
   };
   main.querySelectorAll('[data-tipo]').forEach(b => b.onclick = () => { leer(); C.tipo = b.dataset.tipo; RUTAS.cargar(main, [t.id]); });
-  $('#otro').onclick = () => { leer(); C.tema_id = ''; ir('cargar'); };
+  $('#otro').onclick = () => { leer(); C.tema_id = ''; C.ed = ''; ir('cargar'); };
+  main.querySelectorAll('[data-edc]').forEach(b => b.onclick = () => { leer(); C.ed = b.dataset.edc; RUTAS.cargar(main, [t.id]); });
+  const re = () => RUTAS.cargar(main, [t.id]);
+  main.querySelectorAll('[data-eqs]').forEach(b => b.onclick = () => { leer(); const v = b.dataset.eqs;
+    if (v === '+') return equipoForm(null, t.tipo_equipo, id => { C.equipos = (Array.isArray(C.equipos) ? C.equipos : []).concat([id]); re(); });
+    if (v === 'todos') C.equipos = C.equipos === 'todos' ? null : 'todos';
+    else { const L = Array.isArray(C.equipos) ? C.equipos : []; C.equipos = L.indexOf(v) >= 0 ? L.filter(x => x !== v) : L.concat([v]); if (!C.equipos.length) C.equipos = null; }
+    re(); });
+  const mu = $('#mult'); if (mu) mu.onchange = () => { leer(); C.multi = mu.checked; if (C.multi && !C.fechasExtra.length) C.fechasExtra = ['']; re(); };
+  const afx = $('#addfx'); if (afx) afx.onclick = () => { leer(); C.fechasExtra.push(''); re(); };
+  main.querySelectorAll('[data-qfx]').forEach(b => b.onclick = () => { leer(); C.fechasExtra.splice(+b.dataset.qfx, 1); re(); });
+  main.querySelectorAll('[data-qot]').forEach(b => b.onclick = () => { leer(); C.otrosTemas.splice(+b.dataset.qot, 1); re(); });
+  const aot = $('#addot'); if (aot) aot.onchange = () => { leer(); if (aot.value) C.otrosTemas.push(aot.value); re(); };
+  main.querySelectorAll('[data-fx]').forEach(i => i.oninput = () => { C.fechasExtra[+i.dataset.fx] = i.value; });
   main.querySelectorAll('[data-qx]').forEach(b => b.onclick = () => { leer(); C.extras.splice(+b.dataset.qx, 1); RUTAS.cargar(main, [t.id]); });
   const ax = $('#addx'); if (ax) ax.onclick = () => { leer(); const st = { fotos: [] };
     modal('Agregar otro archivo', `<label class="f">¿Qué es?</label><select class="i" data-et>${ETIQUETAS.map(x => `<option>${x}</option>`).join('')}</select><div data-dp style="margin-top:10px"></div>
@@ -1420,9 +1672,9 @@ RUTAS.cargar = (main, a) => {
       docPicker(mb.querySelector('[data-dp]'), st, { carpeta: t.carpeta, onChange: () => ok.disabled = !tieneDoc(st), sugerido: () => (C.fecha || hoyISO()) + ' ' + t.tema + ' - ' + et.value });
       ok.onclick = () => { C.extras.push({ etiqueta: et.value, st: st }); cerrar(); RUTAS.cargar(main, [t.id]); };
     }); };
-  const fa = $('#fa'); if (fa) fa.onclick = () => { leer(); editarFrecAvisos(t, () => { if (location.hash.indexOf('#cargar') === 0) RUTAS.cargar(main, [t.id]); }); };
-  const vinfo = () => { const vi = $('#vci'); if (!vi) return; const f = $('#fe').value, ve = $('#vce').value; if (!f || !ve || !(+t.dias > 0)) { vi.textContent = ''; return; }
-    const pf = addDays(f, +t.dias); vi.innerHTML = `Por la frecuencia (${h(t.frecuencia)}) vencería el ${fmtD(pf)}. Se usa la fecha del certificado: <b>${fmtD(ve)}</b>${ve < pf ? ', que es antes' : ve > pf ? ', que es después' : ''}.`; };
+  const fa = $('#fa'); if (fa) fa.onclick = () => { leer(); editarFrecAvisos(tu, () => { if (location.hash.indexOf('#cargar') === 0) RUTAS.cargar(main, [t.id]); }); };
+  const vinfo = () => { const vi = $('#vci'); if (!vi) return; const f = $('#fe').value, ve = $('#vce').value; if (!f || !ve || !(+tu.dias > 0)) { vi.textContent = ''; return; }
+    const pf = addDays(f, +tu.dias); vi.innerHTML = `Por la frecuencia (${h(tu.frecuencia)}) vencería el ${fmtD(pf)}. Se usa la fecha del certificado: <b>${fmtD(ve)}</b>${ve < pf ? ', que es antes' : ve > pf ? ', que es después' : ''}.`; };
   if ($('#vcb')) { $('#vcb').onchange = () => { $('#vcw').classList.toggle('hidden', !$('#vcb').checked); vinfo(); }; $('#vce').oninput = vinfo; $('#fe').addEventListener('input', vinfo); vinfo(); }
   $('#sa').onchange = () => { $('#anw').classList.toggle('hidden', !$('#sa').checked); $('#fe').disabled = $('#sa').checked; };
   if (C.tipo === 'Realizado') docPicker($('#dp'), C.doc, { carpeta: t.carpeta, onChange: () => sync(true), ver: i => sync(true, i), sugerido: () => ((($('#sa') && $('#sa').checked) ? $('#an').value : ($('#fe') && $('#fe').value)) || hoyISO()) + ' ' + t.tema });
@@ -1435,14 +1687,22 @@ RUTAS.cargar = (main, a) => {
     else { if (!C.fecha) return toast('Poné la fecha de ejecución.', true); if (C.fecha > hoyISO()) return toast('La fecha no puede ser futura.', true);
       if (C.anioSel && +C.fecha.slice(0, 4) !== C.anioSel && !confirm('La fecha es de ' + C.fecha.slice(0, 4) + ', no de ' + C.anioSel + '. ¿Guardar igual?')) return; reg.fecha = C.fecha; }
     if (C.tipo === 'Realizado' && !tieneDoc(C.doc)) return toast('Falta el documento: sacá una foto, elegí un PDF o un archivo de Drive.', true);
+    if (EDS.length > 1 && !edLista(C.ed).length) return toast('Elegí de qué edificio es el documento (CR, CIM o los dos).', true);
+    if (EDS.length) reg.edificio = edLista(C.ed).join(',') || EDS[0];
+    if (equiposDeTema(t).length && !C.equipos) return toast('Elegí a qué equipos corresponde (o "Todos").', true);
+    if (C.equipos) reg.equipos = C.equipos === 'todos' ? 'todos' : C.equipos.join(',');
+    const extraF = C.multi && C.tipo === 'Realizado' && !C.soloAnio ? [...new Set(C.fechasExtra.filter(Boolean))] : [], extraT = C.multi && C.tipo === 'Realizado' ? C.otrosTemas.slice() : [];
+    if (extraF.some(f => f > hoyISO())) return toast('Hay una fecha futura en las fechas del documento.', true);
     if (C.tipo !== 'Realizado' && !C.observaciones) return toast('Explicá en Observaciones qué pasó.', true);
     const b = $('#ok'); b.disabled = true; b.textContent = C.doc.fotos && C.doc.fotos.length ? 'Armando el PDF…' : 'Guardando…';
     try {
       const p = C.tipo === 'Realizado' ? await docPayload(C.doc, (reg.fecha || reg.anio) + ' ' + t.tema) : {};
+      if (extraF.length) p.fechas_extra = extraF;
+      if (extraT.length) p.otros_temas = extraT;
       if (C.tipo === 'Realizado' && C.extras.length) p.extras = await Promise.all(C.extras.map(async x => Object.assign({ etiqueta: x.etiqueta }, await docPayload(x.st, (reg.fecha || reg.anio) + ' ' + t.tema + ' - ' + x.etiqueta))));
-      await encolar('guardar_registro', Object.assign({ reg: reg }, p), t.tema + ' · ' + (reg.fecha ? fmtD(reg.fecha) : reg.anio));
+      await encolar('guardar_registro', Object.assign({ reg: reg }, p), t.tema + (reg.edificio ? ' · ' + reg.edificio.replace(',', ' y ') : '') + ' · ' + (reg.fecha ? fmtD(reg.fecha) : reg.anio));
       CARGA = null; toast(S.online ? 'Guardado. Enviando…' : 'Guardado en el teléfono. Se envía cuando haya señal.');
-      ir('tema/' + encodeURIComponent(sid(t.id)));
+      ir('tema/' + encodeURIComponent(sid(t.id)) + (EDS.length > 1 ? '/' + edLista(reg.edificio)[0] : ''));
     } catch (e) { toast(e.message, true); b.disabled = false; b.textContent = 'Guardar'; }
   };
 };
@@ -1452,11 +1712,11 @@ function liNC(n) {
   const t = tema(n.tema_id), venc = n.estado !== 'Cerrada' && n.compromiso && n.compromiso < HOY();
   const col = n.estado === 'Cerrada' ? ['var(--ok)', 'var(--okb)'] : venc ? ['var(--bad)', 'var(--badb)'] : ['var(--warn)', 'var(--warnb)'];
   return `<a class="li" href="#nc/${encodeURIComponent(n.id)}"><span class="pill" style="color:${col[0]};background:${col[1]}">${h(n.id)}</span><div class="nm"><b>${h(n.hallazgo)}</b>
-    <span>${h(t ? t.tema : n.tema_id)} · ${h(n.estado || 'Abierta')}${venc ? ' · vencida' : ''}${n.compromiso ? ' · compromiso ' + fmtD(n.compromiso) : ''}${n.responsable ? ' · ' + h(n.responsable) : ''}</span></div></a>`;
+    <span>${h(t ? t.tema : n.tema_id)}${n.edificio ? ' · ' + h(n.edificio) : ''} · ${h(n.estado || 'Abierta')}${venc ? ' · vencida' : ''}${n.compromiso ? ' · compromiso ' + fmtD(n.compromiso) : ''}${n.responsable ? ' · ' + h(n.responsable) : ''}</span></div></a>`;
 }
 let FNC = 'abiertas';
 RUTAS.nc = async (main, a) => {
-  if (a[0]) return ncForm(main, a[0] === 'nueva' ? null : S.data.ncs.find(n => n.id === a[0]), a[1]);
+  if (a[0]) return ncForm(main, a[0] === 'nueva' ? null : S.data.ncs.find(n => n.id === a[0]), a[1], a[2]);
   const hoy = HOY(), N = S.data.ncs.slice().sort((x, y) => String(y.id).localeCompare(x.id));
   const grupos = { abiertas: N.filter(n => n.estado !== 'Cerrada'), vencidas: N.filter(n => n.estado !== 'Cerrada' && n.compromiso && n.compromiso < hoy), cerradas: N.filter(n => n.estado === 'Cerrada') };
   const cola = (await DB.all()).filter(x => x.accion === 'guardar_nc');
@@ -1467,15 +1727,16 @@ RUTAS.nc = async (main, a) => {
     ${puedeCargar() ? '<a class="btn acc fab" href="#nc/nueva">＋ Nueva</a>' : ''}`;
   main.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { FNC = b.dataset.g; RUTAS.nc(main, []); });
 };
-function ncForm(main, n, temaId) {
+function ncForm(main, n, temaId, edPre) {
   const adm = esAdmin(), cerrada = n && n.estado === 'Cerrada', soloLectura = (cerrada && !adm) || !puedeCargar();
   if (!n && !puedeCargar()) { main.innerHTML = '<div class="card">Tu usuario es de <b>consulta</b>: no puede abrir no conformidades.</div>'; return; }
   const st = { origen: { fotos: [] }, evid: { fotos: [] } };
-  const T = temas(), users = (S.data.users || []).map(u => u.nombre);
-  const v = n || { fecha: hoyISO(), tema_id: temaId || '', estado: 'Abierta' };
+  const T = temasBase(), users = (S.data.users || []).map(u => u.nombre);
+  const v = n || { fecha: hoyISO(), tema_id: temaId || '', estado: 'Abierta', edificio: edPre || (EDI !== 'Todo' ? EDI : '') };
   main.innerHTML = `<div class="small muted"><a href="#nc">‹ No conformidades</a></div><h1 style="margin-top:6px">${n ? h(n.id) : 'Nueva no conformidad'}</h1>
     <div class="card">
       <label class="f">Tema</label><select class="i" id="te" ${soloLectura ? 'disabled' : ''}><option value="">Elegí…</option>${T.map(t => `<option value="${h(t.id)}" ${v.tema_id === t.id ? 'selected' : ''}>${h(t.tema)}${t.sector && t.sector !== 'General' ? ' · ' + h(t.sector) : ''}</option>`).join('')}</select>
+      <div id="edw"></div>
       <label class="f">Fecha de detección</label><input class="i" type="date" id="fe" value="${h(v.fecha)}" ${soloLectura ? 'disabled' : ''}>
       <label class="f">Hallazgo</label><textarea class="i" id="ha" ${soloLectura ? 'disabled' : ''}>${h(v.hallazgo)}</textarea>
       <label class="f">Fotos o documento del hallazgo</label>
@@ -1495,6 +1756,9 @@ function ncForm(main, n, temaId) {
       ${soloLectura ? '' : '<div id="dpe" style="margin-top:8px"></div>'}</div>` : ''}
     ${soloLectura ? '' : '<button class="btn acc block" id="ok">Guardar</button>'}`;
   main.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => verDoc(b.dataset.ver, n ? n.id : 'Documento'));
+  const pedw = () => { const tt = tema($('#te').value), E = edsT(tt), cur = edLista(v.edificio)[0] || '';
+    $('#edw').innerHTML = E.length > 1 ? `<label class="f">Edificio</label><select class="i" id="ned" ${soloLectura ? 'disabled' : ''}><option value="">Elegí…</option>${E.map(x => `<option value="${x}" ${cur === x ? 'selected' : ''}>Edificio ${x}</option>`).join('')}</select>` : E.length ? `<div class="small muted" style="margin-top:6px">Edificio ${E[0]}</div>` : ''; };
+  pedw(); $('#te').addEventListener('change', () => { v.edificio = ''; pedw(); });
   if ($('#dpo')) docPicker($('#dpo'), st.origen, { sinDrive: true, sinNombre: true });
   if ($('#dpe')) docPicker($('#dpe'), st.evid, { sinDrive: true, sinNombre: true });
   const ok = $('#ok'); if (!ok) return;
@@ -1502,6 +1766,7 @@ function ncForm(main, n, temaId) {
     const g = s => { const x = $(s); return x ? x.value.trim() : ''; };
     const nc = { id: n ? n.id : '', tema_id: g('#te'), fecha: g('#fe'), hallazgo: g('#ha'), accion: g('#ac'), responsable: g('#rs'), compromiso: g('#co'), estado: g('#es') || 'Abierta', cierre: g('#ci') };
     if (!nc.tema_id || !nc.hallazgo) return toast('Elegí el tema y describí el hallazgo.', true);
+    { const E = edsT(tema(nc.tema_id)); nc.edificio = E.length > 1 ? g('#ned') : E.join(','); if (E.length > 1 && !nc.edificio) return toast('Elegí el edificio.', true); }
     if (nc.compromiso && nc.fecha && nc.compromiso < nc.fecha) return toast('La fecha compromiso no puede ser anterior a la detección.', true);
     if (nc.estado === 'Cerrada' && (!nc.cierre || !(v.evidencia || tieneDoc(st.evid)))) return toast('Para cerrar, poné la fecha de cierre y la evidencia.', true);
     ok.disabled = true; ok.textContent = 'Guardando…';
@@ -1533,6 +1798,7 @@ RUTAS.mas = async main => {
       <a class="li" href="#qr">📷<div class="nm"><b>Escanear QR de un equipo</b></div>›</a>
       <a class="li" href="#matriz">🗓️<div class="nm"><b>Matriz de cumplimiento por año</b></div>›</a>
       <a class="li" href="#plan">📅<div class="nm"><b>Plan de vencimientos 12 meses</b></div>›</a>
+      <a class="li" href="#equipos">🏭<div class="nm"><b>Equipos</b><span>Calderas, grupos electrógenos, tableros…</span></div>›</a>
       <a class="li" href="#ayuda">📋<div class="nm"><b>Guía de uso</b><span>Cómo usar la app, según tu rol</span></div>›</a>
       <a class="li" href="#inspeccion">🗂️<div class="nm"><b>Carpeta para inspección</b><span>PDF con el estado y los documentos de cada tema</span></div>›</a>
       <a class="li" href="#informe">🖨️<div class="nm"><b>Informe para gerencia</b><span>Para imprimir o guardar en PDF</span></div>›</a>
@@ -1562,7 +1828,7 @@ RUTAS.matriz = main => {
   main.innerHTML = `<h1>Cumplimiento por año</h1><div class="small muted" style="margin-bottom:10px">Hechas con documento / esperadas según la frecuencia. El año en curso cuenta hasta hoy. 2022 es informativo. Tocá ✎ para ver observaciones.</div>
     <div class="tw"><table class="t mx"><thead><tr><th>Tema</th>${Y.map(y => `<th style="text-align:center">${y}${y === 2022 ? '*' : ''}</th>`).join('')}</tr></thead><tbody>
     ${T.map(t => { const head = t.rubro !== rub ? (rub = t.rubro, `<tr><td colspan="${Y.length + 1}" style="background:var(--sea2);font-weight:800">${h(rub)}</td></tr>`) : '';
-      return head + `<tr><td><a href="#tema/${encodeURIComponent(sid(t.id))}">${h(t.tema)}</a><div class="small muted">${h(t.frecuencia || 'sin frecuencia')}</div></td>` +
+      return head + `<tr><td><a href="#tema/${hrefU(t)}">${h(t.tema)}</a>${edTag(t)}<div class="small muted">${h(t.frecuencia || 'sin frecuencia')}</div></td>` +
         Y.map(y => { const c = anual(t, y); return `<td class="c" style="background:${y === 2022 ? 'var(--nab)' : colorPct(c.p)}">${c.esp == null ? (c.hechas ? c.hechas + ' reg.' : '–') : c.esp === 0 && !c.hechas ? 'en curso' : c.hechas + '/' + c.esp + '<br>' + pct(c.p)}${c.obs.length ? ` <span data-obs="${h(c.obs.join('\n'))}" style="cursor:pointer">✎</span>` : ''}</td>`; }).join('') + '</tr>'; }).join('')}
     <tr><td><b>Cumplimiento del año</b></td>${Y.map(y => `<td class="c"><b>${y === 2022 ? 'inform.' : pct(cumplAnio(T, y))}</b></td>`).join('')}</tr></tbody></table></div>`;
   main.querySelectorAll('[data-obs]').forEach(x => x.onclick = () => modal('Observaciones', `<div style="white-space:pre-wrap">${h(x.dataset.obs)}</div>`));
@@ -1586,13 +1852,13 @@ RUTAS.plan = main => {
   const conPlan = T.filter(x => x.f.some(f => f.length)), sinReg = T.filter(x => x.e.est === 'Sin registro').length;
   const venc = T.filter(x => x.venc), sel = PLAN.mes;
   const tot = i => conPlan.reduce((s, x) => s + x.f[i].length, 0);
-  const filas = PLAN.agr === 'tema' ? conPlan.map(x => ({ n: x.t.tema, sub: [x.t.rubro, x.t.frecuencia, x.t.proveedor].filter(Boolean).join(' · '), venc: x.venc ? 1 : 0, c: x.f.map(f => f.length), fe: x.f, href: '#tema/' + encodeURIComponent(sid(x.t.id)) }))
+  const filas = PLAN.agr === 'tema' ? conPlan.map(x => ({ n: x.t.tema + (x.t._ed && EDI === 'Todo' ? ' · ' + x.t._ed : ''), sub: [x.t.rubro, x.t.frecuencia, x.t.proveedor].filter(Boolean).join(' · '), venc: x.venc ? 1 : 0, c: x.f.map(f => f.length), fe: x.f, href: '#tema/' + hrefU(x.t) }))
     : Object.values(conPlan.reduce((P, x) => { const k = x.t.proveedor || 'Sin proveedor asignado', o = P[k] = P[k] || { n: k, temas: [], venc: 0, c: Array(12).fill(0), fe: meses.map(() => []) }; o.temas.push(x.t.tema); o.venc += x.venc ? 1 : 0; x.f.forEach((f, i) => { o.c[i] += f.length; o.fe[i] = o.fe[i].concat(f); }); return P; }, {}))
       .sort((a, b) => a.n.localeCompare(b.n, 'es')).map(o => Object.assign(o, { sub: o.temas.join(' · ') }));
   const itemsMes = i => conPlan.flatMap(x => x.f[i].map(f => ({ x: x, f: f }))).sort((a, b) => a.f.localeCompare(b.f));
   const detalle = sel < 0 ? venc.map(x => ({ x: x, f: null })) : itemsMes(sel);
   const titSel = sel < 0 ? 'Vencidos hoy' : meses[sel].l;
-  const chip = it => `<a class="pchip ${it.f ? '' : 'v'}" href="#tema/${encodeURIComponent(sid(it.x.t.id))}">${h(it.x.t.tema)} · ${it.f ? it.f.slice(8, 10) + '/' + it.f.slice(5, 7) : 'vencido'}</a>`;
+  const chip = it => `<a class="pchip ${it.f ? '' : 'v'}" href="#tema/${hrefU(it.x.t)}">${h(it.x.t.tema)}${it.x.t._ed && EDI === 'Todo' ? ' ' + it.x.t._ed : ''} · ${it.f ? it.f.slice(8, 10) + '/' + it.f.slice(5, 7) : 'vencido'}</a>`;
   main.innerHTML = `<div class="row planhead" style="align-items:flex-end;margin-bottom:12px"><div class="grow"><h1 style="margin:0">Plan de vencimientos · próximos 12 meses</h1>
       <div class="small muted">Qué hay que hacer cada mes, para pedir cotizaciones y turnos con tiempo. Lo vencido se reprograma para este mes.</div></div>
     <select class="i noprint" id="pr" style="width:auto;min-width:180px"><option value="">Todos los rubros</option>${rubros.map(r => `<option ${PLAN.rubro === r ? 'selected' : ''}>${h(r)}</option>`).join('')}</select>
@@ -1606,7 +1872,7 @@ RUTAS.plan = main => {
     </div>
     <div class="pmeses plan-cel">${meses.map((m, i) => `<button type="button" data-mes="${i}" class="${i === sel ? 'on' : ''}">${m.c}<small>${tot(i)} tarea${tot(i) === 1 ? '' : 's'}</small></button>`).join('')}</div>
     <div class="plan-cel"><div class="row" style="margin:4px 0 8px"><h2 class="grow" style="margin:0;text-transform:none;letter-spacing:0;color:var(--ink);font-size:19px">${h(titSel)}</h2><span class="muted" style="font-weight:700">${detalle.length} ${sel < 0 ? 'tema(s)' : 'tarea(s)'}</span></div>
-      <div class="list">${detalle.map(it => `<a class="li" href="#tema/${encodeURIComponent(sid(it.x.t.id))}"><div class="pdia ${it.f ? '' : 'v'}">${it.f ? `<b>${it.f.slice(8, 10)}</b><span>${meses[sel].m}</span>` : '<b>!</b><span>VENC</span>'}</div><div class="nm"><b>${h(it.x.t.tema)}</b><span>${h([it.x.t.frecuencia, it.x.t.proveedor].filter(Boolean).join(' · '))}${it.f ? '' : ' · ' + h(textoDias(it.x.e))}</span></div>›</a>`).join('') || '<div class="li muted">Nada para este mes.</div>'}</div></div>
+      <div class="list">${detalle.map(it => `<a class="li" href="#tema/${hrefU(it.x.t)}"><div class="pdia ${it.f ? '' : 'v'}">${it.f ? `<b>${it.f.slice(8, 10)}</b><span>${meses[sel].m}</span>` : '<b>!</b><span>VENC</span>'}</div><div class="nm"><b>${h(it.x.t.tema)}${edTag(it.x.t)}</b><span>${h([it.x.t.frecuencia, it.x.t.proveedor].filter(Boolean).join(' · '))}${it.f ? '' : ' · ' + h(textoDias(it.x.e))}</span></div>›</a>`).join('') || '<div class="li muted">Nada para este mes.</div>'}</div></div>
     <div class="tw pgrid plan-pc"><table class="t"><thead><tr><th style="min-width:240px">${PLAN.agr === 'tema' ? 'Tema' : 'Proveedor (para pedir cotización)'}</th><th class="pv">Vencido</th>
       ${meses.map((m, i) => `<th class="pm ${i === sel ? 'on' : ''}" data-mes="${i}">${m.c}<small>${tot(i)}</small></th>`).join('')}</tr></thead><tbody>
       ${filas.map(f => `<tr>${f.href ? `<td><a href="${f.href}"><b>${h(f.n)}</b></a><div class="small muted">${h(f.sub)}</div></td>` : `<td><b>${h(f.n)}</b><div class="small muted">${h(f.sub)}</div></td>`}
@@ -1663,12 +1929,12 @@ RUTAS.inspeccion = main => {
   if (!INSP.rubros) INSP.rubros = rubros.slice();
   const firma = LS.get('cumpl_firma', S.ses.user.nombre);
   const sel = T.filter(t => INSP.rubros.indexOf(t.rubro) >= 0).map(t => ({ t: t, e: estado(t) })).filter(x => INSP.venc || ['Vencido', 'Sin registro'].indexOf(x.e.est) < 0);
-  const ultDoc = t => regsDe(t.id).filter(r => r.link && r.tipo === 'Realizado').sort((a, b) => fechaEf(b, hoy).localeCompare(fechaEf(a, hoy)))[0];
+  const ultDoc = t => regsDeU(t).filter(r => r.link && r.tipo === 'Realizado').sort((a, b) => fechaEf(b, hoy).localeCompare(fechaEf(a, hoy)))[0];
   const EE = sel.filter(x => CUENTAN.indexOf(x.e.est) >= 0), cnt = k => sel.filter(x => x.e.est === k).length;
-  const ncA = S.data.ncs.filter(n => n.estado !== 'Cerrada' && sel.some(x => sid(x.t.id) === sid(n.tema_id)));
+  const ncA = S.data.ncs.filter(n => n.estado !== 'Cerrada' && sel.some(x => sid(x.t.id) === sid(n.tema_id) && aplicaEd(n, x.t._ed)));
   const filas = rubros.filter(r => INSP.rubros.indexOf(r) >= 0).map(r => { const L = sel.filter(x => x.t.rubro === r); if (!L.length) return '';
     return `<tr class="rub"><td colspan="5">${h(r)}</td></tr>` + L.map(x => { const d = ultDoc(x.t), e = x.e;
-      const hist = INSP.hist ? regsDe(x.t.id).filter(rr => rr.tipo === 'Realizado' && (anioReg(rr) || 0) >= +hoy.slice(0, 4) - 2 && rr !== d).sort((a, b) => fechaEf(b, hoy).localeCompare(fechaEf(a, hoy))) : [];
+      const hist = INSP.hist ? regsDeU(x.t).filter(rr => rr.tipo === 'Realizado' && (anioReg(rr) || 0) >= +hoy.slice(0, 4) - 2 && rr !== d).sort((a, b) => fechaEf(b, hoy).localeCompare(fechaEf(a, hoy))) : [];
       return `<tr><td><b>${h(x.t.tema)}</b>${x.t.sector && x.t.sector !== 'General' ? `<div class="small muted">${h(x.t.sector)}</div>` : ''}${x.t.norma ? `<div class="small muted">${h(x.t.norma)}</div>` : ''}</td>
         <td>${e.last ? (e.exacta ? fmtD(e.last.fecha) : 'año ' + h(e.last.anio)) : '—'}</td><td>${e.prox ? fmtD(e.prox) : '—'}</td>
         <td>${pillE(e)}${e.g ? `<div class="small">${h(textoGestion(e.g))}</div>` : ''}</td>
@@ -1723,6 +1989,7 @@ RUTAS.ayuda = main => {
       ${paso(4, 'La pantalla Hoy', 'Lo que hay que atender, lo que está en gestión y lo que vence en 30 días. Tocá un tema para ver su ficha.')}
       <div class="gbox"><b>Qué significa cada color</b><div class="row" style="margin-top:6px">${colores.map(c => `<span class="pill" style="color:${c[1]};background:${c[2]};border:1px solid ${c[1]}">${c[0]}</span>`).join('')}</div>
         <div class="small muted" style="margin-top:6px">Cuentan como cumplidos los vigentes y los por vencer. En gestión sigue contando como vencido, pero se ve que ya se está resolviendo.</div></div>
+      <div class="gbox"><b>Edificio CR / Edificio CIM</b>: arriba elegís qué edificio ver, o Todo. Si un tema se hace en los dos, cada edificio tiene su propio estado y vencimiento; en la ficha tocás el edificio para ver el suyo.</div>
       <div class="gbox"><b>Buscar</b>: la lupa de arriba busca N° de OT, proveedor, nombre de archivo, notas y temas.</div>
       <div class="gbox"><b>Versión nueva</b>: si aparece el cartel, tocá Actualizar ahora. Lo que no se envió queda guardado.</div>`)}
     ${con ? '' : sec('cargar', 'Cargar documentos', 'Carga', !adm, `
@@ -1733,6 +2000,9 @@ RUTAS.ayuda = main => {
       ${paso(5, 'Completá y guardá', 'La fecha que figura en el papel (no la de hoy), el resultado, el proveedor y el N° de certificado u OT.')}
       <div class="gbox"><b>¿No sabés la fecha exacta?</b> Tildá "No sé la fecha exacta, solo el año". Para un documento de otro año, entrá desde la ficha tocando ese año.</div>
       <div class="gbox"><b>Más de un archivo</b>: + Agregar otro archivo (informe técnico, mediciones, factura…). En un registro que ya existe: + Archivo.</div>
+      <div class="gbox"><b>¿De qué edificio es?</b> Si el tema se hace en CR y en CIM, al cargar elegís el edificio. Si un mismo informe cubre los dos, elegí "Los dos edificios".</div>
+      <div class="gbox"><b>Equipos (calderas, grupos, tableros)</b>: si el tema se lleva por equipo, elegí a cuáles corresponde el documento: <b>Todos</b> si es un solo certificado para todos, o el equipo puntual. Si el equipo no está, + Equipo nuevo. Cada equipo tiene su ficha (Más → Equipos) con sus datos técnicos y su propio QR.</div>
+      <div class="gbox"><b>Un PDF con varias fechas o que sirve para varios temas</b>: tildá "Este documento incluye varias fechas o vale para otros temas", agregá las fechas y los temas. Se crea un registro por cada uno, todos con el mismo archivo.</div>
       <div class="gbox"><b>Certificado con fecha de vencimiento</b>: tildá "El certificado trae su propio vencimiento" y poné la fecha "válido hasta". Manda sobre la frecuencia.</div>`)}
     ${con ? '' : sec('situ', 'Situaciones del día a día', 'Carga', false, `
       <div class="gbox"><b>Sin señal</b>: cargá igual. Se guarda en el teléfono y se envía solo. Arriba vas a ver "⇡ 1 sin enviar". Para revisarlo: Más → Envíos.</div>
@@ -1748,6 +2018,8 @@ RUTAS.ayuda = main => {
       <div class="small muted">Cumplimiento hoy = temas vigentes o por vencer sobre los que tienen frecuencia. Si alguien carga tarde un documento de un mes pasado, la evolución muestra también el número "al cierre".</div>`)}
     ${adm ? sec('admin', 'Configurar y corregir', 'Administrador', true, `
       <div class="gbox"><b>Temas, frecuencia y avisos</b>: Administración → Temas, o Frecuencia y avisos en la ficha. Los mails salen los días y la hora de Administración → Avisos.</div>
+      <div class="gbox"><b>Edificios</b>: Administración → Edificios. Tildás CR y/o CIM en cada tema y, si es en los dos, la frecuencia de cada uno. A la derecha, los registros viejos para clasificar (CR, CIM o los dos). Los temas sin edificio se ven en los dos.</div>
+      <div class="gbox"><b>Equipos</b>: en el tema, "¿Se lleva por equipo?" = Sí y el tipo (Caldera, Grupo electrógeno, Tablero). El tema toma el peor estado de sus equipos ("1 de 3 equipos: vencido"). Los datos técnicos de cada tipo se editan en Administración → Tipos de equipo. Etiquetas QR de equipos: Más → Etiquetas QR.</div>
       <div class="gbox"><b>Usuarios y roles</b>: Administración → Usuarios → + Autorizar usuario (Carga, Consulta o Administrador). Para quitar el acceso: Activo = No.</div>
       <div class="gbox"><b>Corregir, borrar y restaurar</b>: Editar en el registro. Borrar pide el motivo y lo manda a la papelera (Administración → Papelera → Restaurar). El archivo sigue en Drive.</div>
       <div class="gbox"><b>Historial y respaldo</b>: Administración → Actividad (últimos 300; la hoja "Actividad" tiene todo). El día 1 de cada mes se copia la planilla en Drive → Respaldos.</div>
@@ -1774,8 +2046,9 @@ RUTAS.buscar = main => {
     if (q.length < 2) { $('#br').innerHTML = '<div class="small muted">Escribí al menos 2 letras. Busca en temas, documentos, N° de certificado u OT, proveedores, notas, gestiones y no conformidades.</div>'; return; }
     const tn = id => { const t = tema(id); return t ? t.tema : id; }, lt = id => '#tema/' + encodeURIComponent(sid(id));
     const G = [
-      ['Temas', temas().filter(t => ok([t.tema, t.id, t.rubro, t.sector, t.proveedor, t.norma].join(' '))).map(t => `<a class="li" href="${lt(t.id)}">${pillE(estado(t))}<div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}${t.proveedor ? ' · ' + h(t.proveedor) : ''}</span></div>›</a>`)],
+      ['Temas', temas().filter(t => ok([t.tema, t.id, t.rubro, t.sector, t.proveedor, t.norma].join(' '))).map(t => `<a class="li" href="#tema/${hrefU(t)}">${pillE(estado(t))}<div class="nm"><b>${h(t.tema)}${edTag(t)}</b><span>${h(t.rubro)}${t.sector ? ' · ' + h(t.sector) : ''}${t.proveedor ? ' · ' + h(t.proveedor) : ''}</span></div>›</a>`)],
       ['Documentos y registros', S.data.regs.filter(r => ok([r.archivo, r.certificado, r.proveedor, r.observaciones, r.resultado, tn(r.tema_id), adjuntosDe(r).map(a => a.etiqueta + ' ' + a.archivo).join(' ')].join(' '))).sort((a, b) => String(b.fecha || b.anio).localeCompare(String(a.fecha || a.anio))).map(r => `<div class="li"><div class="nm"><a href="${lt(r.tema_id)}"><b>${h(tn(r.tema_id))} · ${r.fecha ? fmtD(r.fecha) : h(r.anio)}</b></a><span>${[r.archivo, r.certificado && 'N° ' + r.certificado, r.proveedor].filter(Boolean).map(h).join(' · ')}${adjuntosDe(r).length ? ' · +' + adjuntosDe(r).length + ' archivo(s)' : ''}</span></div>${r.link ? `<button class="btn sm ghost" data-ver="${h(r.link)}" aria-label="Ver documento">${ic('doc')}</button>` : ''}</div>`)],
+      ['Equipos', todosEq().filter(e => ok([e.id, e.nombre, e.tipo, e.ubicacion, e.marca, e.modelo, e.serie, Object.values(datosEq(e)).join(' ')].join(' '))).map(e => `<a class="li" href="#equipo/${encodeURIComponent(e.id)}"><div class="nm"><b>${h(e.nombre)}</b><span>${h([e.tipo, e.id, e.ubicacion].filter(Boolean).join(' · '))}</span></div>›</a>`)],
       ['Notas', ((S.data.notas) || []).filter(n => ok(n.texto + ' ' + n.usuario + ' ' + tn(n.tema_id))).map(n => `<a class="li" href="${lt(n.tema_id)}"><div class="nm"><b>${h(tn(n.tema_id))}</b><span>${h(n.usuario)} · ${h(n.fecha_hora)} · ${h(String(n.texto).slice(0, 140))}</span></div>›</a>`)],
       ['En gestión', ((S.data.gestiones) || []).filter(g => ok([g.proveedor, g.nota, g.presupuesto_archivo, g.monto, tn(g.tema_id), g.id].join(' '))).map(g => `<a class="li" href="${lt(g.tema_id)}"><div class="nm"><b>${h(tn(g.tema_id))} · ${h(g.id)}</b><span>${h(g.estado)} · prevista ${fmtD(String(g.fecha_prevista).slice(0, 10))}${g.proveedor ? ' · ' + h(g.proveedor) : ''}</span></div>›</a>`)],
       ['No conformidades', S.data.ncs.filter(n => ok([n.id, n.hallazgo, n.accion, n.responsable, tn(n.tema_id)].join(' '))).map(liNC)]
@@ -1793,9 +2066,9 @@ RUTAS.informe = main => {
   const T = temas(), E = T.map(t => ({ t: t, e: estado(t) })), Y = AÑOS().filter(y => y >= 2023), hoy = HOY();
   const rubros = [...new Set(T.map(t => t.rubro))];
   const cnt = k => E.filter(x => x.e.est === k).length;
-  const ncA = S.data.ncs.filter(n => n.estado !== 'Cerrada');
+  const ncA = S.data.ncs.filter(n => n.estado !== 'Cerrada' && (EDI === 'Todo' || aplicaEd(n, EDI)));
   main.innerHTML = `<div class="row noprint" style="margin-bottom:10px"><h1 class="grow" style="margin:0">Informe para gerencia</h1><button class="btn acc" onclick="window.print()">🖨️ Imprimir / PDF</button></div>
-    <div class="card"><b style="font-size:18px">Informe de cumplimiento técnico · FLENI Escobar</b><div class="muted">Higiene y Seguridad · Situación al ${fmtD(hoy)}</div>
+    <div class="card"><b style="font-size:18px">Informe de cumplimiento técnico · FLENI Escobar${EDI === 'Todo' ? '' : ' · Edificio ' + EDI}</b><div class="muted">Higiene y Seguridad · Situación al ${fmtD(hoy)}</div>
       <div class="row" style="margin-top:12px;gap:16px">
         <div><div class="small muted">Cumplimiento hoy</div><div style="font-size:30px;font-weight:800">${pct(cumplHoy(T))}</div></div>
         ${Y.slice().reverse().map(y => `<div><div class="small muted">${y}${y === +hoy.slice(0, 4) ? ' (a la fecha)' : ''}</div><div style="font-size:22px;font-weight:800">${pct(cumplAnio(T, y))}</div></div>`).join('')}
@@ -1822,14 +2095,15 @@ RUTAS.informe = main => {
 let CAM = null;
 function pararCam() { if (CAM) { CAM.stop = true; if (CAM.stream) CAM.stream.getTracks().forEach(t => t.stop()); CAM = null; } }
 window.addEventListener('hashchange', () => { if (ruta().v !== 'qr') pararCam(); });
-function idDesdeQR(txt) { const m = String(txt).match(/#tema\/([^?&#\s]+)/); if (m) return decodeURIComponent(m[1]); const t = tema(String(txt).trim()); return t ? t.id : null; }
+function idDesdeQR(txt) { const m = String(txt).match(/#tema\/([^?&#\s]+)/); if (m) return decodeURIComponent(m[1]).split('/')[0]; const t = tema(String(txt).trim()); return t ? t.id : null; }
 RUTAS.qr = async main => {
   pararCam();
   main.innerHTML = `<h1>Escanear QR</h1><div class="cam"><video playsinline muted></video><div class="frame"></div></div>
     <p class="small muted" id="qm">Apuntá la cámara a la etiqueta del equipo.</p>
     <label class="btn sec block">📷 Usar una foto de la etiqueta<input type="file" accept="image/*" capture="environment" class="hidden" id="qf"></label>`;
   const video = main.querySelector('video'), msg = $('#qm');
-  const encontrado = txt => { const id = idDesdeQR(txt); if (id) { pararCam(); if (CARGA && !CARGA.tema_id) { CARGA.tema_id = id; ir('cargar/' + encodeURIComponent(id)); } else ir('tema/' + encodeURIComponent(id)); } else msg.textContent = 'Este QR no es de un tema del sistema: ' + txt; };
+  const encontrado = txt => { const me = String(txt).match(/#equipo\/([^?&#\s]+)/); if (me) { pararCam(); ir('equipo/' + me[1]); return; } return encontrado0(txt); };
+  const encontrado0 = txt => { const id = idDesdeQR(txt), me = String(txt).match(/#tema\/[^/?&#\s]+\/(CR|CIM)\b/), ed = me ? me[1] : ''; if (id) { pararCam(); if (CARGA && !CARGA.tema_id) { CARGA.tema_id = id; CARGA.ed = ed; ir('cargar/' + encodeURIComponent(id) + (ed ? '/' + ed : '')); } else ir('tema/' + encodeURIComponent(id) + (ed ? '/' + ed : '')); } else msg.textContent = 'Este QR no es de un tema del sistema: ' + txt; };
   const leerImagen = (src, w, hgt) => { const c = document.createElement('canvas'); c.width = w; c.height = hgt; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(src, 0, 0, w, hgt); const d = g.getImageData(0, 0, w, hgt); const r = jsQR(d.data, w, hgt); return r && r.data; };
   $('#qf').onchange = async e => { const f = e.target.files[0]; if (!f) return; const b = await createImageBitmap(f); const s = Math.min(1, 1000 / Math.max(b.width, b.height)); const r = leerImagen(b, Math.round(b.width * s), Math.round(b.height * s)); if (r) encontrado(r); else msg.textContent = 'No encontré un QR en la foto. Probá más cerca y con buena luz.'; };
   try {
@@ -1846,16 +2120,24 @@ RUTAS.qr = async main => {
 };
 
 // ============ PANTALLA: ETIQUETAS QR ============
-RUTAS.etiquetas = main => {
-  const T = temas(), base = location.origin + location.pathname;
-  const sel = new Set(LS.get('cumpl_etq', T.filter(t => t.activo !== 'No').map(t => t.id)));
+RUTAS.etiquetas = (main, a) => {
+  if (a && a[0] === 'eq') { const s0 = new Set(LS.get('cumpl_etq_eq', [])); s0.add(decodeURIComponent(a[1] || '')); LS.set('cumpl_etq_eq', [...s0].filter(Boolean)); }
+  const T = temas(), base = location.origin + location.pathname, E = equipos();
+  const selE = new Set(LS.get('cumpl_etq_eq', []));
+  const soloEq = a && a[0] === 'eq' ? decodeURIComponent(a[1] || '') : '';
+  const ku = t => sid(t.id) + (t._ed && dosEd(t) ? '/' + t._ed : '');
+  const sel = new Set(LS.get('cumpl_etq', T.filter(t => t.activo !== 'No').map(ku)));
   const qr = txt => { const q = qrcode(0, 'M'); q.addData(txt); q.make(); return q.createSvgTag({ cellSize: 3, margin: 2, scalable: true }); };
   const pintar = () => {
-    $('#lbl').innerHTML = T.filter(t => sel.has(t.id)).map(t => `<div class="lab">${qr(base + '#tema/' + encodeURIComponent(sid(t.id)))}<div><b>${h(t.tema)}</b><span>${h(t.sector && t.sector !== 'General' ? t.sector + ' · ' : '')}${h(t.id)}</span><br><span>Escaneá para ver el estado y cargar documentos</span></div></div>`).join('');
+    $('#lbl').innerHTML = E.filter(e => selE.has(e.id)).map(e => `<div class="lab">${qr(base + '#equipo/' + encodeURIComponent(e.id))}<div><b>${h(e.nombre)}</b><span>${h(e.tipo)} · ${h(e.id)}${e.ubicacion ? ' · ' + h(e.ubicacion) : ''}</span><br><span>Escaneá para ver la ficha del equipo</span></div></div>`).join('') + (soloEq ? [] : T.filter(t => sel.has(ku(t)))).map(t => `<div class="lab">${qr(base + '#tema/' + hrefU(t))}<div><b>${h(t.tema)}</b><span>${t._ed ? 'Edificio ' + t._ed + ' · ' : ''}${h(t.sector && t.sector !== 'General' ? t.sector + ' · ' : '')}${h(t.id)}</span><br><span>Escaneá para ver el estado y cargar documentos</span></div></div>`).join('');
   };
-  main.innerHTML = `<div class="noprint"><h1>Etiquetas QR</h1><div class="small muted">Elegí los temas, imprimí y pegá cada etiqueta en el equipo (tablero, grupo electrógeno, tanque…). Al escanearla se abre la ficha del tema.</div>
-    <details class="card" style="margin-top:10px"><summary><b>Elegir temas (${sel.size})</b></summary><div style="margin-top:8px">${T.map(t => `<label style="display:flex;gap:8px;padding:5px 0"><input type="checkbox" data-id="${h(t.id)}" ${sel.has(t.id) ? 'checked' : ''}> ${h(t.tema)}</label>`).join('')}</div></details>
+  if (soloEq) { const eq0 = equipo(soloEq); selE.clear(); if (eq0) selE.add(eq0.id); }
+  main.innerHTML = soloEq ? `<div class="noprint"><h1>Etiqueta QR</h1><div class="small muted">${h((equipo(soloEq) || {}).nombre || '')} · Imprimila y pegala en el equipo. <a href="#etiquetas">Ver todas las etiquetas</a></div>
+    <button class="btn acc block" onclick="window.print()" style="margin:12px 0">🖨️ Imprimir etiqueta</button></div><div class="labels" id="lbl"></div>` : `<div class="noprint"><h1>Etiquetas QR</h1><div class="small muted">Elegí los temas, imprimí y pegá cada etiqueta en el equipo (tablero, grupo electrógeno, tanque…). Al escanearla se abre la ficha del tema.</div>
+    <details class="card" style="margin-top:10px"><summary><b>Elegir temas (${sel.size})</b></summary><div style="margin-top:8px">${T.map(t => `<label style="display:flex;gap:8px;padding:5px 0"><input type="checkbox" data-id="${h(ku(t))}" ${sel.has(ku(t)) ? 'checked' : ''}> ${h(t.tema)}${edTag(t)}</label>`).join('')}</div></details>
+    ${E.length ? `<details class="card" ${selE.size ? 'open' : ''}><summary><b>Elegir equipos (${selE.size})</b></summary><div style="margin-top:8px">${E.map(e => `<label style="display:flex;gap:8px;padding:5px 0"><input type="checkbox" data-eid="${h(e.id)}" ${selE.has(e.id) ? 'checked' : ''}> ${h(e.nombre)} <span class="muted small">${h(e.tipo)}</span></label>`).join('')}</div></details>` : ''}
     <button class="btn acc block" onclick="window.print()" style="margin-bottom:12px">🖨️ Imprimir etiquetas</button></div><div class="labels" id="lbl"></div>`;
+  main.querySelectorAll('[data-eid]').forEach(c => c.onchange = () => { if (c.checked) selE.add(c.dataset.eid); else selE.delete(c.dataset.eid); LS.set('cumpl_etq_eq', [...selE]); pintar(); });
   main.querySelectorAll('[data-id]').forEach(c => c.onchange = () => { if (c.checked) sel.add(c.dataset.id); else sel.delete(c.dataset.id); LS.set('cumpl_etq', [...sel]); main.querySelector('summary b').textContent = 'Elegir temas (' + sel.size + ')'; pintar(); });
   pintar();
 };
@@ -1864,6 +2146,7 @@ RUTAS.etiquetas = main => {
 RUTAS.admin = (main, a) => {
   if (!esAdmin()) { main.innerHTML = '<div class="card">Solo para el administrador.</div>'; return; }
   if (a[0] === 'tema') return temaForm(main, a[1] === 'nuevo' ? null : tema(a[1]));
+  if (a[0] === 'edificios') return adminEdificios(main);
   const D = S.data, av = D.cfg.avisos || { dias: [], hora: 9 };
   const DS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
   main.innerHTML = `<h1>Administración</h1>
@@ -1872,14 +2155,20 @@ RUTAS.admin = (main, a) => {
       <div class="row" style="margin-top:10px"><select class="i" id="avH" style="width:120px">${Array.from({ length: 24 }, (_, i) => `<option value="${i}" ${+av.hora === i ? 'selected' : ''}>${pad(i)}:00</option>`).join('')}</select>
       <button class="btn" id="avG">Guardar</button><button class="btn ghost" id="avA">Enviar ahora</button></div>
       <div class="small muted" style="margin-top:8px">${av.activo && av.dias.length ? 'Salen: ' + av.dias.map(d => DS[d - 1]).join(', ') + ' a las ' + pad(av.hora) + ':00' : 'Avisos desactivados'}${av.ultimo ? ' · Último envío: ' + h(av.ultimo) : ''}</div></div>
+    <h2>Edificios</h2>
+    <a class="card edpend" href="#admin/edificios"><b>Edificio CR / Edificio CIM</b><span>${temasBase().filter(t => !edsT(t).length).length} tema(s) sin edificio · ${sinClasificar().length} registro(s) para clasificar · Marcar dónde se hace cada tema y su frecuencia ›</span></a>
     <h2>Temas (${D.temas.length})</h2>
     <div class="row" style="margin-bottom:8px"><a class="btn sm acc" href="#admin/tema/nuevo">+ Nuevo tema</a></div>
-    <div class="list">${temas().map(t => `<a class="li" href="#admin/tema/${encodeURIComponent(sid(t.id))}"><span class="small muted" style="width:52px">${h(t.id)}</span><div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)} · ${h(t.frecuencia || 'sin frecuencia')} · avisa a ${h(t.avisar_a || 'administrador')}</span></div>›</a>`).join('')}</div>
+    <div class="list">${temasBase().map(t => `<a class="li" href="#admin/tema/${encodeURIComponent(sid(t.id))}"><span class="small muted" style="width:52px">${h(t.id)}</span><div class="nm"><b>${h(t.tema)}</b><span>${h(t.rubro)} · ${h(t.frecuencia || 'sin frecuencia')} · avisa a ${h(t.avisar_a || 'administrador')}</span></div>›</a>`).join('')}</div>
     <h2>Usuarios</h2>
     <div class="list">${D.users.map(u => `<div class="li"><div class="nm"><b>${h(u.nombre)} ${u.activo === 'No' ? '<span class="pill" style="background:var(--nab);color:var(--na)">Inactivo</span>' : ''}</b><span>${h(u.mail)} · ${h(u.rol)} · clave ${h(u.clave)}${u.bloqueada ? ' · bloqueada' : ''}</span></div><button class="btn sm ghost" data-u="${h(u.mail)}">Editar</button></div>`).join('')}</div>
     <button class="btn sm sec" id="nu">+ Autorizar usuario</button>
     <h2>Dirección de la app</h2>
     <div class="card"><div class="small muted">Va en los mails de aviso para abrir la app.</div><div class="row" style="margin-top:8px"><input class="i grow" id="ua" value="${h(D.cfg.url_app || (location.origin + location.pathname))}"><button class="btn" id="uag">Guardar</button></div></div>
+    <h2>Tipos de equipo</h2>
+    <div class="card"><div class="small muted" style="margin-bottom:8px">Los datos técnicos que se piden para cada tipo. Uno por renglón. Todos son opcionales al cargar.</div>
+      <div id="tiposw">${tiposEq().map((x, i) => `<div class="tipoed" data-ti="${i}"><div class="row"><input class="i grow" data-tn value="${h(x.tipo)}" placeholder="Tipo (ej. Ascensor)"><input class="i" data-tp value="${h(x.pref || '')}" placeholder="Prefijo" style="width:90px" maxlength="4"></div><textarea class="i" data-tc rows="4" style="margin-top:6px">${h((x.campos || []).join('\n'))}</textarea></div>`).join('')}</div>
+      <div class="row" style="margin-top:8px"><button class="btn sm sec" id="tadd">+ Tipo</button><button class="btn sm acc" id="tsave">Guardar tipos</button></div></div>
     <h2>Papelera de registros</h2>
     <div class="small muted" style="margin-bottom:6px">Registros borrados en los últimos tiempos. Al restaurar vuelven a contar en el cumplimiento. Los archivos nunca se borraron de Drive.</div>
     <div class="list">${(D.borrados || []).map((b, i) => { const tb = tema(b.tema_id); return `<div class="li"><div class="nm"><b>${h(tb ? tb.tema : b.tema_id)} · ${b.fecha ? fmtD(b.fecha) : h(b.anio)}</b>
@@ -1889,6 +2178,9 @@ RUTAS.admin = (main, a) => {
       ${(D.log || []).map(l => `<tr><td style="white-space:nowrap">${h(l.fecha_hora)}</td><td>${h(l.usuario)}</td><td>${h(l.accion)}</td><td>${h(l.detalle)}</td></tr>`).join('')}</tbody></table></div>`;
   main.querySelectorAll('#avF label.chip').forEach(l => l.onclick = e => { e.preventDefault(); const c = l.querySelector('input'); c.checked = !c.checked; l.classList.toggle('on', c.checked); });
   $('#avG').onclick = async () => { try { const dias = [...main.querySelectorAll('#avF input:checked')].map(c => +c.value); await api('guardar_avisos', { dias: dias, hora: +$('#avH').value }); toast('Avisos guardados.'); sincronizar(true); } catch (e) { toast(e.message, true); } };
+  $('#tadd').onclick = () => $('#tiposw').insertAdjacentHTML('beforeend', '<div class="tipoed"><div class="row"><input class="i grow" data-tn placeholder="Tipo (ej. Ascensor)"><input class="i" data-tp placeholder="Prefijo" style="width:90px" maxlength="4"></div><textarea class="i" data-tc rows="4" style="margin-top:6px" placeholder="Un dato por renglón"></textarea></div>');
+  $('#tsave').onclick = async () => { const L = [...main.querySelectorAll('.tipoed')].map(d => ({ tipo: d.querySelector('[data-tn]').value.trim(), pref: d.querySelector('[data-tp]').value.trim(), campos: d.querySelector('[data-tc]').value.split('\n').map(x => x.trim()).filter(Boolean) })).filter(x => x.tipo);
+    try { await api('guardar_tipos', { tipos: L }); toast('Tipos guardados.'); sincronizar(true); } catch (e) { toast(e.message, true); } };
   main.querySelectorAll('[data-rest]').forEach(b => b.onclick = async () => {
     const x = D.borrados[+b.dataset.rest]; b.disabled = true; b.textContent = 'Restaurando…';
     try { const r = await api('restaurar_registro', { n: x.n, borrado_el: x.borrado_el }); toast('Registro restaurado' + (String(r.n) !== String(x.n) ? ' con el N° ' + r.n : '') + '.'); await sincronizar(true); }
@@ -1909,6 +2201,46 @@ RUTAS.admin = (main, a) => {
   $('#nu').onclick = () => userForm(null);
   main.querySelectorAll('[data-u]').forEach(b => b.onclick = () => userForm(D.users.find(u => u.mail === b.dataset.u)));
 };
+// Administración › Edificios: dónde se hace cada tema, frecuencia por edificio y registros para clasificar.
+let FEDI = { solo: false, q: '' };
+function adminEdificios(main) {
+  const T = temasBase(), cambios = {};
+  const fila = t => { const E = edsT(t), F = frecEd(t), fr = ed => (E.length > 1 ? (F[ed] || {}).frecuencia : t.frecuencia) || t.frecuencia || '';
+    return `<tr data-t="${h(t.id)}"><td><b>${h(t.tema)}</b><div class="small muted">${h(t.id)} · ${h(t.rubro)}</div></td>
+      ${EDIFICIOS.map(ed => `<td class="c"><input type="checkbox" class="edck e${ed}" data-ed="${ed}" ${E.indexOf(ed) >= 0 ? 'checked' : ''} aria-label="${ed}"></td><td><select class="i sm" data-fr="${ed}" ${E.indexOf(ed) >= 0 ? '' : 'disabled'}><option value="">a definir</option>${Object.keys(FREC).map(f => `<option ${fr(ed) === f ? 'selected' : ''}>${f}</option>`).join('')}</select></td>`).join('')}</tr>`; };
+  const pintar = () => {
+    const q = norm(FEDI.q), L = T.filter(t => (!FEDI.solo || !edsT(t).length) && (!q || norm([t.tema, t.id, t.rubro].join(' ')).indexOf(q) >= 0));
+    $('#edt').innerHTML = L.map(fila).join('') || '<tr><td colspan="5" class="muted">Sin resultados</td></tr>';
+    $('#edt').querySelectorAll('tr[data-t]').forEach(tr => { const marcar = () => { cambios[tr.dataset.t] = 1; $('#edg').disabled = false; $('#edg').textContent = 'Guardar cambios (' + Object.keys(cambios).length + ')'; };
+      tr.querySelectorAll('[data-ed]').forEach(c => c.onchange = () => { tr.querySelector('[data-fr="' + c.dataset.ed + '"]').disabled = !c.checked; marcar(); });
+      tr.querySelectorAll('[data-fr]').forEach(c => c.onchange = marcar); });
+  };
+  const SC = sinClasificar().sort((a, b) => String(a.tema_id).localeCompare(b.tema_id) || fechaEf(b, HOY()).localeCompare(fechaEf(a, HOY())));
+  main.innerHTML = `<div class="small muted"><a href="#admin">‹ Administración</a></div><h1 style="margin-top:6px">Edificios</h1>
+    <div class="small muted" style="margin-bottom:10px">Marcá dónde se hace cada tema. Si se hace en los dos, cada edificio tiene su estado, su vencimiento y puede tener su propia frecuencia. Los temas sin edificio se ven en los dos.</div>
+    <div class="edadmin"><section class="card"><div class="row" style="margin-bottom:8px"><input class="i grow" id="edq" placeholder="🔍 Buscar tema" value="${h(FEDI.q)}"><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="eds" ${FEDI.solo ? 'checked' : ''}> Solo sin edificio (${T.filter(t => !edsT(t).length).length})</label></div>
+      <div class="tw"><table class="t edtab"><thead><tr><th>Tema</th><th class="c eCR">CR</th><th>Frecuencia CR</th><th class="c eCIM">CIM</th><th>Frecuencia CIM</th></tr></thead><tbody id="edt"></tbody></table></div>
+      <button class="btn acc block" id="edg" style="margin-top:10px" disabled>Guardar cambios</button></section>
+    <section class="card"><b style="font-size:17px">Registros para clasificar (${SC.length})</b><div class="small muted" style="margin:4px 0 8px">Solo los de temas que se hacen en los dos edificios. Los de temas de un solo edificio se asignan solos. Mientras no se clasifican, cuentan para los dos.</div>
+      ${SC.map(r => { const tt = tema(r.tema_id); return `<div class="edreg" data-n="${h(r.n)}"><div class="grow"><b>${r.fecha ? fmtD(r.fecha) : h(r.anio)}</b> · ${h(tt ? tt.tema : r.tema_id)}<div class="small muted">${h([r.tipo, r.proveedor, r.certificado && 'N° ' + r.certificado, r.archivo].filter(Boolean).join(' · '))}${r.link ? ` · <a href="#" data-ver="${h(r.link)}">Ver</a>` : ''}</div></div>
+        <div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn sm edb eCR" data-cl="CR">CR</button><button class="btn sm edb eCIM" data-cl="CIM">CIM</button><button class="btn sm ghost" data-cl="CR,CIM">Los dos</button></div></div>`; }).join('') || '<div class="muted small">No hay registros para clasificar.</div>'}
+    </section></div>`;
+  pintar();
+  $('#edq').oninput = e => { FEDI.q = e.target.value; pintar(); };
+  $('#eds').onchange = e => { FEDI.solo = e.target.checked; pintar(); };
+  $('#edg').onclick = async () => {
+    const L = Object.keys(cambios).map(id => { const tr = $('#edt').querySelector('tr[data-t="' + CSS.escape(id) + '"]'); if (!tr) return null;
+      const E = [...tr.querySelectorAll('[data-ed]:checked')].map(c => c.dataset.ed), frec = {}; E.forEach(ed => frec[ed] = tr.querySelector('[data-fr="' + ed + '"]').value);
+      return { id: id, edificios: E, frec: frec }; }).filter(Boolean);
+    const b = $('#edg'); b.disabled = true; b.textContent = 'Guardando…';
+    try { const r = await api('guardar_edificios', { temas: L }); toast(r.cambios + ' tema(s) actualizados.'); await sincronizar(true); }
+    catch (e) { toast(e.red ? 'Hace falta conexión.' : e.message, true); b.disabled = false; b.textContent = 'Guardar cambios'; }
+  };
+  main.querySelectorAll('[data-ver]').forEach(x => x.onclick = ev => { ev.preventDefault(); verDoc(x.dataset.ver, 'Documento'); });
+  main.querySelectorAll('[data-cl]').forEach(b => b.onclick = async () => { const row = b.closest('[data-n]'); row.style.opacity = .5;
+    try { await api('clasificar_registros', { ns: [row.dataset.n], edificio: b.dataset.cl }); row.remove(); toast('Registro N° ' + row.dataset.n + ' → ' + b.dataset.cl.replace(',', ' y ') + '.'); sincronizar(true); }
+    catch (e) { row.style.opacity = 1; toast(e.red ? 'Hace falta conexión.' : e.message, true); } });
+}
 function temaForm(main, t) {
   const nuevo = !t, v = t || { activo: 'Sí', norma_verificada: 'A verificar', exigible_desde: new Date().getFullYear(), subcarpeta_anio: '{AÑO}', aviso1: 60, aviso2: 30, aviso3: 7 };
   const rubros = [...new Set(S.data.temas.map(x => x.rubro))], users = S.data.users.filter(u => u.activo !== 'No').map(u => u.nombre);
@@ -1919,6 +2251,9 @@ function temaForm(main, t) {
     <div class="card">
       <div class="row"><div style="width:120px">${campo('id', 'ID', nuevo ? 'placeholder="INC-08"' : 'disabled')}</div><div class="grow"><label class="f">Rubro</label><input class="i" data-k="rubro" list="rbs" value="${h(v.rubro)}"><datalist id="rbs">${rubros.map(r => `<option value="${h(r)}">`).join('')}</datalist></div></div>
       ${campo('tema', 'Tema')}${campo('sector', 'Sector / equipo')}
+      <div class="row"><div class="grow"><label class="f">¿Se lleva por equipo?</label><select class="i" data-k="por_equipo">${['No', 'Sí'].map(x => `<option ${String(v.por_equipo || 'No') === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+      <div class="grow"><label class="f">Tipo de equipo</label><select class="i" data-k="tipo_equipo"><option value="">—</option>${tiposEq().map(x => `<option ${v.tipo_equipo === x.tipo ? 'selected' : ''}>${h(x.tipo)}</option>`).join('')}</select></div></div>
+      <div class="small muted">Por equipo: cada equipo de ese tipo lleva su propio vencimiento (ej. Prueba hidráulica → Calderas).</div>
       <div class="row"><div class="grow"><label class="f">Frecuencia</label><select class="i" data-k="frecuencia"><option value="">A definir</option>${Object.keys(FREC).map(f => `<option ${v.frecuencia === f ? 'selected' : ''}>${f}</option>`).join('')}</select></div>
       <div style="width:120px">${campo('exigible_desde', 'Exigible desde', 'type="number"')}</div></div>
       ${campo('norma', 'Norma de referencia')}

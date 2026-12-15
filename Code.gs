@@ -14,7 +14,7 @@
  */
 
 // ===================== CONFIGURACIÓN =====================
-const VERSION = '3.1.0';
+const VERSION = '3.3.0';
 const CARPETA_RAIZ_ID = '1zhGKQ03UQ300YvbeFsWZ3W9Ie2YHyLOQ';   // carpeta "Cumplimiento tecnico" en Drive
 const SHEETS_ID_MANUAL = '';                                  // opcional: ID de la planilla, si instalar() no la encuentra sola
 const NOMBRE_SHEETS = 'Cumplimiento técnico - FLENI Escobar (base de datos)';
@@ -29,16 +29,17 @@ const CARPETA_NC = '_No conformidades';
 
 const HOJAS = {
   Temas: ['id', 'rubro', 'tema', 'sector', 'frecuencia', 'dias', 'norma', 'norma_verificada', 'riesgo', 'responsable', 'proveedor',
-          'aviso1', 'aviso2', 'aviso3', 'avisar_a', 'activo', 'exigible_desde', 'carpeta', 'subcarpeta_anio', 'carpeta_nueva', 'notas'],
+          'aviso1', 'aviso2', 'aviso3', 'avisar_a', 'activo', 'exigible_desde', 'carpeta', 'subcarpeta_anio', 'carpeta_nueva', 'notas', 'por_equipo', 'tipo_equipo', 'edificios', 'frec_edificio'],
   Registros: ['n', 'tema_id', 'tipo', 'fecha', 'anio', 'cantidad', 'proveedor', 'certificado', 'resultado', 'ruta', 'link', 'archivo',
-              'observaciones', 'cargado_por', 'fecha_carga', 'vence_el', 'adjuntos'],
-  NoConformidades: ['id', 'fecha', 'tema_id', 'hallazgo', 'origen', 'accion', 'responsable', 'compromiso', 'estado', 'cierre', 'evidencia'],
+              'observaciones', 'cargado_por', 'fecha_carga', 'vence_el', 'adjuntos', 'equipos', 'grupo', 'edificio'],
+  NoConformidades: ['id', 'fecha', 'tema_id', 'hallazgo', 'origen', 'accion', 'responsable', 'compromiso', 'estado', 'cierre', 'evidencia', 'edificio'],
   Usuarios: ['mail', 'nombre', 'rol', 'activo', 'salt', 'hash', 'fallos', 'bloqueo_hasta'],
   Actividad: ['fecha_hora', 'usuario', 'accion', 'detalle'],
   Config: ['clave', 'valor'],
   Gestiones: ['id', 'tema_id', 'estado', 'fecha_prevista', 'proveedor', 'monto', 'presupuesto_link', 'presupuesto_archivo', 'nota', 'extensiones',
-              'creado_por', 'creado_el', 'cerrada_el', 'cerrada_por', 'cierre'],
+              'creado_por', 'creado_el', 'cerrada_el', 'cerrada_por', 'cierre', 'edificio'],
   Notas: ['id', 'tema_id', 'fecha_hora', 'usuario', 'texto'],
+  Equipos: ['id', 'tipo', 'nombre', 'ubicacion', 'marca', 'modelo', 'serie', 'anio', 'datos', 'foto', 'activo', 'creado_por', 'creado_el', 'edificio'],
   Evolucion: ['mes', 'cumplimiento', 'temas_cuentan', 'vigentes', 'por_vencer', 'vencidos', 'en_gestion', 'falta_documento', 'sin_registro', 'guardado_el']
 };
 const ROLES = ['Administrador', 'Carga', 'Consulta'];
@@ -81,6 +82,10 @@ const API = {
   guardar_nc: r => guardarNC_(r),
   guardar_gestion: r => guardarGestion_(r),
   guardar_nota: r => guardarNota_(r),
+  guardar_equipo: r => guardarEquipo_(r),
+  guardar_tipos: r => guardarTipos_(r),
+  guardar_edificios: r => guardarEdificios_(r),
+  clasificar_registros: r => clasificarRegistros_(r),
   borrar_nota: r => borrarNota_(r),
   agregar_adjunto: r => agregarAdjunto_(r),
   quitar_adjunto: r => quitarAdjunto_(r),
@@ -297,6 +302,8 @@ function datos_(token) {
     borrados: adm ? borrados_() : [],
     gestiones: leerSi_('Gestiones'),
     notas: leerSi_('Notas'),
+    equipos: leerSi_('Equipos'),
+    tipos: tiposEquipo_(),
     evol: leerSi_('Evolucion')
   };
 }
@@ -365,14 +372,36 @@ function subir_(archivo, ruta, nombreBase) {
 function errorCodigo_(msg, codigo) { const e = new Error(msg); e.codigo = codigo; return e; }
 const fmtF_ = s => { s = String(s || ''); return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) + (s.length > 10 ? ' ' + s.slice(11, 16) : '') : s; };
 function nombreTema_(id) { const t = leer_('Temas').find(x => String(x.id).trim() === String(id).trim()); return t ? t.tema : id; }
-function duplicado_(regs, temaId, fecha, anio, driveId, excluirN) {
+// Equipos de un registro: '*' = todos (o registro sin equipos).
+// ---- Edificios: CR y CIM. Un tema puede hacerse en uno o en los dos; cada edificio lleva su estado y su frecuencia.
+const EDIFICIOS = ['CR', 'CIM'];
+const edLista_ = v => String(v || '').split(',').map(x => x.trim().toUpperCase()).filter(x => EDIFICIOS.indexOf(x) >= 0).filter((x, i, a) => a.indexOf(x) === i);
+const edsT_ = t => edLista_(t.edificios);
+const edCruzan_ = (a, b) => !a.length || !b.length || a.some(x => b.indexOf(x) >= 0);
+function frecEd_(t) { try { return JSON.parse(t.frec_edificio || '{}') || {}; } catch (e) { return {}; } }
+// Un tema "por edificio": una copia por edificio con su frecuencia. Sin edificio → el tema tal cual.
+function unidades_(t) {
+  const E = edsT_(t); if (!E.length) return [t];
+  const F = frecEd_(t);
+  return E.map(ed => { const f = F[ed] || {}, u = Object.assign({}, t, { _ed: ed });
+    if (E.length > 1 && f.frecuencia) { u.frecuencia = f.frecuencia; u.dias = +f.dias > 0 ? +f.dias : (FREC[f.frecuencia] != null ? FREC[f.frecuencia] : ''); }
+    return u; });
+}
+const regsU_ = (regs, u) => !u._ed ? regs : regs.filter(r => String(r.tema_id).trim() !== String(u.id).trim() || edCruzan_(edLista_(r.edificio), [u._ed]));
+function estadosTema_(t, regs, hoy, eqs) {
+  return unidades_(t).map(u => estadoTema_(u, regsU_(regs, u), hoy, (eqs || []).filter(e => !u._ed || !edLista_(e.edificio).length || edLista_(e.edificio).indexOf(u._ed) >= 0))).filter(Boolean);
+}
+const eqsDe_ = x => { const v = String(x.equipos || '').trim(); return !v || v === 'todos' ? '*' : v.split(',').map(s => s.trim()).filter(Boolean); };
+const eqCruzan_ = (a, b) => a === '*' || b === '*' || a.some(x => b.indexOf(x) >= 0);
+function duplicado_(regs, temaId, fecha, anio, driveId, excluirN, equipos, edificio) {
   if (driveId) {
     const d = regs.find(x => x.link === 'file:' + driveId && String(x.n) !== String(excluirN));
     if (d) return 'Ese archivo de Drive ya está cargado en "' + nombreTema_(d.tema_id) + '" · ' + (d.fecha ? fmtF_(d.fecha) : d.anio) + ' (cargado por ' + (d.cargado_por || '—') + ', ' + fmtF_(d.fecha_carga) + ').';
   }
   if (temaId) {
+    const mios = eqsDe_({ equipos: equipos });
     const d = regs.find(x => String(x.tema_id).trim() === String(temaId).trim() && String(x.n) !== String(excluirN) &&
-      (fecha ? String(x.fecha).slice(0, 10) === fecha : (!x.fecha && String(x.anio) === String(anio))));
+      (fecha ? String(x.fecha).slice(0, 10) === fecha : (!x.fecha && String(x.anio) === String(anio))) && eqCruzan_(eqsDe_(x), mios) && edCruzan_(edLista_(x.edificio), edLista_(edificio)));
     if (d) return 'Ya hay un registro de este tema ' + (fecha ? 'con fecha ' + fmtF_(fecha) : 'del año ' + anio) + ': ' + d.tipo + ', cargado por ' + (d.cargado_por || '—') + ' el ' + fmtF_(d.fecha_carga) + '.' + (d.tipo !== 'Realizado' ? ' Si tenés el documento, cargáselo a ese registro.' : '');
   }
   return '';
@@ -396,8 +425,24 @@ function guardarRegistro_(r) {
   if (!/^\d{4}$/.test(anio)) throw new Error('Poné la fecha de ejecución o, si no la sabés, el año.');
   if (reg.tipo === 'Realizado' && !r.archivo && !r.drive_id) throw new Error('Falta el documento.');
   if (reg.vence_el && (!fechaOk_(reg.vence_el) || reg.vence_el <= (reg.fecha || anio + '-01-01'))) throw new Error('La fecha "válido hasta" tiene que ser posterior a la de ejecución.');
+  const EDt = edsT_(t);
+  let edReg = edLista_(reg.edificio);
+  if (EDt.length === 1) edReg = EDt;
+  else if (EDt.length > 1) { edReg = edReg.filter(x => EDt.indexOf(x) >= 0); if (!edReg.length) throw new Error('Elegí de qué edificio es el documento (CR, CIM o los dos).'); }
+  else edReg = [];
+  reg.edificio = edReg.join(',');
   const rechazar = msg => { log_(u.nombre, 'Rechazado por duplicado', t.id + ' · ' + (reg.fecha || anio) + ' · ' + msg); return errorCodigo_(msg, 'DUPLICADO'); };
-  if (!r.forzar) { const d = duplicado_(leer_('Registros'), t.id, reg.fecha, anio, r.drive_id); if (d) throw rechazar(d); }
+  // Un documento puede traer varias fechas y valer para otros temas: un registro por fecha y por tema, todos con el mismo archivo.
+  const TODOS = leer_('Temas'), uniq = a => a.filter((x, i) => a.indexOf(x) === i);
+  const temasC = uniq([String(t.id).trim()].concat((r.otros_temas || []).map(x => String(x).trim()))).map(id => { const x = TODOS.find(y => String(y.id).trim() === id); if (!x) throw new Error('Tema inexistente: ' + id); return x; });
+  const fechasC = reg.fecha ? uniq([reg.fecha].concat(r.fechas_extra || [])).sort() : [''];
+  fechasC.forEach(f => { if (f && (!fechaOk_(f) || f > hoy_())) throw new Error('Revisá las fechas: ' + f + ' no es válida o es futura.'); });
+  if (temasC.length * fechasC.length > 60) throw new Error('Son demasiados registros juntos (más de 60).');
+  const eqDe = x => String(x.tipo_equipo || '') && String(x.tipo_equipo) === String(t.tipo_equipo) ? String(reg.equipos || '') : (x === t ? String(reg.equipos || '') : '');
+  const edDe = x => { const E = edsT_(x); if (String(x.id).trim() === String(t.id).trim()) return reg.edificio; if (!E.length) return ''; const c = edReg.filter(y => E.indexOf(y) >= 0); return (c.length ? c : E.length === 1 ? E : []).join(','); };
+  const combos = []; temasC.forEach(x => fechasC.forEach(f => combos.push({ t: x, fecha: f, anio: f ? f.slice(0, 4) : anio, eq: eqDe(x), ed: edDe(x) })));
+  const dupDe = regs => { for (const c of combos) { const d = duplicado_(regs, c.t.id, c.fecha, c.anio, null, null, c.eq, c.ed); if (d) return (combos.length > 1 ? '"' + c.t.tema + '" · ' : '') + d; } return r.drive_id ? duplicado_(regs, '', '', '', r.drive_id) : ''; };
+  if (!r.forzar) { const d = dupDe(leer_('Registros')); if (d) throw rechazar(d); }
   let link = '', nombre = '', ruta = '', subido = null;
   if (r.archivo) {
     ruta = destino_(t, anio);
@@ -414,19 +459,25 @@ function guardarRegistro_(r) {
   return conLock_(() => {
     const regs = leer_('Registros');
     if (!r.forzar) {   // otra persona pudo haber guardado lo mismo mientras se subía el archivo
-      const d = duplicado_(regs, t.id, reg.fecha, anio, r.drive_id);
+      const d = dupDe(regs);
       if (d) { if (subido) try { DriveApp.getFileById(subido).setTrashed(true); } catch (x) {} adj.forEach(a => { if (a.subido) try { DriveApp.getFileById(a.link.slice(5)).setTrashed(true); } catch (x) {} }); throw rechazar(d); }
     }
-    const n = regs.reduce((m, x) => Math.max(m, +x.n || 0), 0) + 1;
-    agregar_('Registros', {
-      n: n, tema_id: t.id, tipo: reg.tipo, fecha: reg.fecha || '', anio: reg.fecha ? '' : +anio, cantidad: +reg.cantidad > 1 ? +reg.cantidad : '',
-      proveedor: reg.proveedor || '', certificado: texto_(reg.certificado), resultado: reg.resultado || '', ruta: ruta, link: link, archivo: nombre,
-      observaciones: reg.observaciones || '', cargado_por: u.nombre, fecha_carga: ahora_(), vence_el: reg.vence_el || '', adjuntos: adj.length ? JSON.stringify(adj.map(a => ({ link: a.link, archivo: a.archivo, etiqueta: a.etiqueta }))) : ''
+    let n = regs.reduce((m, x) => Math.max(m, +x.n || 0), 0);
+    const grupo = combos.length > 1 ? 'G' + Utilities.getUuid().replace(/-/g, '').slice(0, 8) : '', ns = [];
+    const adjJ = adj.length ? JSON.stringify(adj.map(a => ({ link: a.link, archivo: a.archivo, etiqueta: a.etiqueta }))) : '';
+    combos.forEach(c => {
+      n++; ns.push(n);
+      agregar_('Registros', {
+        n: n, tema_id: c.t.id, tipo: reg.tipo, fecha: c.fecha || '', anio: c.fecha ? '' : +anio, cantidad: +reg.cantidad > 1 && combos.length === 1 ? +reg.cantidad : '',
+        proveedor: reg.proveedor || '', certificado: texto_(reg.certificado), resultado: reg.resultado || '', ruta: ruta, link: link, archivo: nombre,
+        observaciones: reg.observaciones || '', cargado_por: u.nombre, fecha_carga: ahora_(), vence_el: c.fecha === fechasC[fechasC.length - 1] ? reg.vence_el || '' : '', adjuntos: adjJ,
+        equipos: c.eq, grupo: grupo, edificio: c.ed
+      });
     });
-    if (reg.tipo === 'Realizado') cerrarGestionesDe_(t.id, u.nombre, 'Se cargó el registro N° ' + n + ' (' + (reg.fecha || anio) + ')');
-    log_(u.nombre, r.forzar ? 'Cargó registro (duplicado confirmado)' : 'Cargó registro', t.id + ' · registro ' + n + ' · ' + (reg.fecha || anio) + ' · ' + reg.tipo + (nombre ? ' · ' + nombre : ''));
-    if (r.cid) cache_().put('cid:' + r.cid, String(n), 21600);
-    return { n: n };
+    if (reg.tipo === 'Realizado') combos.filter((c, i) => combos.findIndex(y => y.t === c.t) === i).forEach(c => cerrarGestionesDe_(c.t.id, u.nombre, 'Se cargó el registro N° ' + ns[0] + (combos.length > 1 ? ' (y ' + (combos.length - 1) + ' más)' : '') + ' (' + (reg.fecha || anio) + ')', c.ed));
+    log_(u.nombre, r.forzar ? 'Cargó registro (duplicado confirmado)' : 'Cargó registro', (combos.length > 1 ? combos.length + ' registros (' + ns[0] + '–' + ns[ns.length - 1] + ', grupo ' + grupo + ') · ' + temasC.map(x => x.id).join(', ') + ' · fechas ' + fechasC.join(', ') : t.id + ' · registro ' + ns[0] + ' · ' + (reg.fecha || anio)) + ' · ' + reg.tipo + (reg.equipos ? ' · equipos: ' + reg.equipos : '') + (reg.edificio ? ' · edificio: ' + reg.edificio : '') + (nombre ? ' · ' + nombre : ''));
+    if (r.cid) cache_().put('cid:' + r.cid, String(ns[0]), 21600);
+    return { n: ns[0], ns: ns };
   });
 }
 // Cambiar el archivo vinculado a un registro (lo puede hacer cualquier usuario).
@@ -469,7 +520,7 @@ function vincular_(r) {
     if (r.fecha) { cambios.fecha = r.fecha; cambios.anio = ''; }
     if ('observaciones' in r) cambios.observaciones = String(r.observaciones || '');
     actualizar_('Registros', 'n', reg.n, cambios);
-    cerrarGestionesDe_(reg.tema_id, u.nombre, 'Se cargó el documento del registro N° ' + reg.n);
+    cerrarGestionesDe_(reg.tema_id, u.nombre, 'Se cargó el documento del registro N° ' + reg.n, reg.edificio);
     log_(u.nombre, ahora.tipo === 'Realizado' && ahora.link ? 'Cambió documento' : 'Cargó documento (antes: ' + ahora.tipo + ')', reg.tema_id + ' · registro ' + reg.n + ' · ' + nombre +
       (ahora.link ? ' · reemplaza a: ' + (ahora.archivo || ahora.link) + ' (sigue en Drive)' : '') + (r.forzar ? ' · confirmado por el usuario' : ''));
     if (r.cid) cache_().put('cid:' + r.cid, String(reg.n), 21600);
@@ -606,7 +657,7 @@ function guardarNC_(r) {
     if (n.estado === 'Cerrada' && (!n.cierre || !evid)) throw new Error('Para cerrar, poné la fecha de cierre y la evidencia.');
     const fila = { id: id, fecha: n.fecha || (prev ? prev.fecha : hoy_()), tema_id: n.tema_id, hallazgo: n.hallazgo, origen: origen,
       accion: n.accion || '', responsable: n.responsable || '', compromiso: n.compromiso || '', estado: n.estado || 'Abierta',
-      cierre: n.cierre || '', evidencia: evid };
+      cierre: n.cierre || '', evidencia: evid, edificio: edLista_(n.edificio).join(',') };
     if (prev) actualizar_('NoConformidades', 'id', id, fila); else agregar_('NoConformidades', fila);
     log_(u.nombre, prev ? (fila.estado === 'Cerrada' && prev.estado !== 'Cerrada' ? 'Cerró no conformidad' : 'Editó no conformidad') : 'Abrió no conformidad', id + ' · ' + n.tema_id);
     if (r.cid) cache_().put('cid:' + r.cid, id, 21600);
@@ -676,7 +727,20 @@ function guardarConfig_(r) {
 
 // ===================== ESTADOS (igual que en la app) =====================
 function fechaEf_(r, hoy) { return r.fecha ? r.fecha : (r.anio + '-07-01' < hoy ? r.anio + '-07-01' : hoy); }
-function estadoTema_(t, regs, hoy) {
+// Temas que se llevan por equipo: el estado de cada equipo, y el tema toma el peor.
+const RANGO_ = { 'Vencido': 0, 'Falta documento': 1, 'Sin registro': 2, 'Por vencer': 3, 'Vigente': 4 };
+function estadoTema_(t, regs, hoy, eqs) {
+  if (String(t.por_equipo) === 'Sí' && t.tipo_equipo) {
+    const L = (eqs || leerSi_('Equipos')).filter(e => e.activo !== 'No' && String(e.tipo) === String(t.tipo_equipo));
+    if (L.length) {
+      const E = L.map(e => estadoBase_(t, regs.filter(r => String(r.tema_id).trim() !== String(t.id).trim() || eqCruzan_(eqsDe_(r), [String(e.id)])), hoy)).filter(Boolean);
+      if (E.length) { E.sort((a, b) => RANGO_[a.est] - RANGO_[b.est] || (a.dr || 0) - (b.dr || 0)); const w = E[0];
+        return Object.assign({}, w, { eqTotal: L.length, eqMal: E.filter(x => x.est === w.est).length }); }
+    }
+  }
+  return estadoBase_(t, regs, hoy);
+}
+function estadoBase_(t, regs, hoy) {
   if (!(+t.dias > 0) || t.activo === 'No') return null;
   const L = regs.filter(r => String(r.tema_id).trim() === String(t.id).trim() && String(r.tipo).indexOf('Realizado') === 0 && (r.fecha || r.anio));
   L.sort((a, b) => fechaEf_(b, hoy).localeCompare(fechaEf_(a, hoy)) || (b.fecha ? 1 : 0) - (a.fecha ? 1 : 0) || (+b.n || 0) - (+a.n || 0));
@@ -728,9 +792,9 @@ function enviarAvisos() {
   asegurarHojaAnio_();
   const hoy = hoy_(), temas = leer_('Temas'), regs = leer_('Registros'), ncs = leer_('NoConformidades');
   const users = leer_('Usuarios').filter(u => u.activo !== 'No' && /@/.test(u.mail));
-  const est = temas.map(t => estadoTema_(t, regs, hoy)).filter(Boolean);
-  const G = {}; leerSi_('Gestiones').filter(g => g.estado !== 'Cerrada').forEach(g => G[String(g.tema_id).trim()] = g);
-  est.forEach(e => { e.g = G[String(e.t.id).trim()] || null; });
+  const EQ = leerSi_('Equipos'), est = [].concat.apply([], temas.map(t => estadosTema_(t, regs, hoy, EQ)));
+  const GS = leerSi_('Gestiones').filter(g => g.estado !== 'Cerrada');
+  est.forEach(e => { e.g = GS.find(g => String(g.tema_id).trim() === String(e.t.id).trim() && (!e.t._ed || edCruzan_(edLista_(g.edificio), [e.t._ed]))) || null; });
   // En gestión: se pausan los avisos hasta la fecha prevista; si pasa y no se cargó nada, vuelven con la aclaración.
   const alerta = est.filter(e => !(e.g && String(e.g.fecha_prevista) >= hoy) && (e.est === 'Vencido' || e.est === 'Falta documento' || e.est === 'Sin registro' || (e.est === 'Por vencer' && e.dr <= (+e.t.aviso1 || 30))));
   const pend = regs.filter(r => r.tipo === 'Realizado' && !r.fecha && !r.anio);
@@ -746,10 +810,10 @@ function enviarAvisos() {
     const orden = { 'Vencido': 0, 'Falta documento': 1, 'Por vencer': 2, 'Sin registro': 3 };
     L.sort((a, b) => orden[a.est] - orden[b.est] || (a.dr || 0) - (b.dr || 0));
     const col = { 'Vencido': '#b3261e', 'Falta documento': '#9a4d00', 'Por vencer': '#8a6d00', 'Sin registro': '#555' };
-    const filas = L.map(e => '<tr><td style="color:' + col[e.est] + ';font-weight:700">' + e.est + '</td><td>' + e.t.tema + (e.t.sector ? ' <span style="color:#777">· ' + e.t.sector + '</span>' : '') +
+    const filas = L.map(e => '<tr><td style="color:' + col[e.est] + ';font-weight:700">' + e.est + (e.eqTotal ? ' (' + e.eqMal + ' de ' + e.eqTotal + ' equipos)' : '') + '</td><td>' + (e.t._ed ? '<b>[Edificio ' + e.t._ed + ']</b> ' : '') + e.t.tema + (e.t.sector ? ' <span style="color:#777">· ' + e.t.sector + '</span>' : '') +
       (e.g ? '<br><span style="color:#1f5f99;font-weight:700">En gestión · la fecha prevista ' + fmtD_(String(e.g.fecha_prevista)) + ' ya pasó' + (e.g.proveedor ? ' · ' + e.g.proveedor : '') + '</span>' : '') +
       '</td><td>' + (e.prox ? fmtD_(e.prox) : '—') + '</td><td>' + (e.dr == null ? '' : e.dr < 0 ? 'hace ' + (-e.dr) + ' d' : 'en ' + e.dr + ' d') + '</td><td>' + (e.t.riesgo || '') + '</td></tr>').join('');
-    const ncF = N.map(n => '<tr><td>' + n.id + '</td><td>' + (n.hallazgo || '') + '</td><td>' + (n.responsable || '') + '</td><td>' + fmtD_(n.compromiso) + '</td></tr>').join('');
+    const ncF = N.map(n => '<tr><td>' + n.id + (n.edificio ? ' [' + n.edificio + ']' : '') + '</td><td>' + (n.hallazgo || '') + '</td><td>' + (n.responsable || '') + '</td><td>' + fmtD_(n.compromiso) + '</td></tr>').join('');
     const css = 'border-collapse:collapse;font-family:Arial;font-size:13px';
     const html = '<p>Hola ' + u.nombre + ', este es el estado de cumplimiento técnico de la sede Escobar al ' + fmtD_(hoy) + '.</p>' +
       (L.length ? '<h3 style="color:#13242e">Temas que requieren atención (' + L.length + ')</h3><table border="1" cellpadding="6" style="' + css + '"><tr style="background:#13242e;color:#fff"><th>Estado</th><th>Tema</th><th>Próxima</th><th>Días</th><th>Riesgo</th></tr>' + filas + '</table>' : '') +
@@ -766,6 +830,93 @@ function enviarAvisos() {
 }
 
 
+
+
+// ===================== EDIFICIOS (solo administrador) =====================
+// Marca dónde se hace cada tema y, si es en los dos, la frecuencia de cada edificio.
+function guardarEdificios_(r) {
+  const u = sesion_(r.token, true);
+  return conLock_(() => {
+    const T = leer_('Temas'), cambios = [];
+    (r.temas || []).forEach(x => {
+      const t = T.find(y => String(y.id).trim() === String(x.id).trim()); if (!t) return;
+      const E = edLista_([].concat(x.edificios || []).join(',')), fila = { edificios: E.join(',') };
+      const fr = x.frec || {}, fd = f => FREC[f] != null ? FREC[f] : '';
+      if (E.length > 1) { const o = {}; E.forEach(ed => { const f = fr[ed] || t.frecuencia || ''; o[ed] = { frecuencia: f, dias: f ? fd(f) : '' }; }); fila.frec_edificio = JSON.stringify(o); }
+      else { fila.frec_edificio = ''; if (E.length === 1 && fr[E[0]] && fr[E[0]] !== t.frecuencia) { fila.frecuencia = fr[E[0]]; fila.dias = fd(fr[E[0]]); } }
+      const v = k => String(t[k] == null ? '' : t[k]);
+      const dif = Object.keys(fila).filter(k => v(k) !== String(fila[k])).map(k => k + ': ' + (v(k) || '—') + ' → ' + (fila[k] || '—'));
+      if (!dif.length) return;
+      actualizar_('Temas', 'id', t.id, fila);
+      cambios.push(t.id + ' (' + dif.join(' | ') + ')');
+    });
+    if (cambios.length) log_(u.nombre, 'Asignó edificios', cambios.join(' · '));
+    return { cambios: cambios.length };
+  });
+}
+// Registros cargados antes de separar por edificio: el administrador dice de cuál son (CR, CIM o los dos).
+function clasificarRegistros_(r) {
+  const u = sesion_(r.token, true), E = edLista_(r.edificio);
+  if (!E.length) throw new Error('Elegí CR, CIM o los dos.');
+  return conLock_(() => {
+    const R = leer_('Registros'), hechos = [];
+    (r.ns || []).forEach(n => { const x = R.find(y => String(y.n) === String(n)); if (!x) return;
+      actualizar_('Registros', 'n', x.n, { edificio: E.join(',') }); hechos.push(x.n + ' (' + x.tema_id + ')'); });
+    if (hechos.length) log_(u.nombre, 'Clasificó registros por edificio', E.join(' y ') + ' · ' + hechos.join(', '));
+    return { n: hechos.length };
+  });
+}
+
+// ===================== EQUIPOS =====================
+// Calderas, grupos electrógenos, tableros… con ficha propia, datos técnicos según el tipo y QR propio.
+const TIPOS_EQ_DEF = [
+  { tipo: 'Caldera', pref: 'CAL', campos: ['Capacidad (kg vapor/h o kcal/h)', 'Presión de trabajo', 'Presión de diseño', 'Combustible', 'N° de habilitación (organismo a verificar)'] },
+  { tipo: 'Grupo electrógeno', pref: 'GE', campos: ['Potencia (kVA)', 'Motor (marca y modelo)', 'Combustible', 'Tanque (litros)', 'Horas de uso', 'Transferencia automática (sí/no)'] },
+  { tipo: 'Tablero', pref: 'TAB', campos: ['Tensión (V)', 'Corriente nominal (A)', 'Interruptor principal', 'Sector o equipos que alimenta'] }
+];
+function tiposEquipo_() { try { const v = cfg_('tipos_equipo'); if (v) return JSON.parse(v); } catch (e) {} return TIPOS_EQ_DEF; }
+function guardarTipos_(r) {
+  const u = sesion_(r.token, true);
+  const L = (r.tipos || []).map(x => ({ tipo: String(x.tipo || '').trim().slice(0, 40), pref: String(x.pref || x.tipo || 'EQ').replace(/[^A-Za-z]/g, '').slice(0, 4).toUpperCase() || 'EQ',
+    campos: (x.campos || []).map(c => String(c).trim().slice(0, 60)).filter(Boolean).slice(0, 20) })).filter(x => x.tipo);
+  if (!L.length) throw new Error('Tiene que haber al menos un tipo.');
+  const antes = tiposEquipo_().map(x => x.tipo + ': ' + x.campos.join(', ')).join(' | ');
+  setCfg_('tipos_equipo', JSON.stringify(L));
+  log_(u.nombre, 'Editó tipos de equipo', 'antes: ' + antes + ' → ahora: ' + L.map(x => x.tipo + ': ' + x.campos.join(', ')).join(' | '));
+  return L;
+}
+function guardarEquipo_(r) {
+  const u = puedeCargar_(sesion_(r.token)), e = r.eq || {};
+  if (r.cid) { const prev = cache_().get('cid:' + r.cid); if (prev) return { id: prev, repetido: true }; }
+  const T = tiposEquipo_(), ti = T.find(x => x.tipo === e.tipo);
+  if (!ti) throw new Error('Elegí el tipo de equipo.');
+  if (!String(e.nombre || '').trim()) throw new Error('Poné el nombre del equipo (ej. Caldera 2).');
+  let foto = '';
+  if (r.archivo) { const s = subir_(r.archivo, 'Equipos/' + ti.tipo, 'Placa ' + e.nombre); foto = 'file:' + s.id; }
+  else if (r.drive_id) { const p = archivoPermitido_(r.drive_id); foto = 'file:' + p.file.getId(); }
+  hojaSi_('Equipos');
+  return conLock_(() => {
+    const L = leer_('Equipos'), ex = e.id ? L.find(x => x.id === e.id) : null;
+    const datos = {}; Object.keys(e.datos || {}).forEach(k => { const v = String(e.datos[k] || '').trim(); if (v) datos[String(k).slice(0, 60)] = v.slice(0, 200); });
+    const fila = { tipo: ti.tipo, nombre: String(e.nombre).trim().slice(0, 80), ubicacion: texto_(e.ubicacion), marca: texto_(e.marca), modelo: texto_(e.modelo), serie: texto_(e.serie), anio: texto_(e.anio), datos: JSON.stringify(datos), activo: e.activo === 'No' ? 'No' : 'Sí', edificio: edLista_(e.edificio).join(',') };
+    if (foto) fila.foto = foto;
+    let id;
+    if (!ex) {
+      const max = L.filter(x => String(x.id).indexOf(ti.pref + '-') === 0).reduce((m, x) => Math.max(m, +String(x.id).split('-')[1] || 0), 0);
+      id = ti.pref + '-' + String(max + 1).padStart(2, '0');
+      agregar_('Equipos', Object.assign({ id: id, creado_por: u.nombre, creado_el: ahora_() }, fila));
+      log_(u.nombre, 'Agregó equipo', id + ' · ' + fila.tipo + ' · ' + fila.nombre + (fila.ubicacion ? ' · ' + fila.ubicacion : ''));
+    } else {
+      id = ex.id;
+      const v = x => String(x == null || x === '' ? '—' : x);
+      const dif = Object.keys(fila).filter(k => v(ex[k]) !== v(fila[k])).map(k => k + ': ' + v(ex[k]) + ' → ' + v(fila[k]));
+      actualizar_('Equipos', 'id', id, fila);
+      log_(u.nombre, 'Editó equipo', id + ' · ' + (dif.join(' | ') || 'sin cambios'));
+    }
+    if (r.cid) cache_().put('cid:' + r.cid, id, 21600);
+    return { id: id };
+  });
+}
 
 // ===================== VARIOS ARCHIVOS POR REGISTRO =====================
 // Además del documento principal: informe técnico, planilla de mediciones, factura, etc.
@@ -813,7 +964,7 @@ function guardarNota_(r) {
   if (r.cid) { const prev = cache_().get('cid:' + r.cid); if (prev) return { id: prev, repetido: true }; }
   const texto = String(r.texto || '').trim().slice(0, 2000);
   if (!texto) throw new Error('Escribí la nota.');
-  if (!leer_('Temas').some(x => String(x.id).trim() === String(r.tema_id).trim())) throw new Error('Tema inexistente.');
+  if (!leer_('Temas').some(x => String(x.id).trim() === String(r.tema_id).trim()) && !leerSi_('Equipos').some(x => String(x.id) === String(r.tema_id))) throw new Error('Tema inexistente.');
   hojaSi_('Notas');
   return conLock_(() => {
     const id = 'N-' + Utilities.getUuid().slice(0, 8);
@@ -839,8 +990,8 @@ function borrarNota_(r) {
 // Sigue contando como vencido; los avisos se pausan hasta la fecha prevista; se cierra solo al cargar el registro.
 function leerSi_(n) { try { return ss_().getSheetByName(n) ? leer_(n) : []; } catch (e) { return []; } }
 function hojaSi_(n) { const ss = ss_(); let sh = ss.getSheetByName(n); if (!sh) { sh = ss.insertSheet(n); sh.getRange(1, 1, 1, HOJAS[n].length).setValues([HOJAS[n]]); } return sh; }
-function cerrarGestionesDe_(temaId, quien, motivo) {
-  leerSi_('Gestiones').filter(g => g.estado !== 'Cerrada' && String(g.tema_id).trim() === String(temaId).trim()).forEach(g => {
+function cerrarGestionesDe_(temaId, quien, motivo, edificio) {
+  leerSi_('Gestiones').filter(g => g.estado !== 'Cerrada' && String(g.tema_id).trim() === String(temaId).trim() && edCruzan_(edLista_(g.edificio), edLista_(edificio))).forEach(g => {
     actualizar_('Gestiones', 'id', g.id, { estado: 'Cerrada', cerrada_el: ahora_(), cerrada_por: quien, cierre: motivo });
     log_(quien, 'Cerró gestión', g.id + ' · ' + temaId + ' · ' + motivo);
   });
@@ -856,15 +1007,16 @@ function guardarGestion_(r) {
   else if (r.drive_id) { const p = archivoPermitido_(r.drive_id); link = 'file:' + p.file.getId(); archivo = p.file.getName(); }
   hojaSi_('Gestiones');
   return conLock_(() => {
-    const L = leer_('Gestiones'), ex = g.id ? L.find(x => x.id === g.id) : L.find(x => x.estado !== 'Cerrada' && String(x.tema_id).trim() === String(t.id).trim());
+    const edG = edsT_(t).length > 1 ? edLista_(g.edificio).slice(0, 1).join('') : edsT_(t).join('');
+    const L = leer_('Gestiones'), ex = g.id ? L.find(x => x.id === g.id) : L.find(x => x.estado !== 'Cerrada' && String(x.tema_id).trim() === String(t.id).trim() && String(x.edificio || '') === edG);
     if (ex && ex.estado === 'Cerrada') throw new Error('Esa gestión ya se cerró.');
     const datos = { fecha_prevista: g.fecha_prevista, proveedor: texto_(g.proveedor), monto: texto_(g.monto), nota: String(g.nota || '') };
     if (link) { datos.presupuesto_link = link; datos.presupuesto_archivo = archivo; }
     let id;
     if (!ex) {
       id = 'G-' + String(L.reduce((m, x) => Math.max(m, +String(x.id).replace(/\D/g, '') || 0), 0) + 1).padStart(3, '0');
-      agregar_('Gestiones', Object.assign({ id: id, tema_id: t.id, estado: 'En gestión', extensiones: '', creado_por: u.nombre, creado_el: ahora_() }, datos));
-      log_(u.nombre, 'Puso en gestión', id + ' · ' + t.id + ' · ' + t.tema + ' · fecha prevista ' + fmtF_(g.fecha_prevista) + (g.proveedor ? ' · ' + g.proveedor : '') + (archivo ? ' · presupuesto: ' + archivo : ''));
+      agregar_('Gestiones', Object.assign({ id: id, tema_id: t.id, estado: 'En gestión', extensiones: '', creado_por: u.nombre, creado_el: ahora_(), edificio: edG }, datos));
+      log_(u.nombre, 'Puso en gestión', id + ' · ' + t.id + ' · ' + t.tema + (edG ? ' · Edificio ' + edG : '') + ' · fecha prevista ' + fmtF_(g.fecha_prevista) + (g.proveedor ? ' · ' + g.proveedor : '') + (archivo ? ' · presupuesto: ' + archivo : ''));
     } else {
       id = ex.id;
       const antes = String(ex.fecha_prevista).slice(0, 10);
@@ -919,9 +1071,9 @@ function guardarEvolucion_(mes, fin) {
   hojaSi_('Evolucion');
   if (leer_('Evolucion').some(x => String(x.mes).slice(0, 7) === mes)) return;
   const regs = leer_('Registros').filter(r => r.fecha ? String(r.fecha).slice(0, 10) <= fin : +r.anio && +r.anio <= +fin.slice(0, 4));
-  const gs = leerSi_('Gestiones'), E = leer_('Temas').map(t => estadoTema_(t, regs, fin)).filter(Boolean);
+  const gs = leerSi_('Gestiones'), EQ = leerSi_('Equipos'), E = [].concat.apply([], leer_('Temas').map(t => estadosTema_(t, regs, fin, EQ)));
   const c = k => E.filter(e => e.est === k).length, cuentan = E.filter(e => ['Vigente', 'Por vencer', 'Vencido', 'Falta documento', 'Sin registro'].indexOf(e.est) >= 0).length;
-  const enG = E.filter(e => e.est === 'Vencido' && gs.some(g => String(g.tema_id).trim() === String(e.t.id).trim() && String(g.creado_el).slice(0, 10) <= fin && (g.estado !== 'Cerrada' || String(g.cerrada_el).slice(0, 10) > fin))).length;
+  const enG = E.filter(e => e.est === 'Vencido' && gs.some(g => String(g.tema_id).trim() === String(e.t.id).trim() && (!e.t._ed || edCruzan_(edLista_(g.edificio), [e.t._ed])) && String(g.creado_el).slice(0, 10) <= fin && (g.estado !== 'Cerrada' || String(g.cerrada_el).slice(0, 10) > fin))).length;
   agregar_('Evolucion', { mes: "'" + mes, cumplimiento: cuentan ? Math.round((c('Vigente') + c('Por vencer')) / cuentan * 1000) / 10 : '', temas_cuentan: cuentan,
     vigentes: c('Vigente'), por_vencer: c('Por vencer'), vencidos: c('Vencido'), en_gestion: enG, falta_documento: c('Falta documento'), sin_registro: c('Sin registro'), guardado_el: ahora_() });
 }
