@@ -1,5 +1,5 @@
 // Service worker: guarda la app en el teléfono para que abra sin señal.
-const VERSION = 'cumpl-v3.3.4';
+const VERSION = 'cumpl-v3.3.5';
 const SHELL = ['./', './index.html', './config.js', './manifest.json', './icon-192.png', './icon-512.png'];
 const OPCIONAL = ['./pdfjs/pdf.min.js', './pdfjs/pdf.worker.min.js'];   // si faltan, la app instala igual
 self.addEventListener('install', e => {

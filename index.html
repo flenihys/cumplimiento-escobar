@@ -376,6 +376,9 @@ html.big .gsec summary{font-size:21px} html.big .gpaso>span{width:32px;height:32
 
 
 
+.tarde{display:inline-block;background:var(--warnb);color:var(--warn);border-radius:8px;padding:1px 7px;font-size:12px;font-weight:800}
+.corrw{margin-top:6px}.corrsel{display:flex;gap:8px;align-items:flex-start;background:var(--warnb);border-color:var(--warn)}.corrsel select{width:auto;display:inline-block;min-height:0;padding:3px 6px}
+html.big .tarde{font-size:15px}
 /* ===== ARRASTRAR Y SOLTAR ===== */
 .sel select.xet{width:auto;max-width:100%;min-height:0;padding:3px 6px;font-size:14px;font-weight:800}
 .dropzone{display:none;margin-top:8px;border:2px dashed var(--line);border-radius:12px;padding:12px;text-align:center;font-size:13px;color:var(--mut)}
@@ -463,7 +466,7 @@ html.big .eqchip,html.big .gf{font-size:16px} html.big .eqqr{width:120px}
 // ============ CONFIGURACIÓN ============
 // La dirección del servidor se configura en config.js (más fácil de editar en GitHub).
 const API_URL = String(window.API_URL || '');
-const VERSION_APP = '3.3.4';
+const VERSION_APP = '3.3.5';
 // Modo de lectura: 'normal' o 'grande'. Lo elige cada persona y queda en el dispositivo.
 function modoLectura() { try { return localStorage.getItem('cumpl_modo') === 'grande' ? 'grande' : 'normal'; } catch (e) { return 'normal'; } }
 function setModoLectura(m) { try { localStorage.setItem('cumpl_modo', m); } catch (e) {} document.documentElement.classList.toggle('big', m === 'grande'); }
@@ -621,7 +624,9 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && S.
 
 // ============ CÁLCULOS ============
 const HOY = () => (S.data && S.data.hoy) || hoyISO();
-const anioReg = r => r.fecha ? +String(r.fecha).slice(0, 4) : +r.anio || null;
+const anioReg = r => r.fecha ? (+r.anio || +String(r.fecha).slice(0, 4)) : +r.anio || null;
+// Hecho tarde: la fecha es de un año, pero cumple con el anterior ("corresponde a").
+const fueraTermino = r => !!(r.fecha && +r.anio && +r.anio < +String(r.fecha).slice(0, 4));
 const fechaEf = (r, hoy) => r.fecha ? String(r.fecha).slice(0, 10) : (r.anio + '-07-01' < hoy ? r.anio + '-07-01' : hoy);
 const sid = v => String(v == null ? '' : v).trim();
 const regsDe = id => (S.data ? S.data.regs : []).filter(r => sid(r.tema_id) === sid(id));
@@ -689,7 +694,7 @@ function anual(t, y) {
   if (d > 0 && t.activo !== 'No' && y >= (+t.exigible_desde || 2023) && y <= cur)
     esp = y < cur ? Math.round(365 / d) : Math.floor(diffDays(hoy, y + '-01-01') / d);
   const p = esp == null ? null : esp === 0 ? (hechas > 0 ? 1 : null) : Math.min(1, hechas / esp);
-  return { hechas: hechas, esp: esp, p: p, obs: L.filter(r => r.observaciones).map(r => (r.tipo !== 'Realizado' ? r.tipo + ': ' : '') + r.observaciones) };
+  return { hechas: hechas, esp: esp, p: p, tarde: L.some(fueraTermino), obs: L.filter(r => r.observaciones).map(r => (r.tipo !== 'Realizado' ? r.tipo + ': ' : '') + r.observaciones) };
 }
 function cumplAnio(temas, y) { const ps = temas.map(t => anual(t, y).p).filter(p => p != null); return ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : null; }
 function ocurrencias(t, e, s, f) {
@@ -1315,7 +1320,7 @@ RUTAS.temas = (main, a) => {
 
 // ============ PANTALLA: FICHA DEL TEMA ============
 const evReg = r => `<div class="ev ${r.tipo === 'No realizado' ? 'nr' : r.tipo !== 'Realizado' ? 'nd' : ''}">
-        <div class="d">${r.fecha ? fmtD(r.fecha) : h(r.anio) + ' (año)'} · ${h(r.tipo)}${+r.cantidad > 1 ? ' · ' + r.cantidad + ' ejecuciones' : ''}${nombresEq(r) ? ` <span class="eqchip">${h(nombresEq(r))}</span>` : ''}</div>
+        <div class="d">${r.fecha ? fmtD(r.fecha) : h(r.anio) + ' (año)'} · ${h(r.tipo)}${fueraTermino(r) ? ` <span class="tarde">corresponde a ${h(r.anio)} · fuera de término</span>` : ''}${+r.cantidad > 1 ? ' · ' + r.cantidad + ' ejecuciones' : ''}${nombresEq(r) ? ` <span class="eqchip">${h(nombresEq(r))}</span>` : ''}</div>
         <div class="small muted">${[r.resultado, r.proveedor, r.certificado && 'N° ' + r.certificado, r.cargado_por && 'cargó ' + r.cargado_por].filter(Boolean).map(h).join(' · ')}</div>
         ${r.observaciones ? `<div class="small">✎ ${h(r.observaciones)}</div>` : ''}
         <div class="row" style="margin-top:6px">
@@ -1399,7 +1404,7 @@ RUTAS.tema = async (main, a) => {
       <div class="list">${(e.eqs || []).map(x => `<a class="li" href="#equipo/${encodeURIComponent(x.eq.id)}">${pill(x.est)}<div class="nm"><b>${h(x.eq.nombre)}</b><span>${h(x.eq.ubicacion || x.eq.id)}${x.last ? ' · último ' + (x.exacta ? fmtD(x.last.fecha) : x.last.anio) : ''}${x.prox ? ' · vence ' + fmtD(x.prox) : ''}</span></div>›</a>`).join('') || `<div class="li muted">Todavía no hay equipos de tipo ${h(t.tipo_equipo || '—')}.</div>`}</div>
       ${puedeCargar() ? '<button class="btn sm sec" id="neq" style="margin-bottom:8px">+ Equipo</button>' : ''}` : ''}
     <h2>Cumplimiento por año</h2>
-    <div class="yrs">${AÑOS().map(y => { const c = anual(t, y); return `<button type="button" data-anio="${y}" style="background:${y === 2022 ? 'var(--nab)' : colorPct(c.p)}" aria-label="Ver ${y}"><span>${y}</span><b>${c.esp == null ? (c.hechas || '–') : pct(c.p)}</b><span class="small">${c.esp == null ? '' : c.hechas + '/' + c.esp}${c.obs.length ? ' ✎' : ''}</span></button>`; }).join('')}</div>
+    <div class="yrs">${AÑOS().map(y => { const c = anual(t, y); return `<button type="button" data-anio="${y}" style="background:${y === 2022 ? 'var(--nab)' : colorPct(c.p)}" aria-label="Ver ${y}"><span>${y}</span><b>${c.esp == null ? (c.hechas || '–') : pct(c.p)}</b><span class="small">${c.esp == null ? '' : c.hechas + '/' + c.esp}${c.obs.length ? ' ✎' : ''}${c.tarde ? ' · tarde' : ''}</span></button>`; }).join('')}</div>
     <div class="small muted" style="margin-top:6px">Tocá un año para ver sus documentos o cargar uno.</div>
     <h2>Historial</h2>
     <div class="card">
@@ -1444,7 +1449,7 @@ RUTAS.tema = async (main, a) => {
 // Documentos de un tema en un año, con opción de cargar uno para ese año.
 function verAnio(t, y, cola) {
   const c = anual(t, y), L = regsDeU(t).filter(r => anioReg(r) === y).sort((a, b) => fechaEf(b, HOY()).localeCompare(fechaEf(a, HOY())) || (+b.n) - (+a.n));
-  const pend = (cola || []).filter(x => (x.payload.reg.fecha ? +String(x.payload.reg.fecha).slice(0, 4) : +x.payload.reg.anio) === y);
+  const pend = (cola || []).filter(x => (+x.payload.reg.corresponde || (x.payload.reg.fecha ? +String(x.payload.reg.fecha).slice(0, 4) : +x.payload.reg.anio)) === y);
   const falta = c.esp != null ? Math.max(0, c.esp - c.hechas) : 0;
   modal(t.tema + ' · ' + y, `<div class="row"><div class="grow"><b style="font-size:20px">${c.esp == null ? (c.hechas ? c.hechas + ' realizado(s)' : 'Sin exigencia este año') : pct(c.p)}</b>
       <div class="small muted">${c.esp == null ? (y === 2022 ? '2022 queda como antecedente, no cuenta para el %.' : '') : c.hechas + ' de ' + c.esp + ' esperado(s)' + (y === +HOY().slice(0, 4) ? ' a la fecha' : '')}</div></div></div>
@@ -1489,7 +1494,8 @@ function editarRegistro(r) {
   modal('Corregir registro N° ' + r.n, `
     <label class="f">Tipo</label><select class="i" data-k="tipo">${['Realizado', 'Realizado sin documento', 'No realizado'].map(x => `<option ${r.tipo === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
     <div class="row"><div class="grow"><label class="f">Fecha</label><input class="i" type="date" data-k="fecha" value="${h(String(r.fecha).slice(0, 10))}"></div>
-    <div style="width:110px"><label class="f">o solo año</label><input class="i" type="number" data-k="anio" value="${h(r.anio)}"></div></div>
+    <div style="width:110px"><label class="f">o solo año</label><input class="i" type="number" data-k="anio" value="${h(r.fecha ? '' : r.anio)}"></div></div>
+    <label class="f">Corresponde al año <span class="muted" style="font-weight:400">(solo si se hizo tarde; vacío = el de la fecha)</span></label><input class="i" type="number" data-k="corresponde" value="${h(fueraTermino(r) ? r.anio : '')}" placeholder="Ej.: 2025">
     <div class="row"><div class="grow"><label class="f">Resultado</label><select class="i" data-k="resultado"><option></option>${['Conforme', 'Con observaciones', 'No conforme'].map(x => `<option ${r.resultado === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
     <div style="width:110px"><label class="f">Cantidad</label><input class="i" type="number" min="1" data-k="cantidad" value="${h(r.cantidad || 1)}"></div></div>
     <label class="f">Proveedor</label><input class="i" data-k="proveedor" value="${h(r.proveedor)}">
@@ -1499,6 +1505,7 @@ function editarRegistro(r) {
     mb.querySelector('[data-ok]').onclick = async () => {
       const c = {}; mb.querySelectorAll('[data-k]').forEach(i => c[i.dataset.k] = i.value.trim());
       if (!c.fecha && !c.anio) return toast('Poné la fecha o el año.', true);
+      if (c.fecha) c.anio = ''; if (!c.fecha) delete c.corresponde;
       if (+c.cantidad <= 1) c.cantidad = '';
       try { await api('editar_registro', { n: r.n, campos: c }); cerrar(); toast('Registro corregido.'); sincronizar(true); } catch (e) { toast(e.message, true); }
     };
@@ -1739,8 +1746,9 @@ RUTAS.cargar = (main, a) => {
         ${EDS.length ? '<div class="small muted" style="margin-top:4px">En los otros temas se carga para el mismo edificio, si se hacen ahí.</div>' : ''}
         <div class="sel small" style="display:block;margin-top:10px;background:var(--okb);border-color:var(--ok)">Se van a crear <b>${(1 + C.fechasExtra.filter(Boolean).length) * (1 + C.otrosTemas.length)}</b> registro(s): ${1 + C.fechasExtra.filter(Boolean).length} fecha(s) × ${1 + C.otrosTemas.length} tema(s).</div>` : ''}</div>` : ''}
     <div class="card"><b>${C.tipo === 'Realizado' ? '3' : '2'} · Datos</b>
-      ${C.anioSel ? `<div class="sel small" style="margin-top:8px">Cargando un documento de <b>${C.anioSel}</b>. Poné la fecha que figura en el documento.</div>` : ''}
-      <div class="row"><div class="grow"><label class="f">Fecha de ejecución</label><input class="i" type="date" id="fe" ${C.anioSel ? `min="${C.anioSel}-01-01"` : ''} max="${C.anioSel && C.anioSel < +hoyISO().slice(0, 4) ? C.anioSel + '-12-31' : hoyISO()}" value="${h(C.fecha)}" ${C.soloAnio ? 'disabled' : ''}></div></div>
+      ${C.anioSel ? `<div class="sel small" style="margin-top:8px">Cargando un documento de <b>${C.anioSel}</b>. Poné la fecha que figura en el documento, aunque sea del año siguiente (si se hizo tarde).</div>` : ''}
+      <div class="row"><div class="grow"><label class="f">Fecha de ejecución</label><input class="i" type="date" id="fe" ${C.anioSel ? `min="${C.anioSel}-01-01"` : ''} max="${hoyISO()}" value="${h(C.fecha)}" ${C.soloAnio ? 'disabled' : ''}></div></div>
+      <div id="corrw" class="corrw"></div>
       <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="sa" ${C.soloAnio ? 'checked' : ''}> No sé la fecha exacta, solo el año</label>
       <div id="anw" class="${C.soloAnio ? '' : 'hidden'}"><label class="f">Año</label><input class="i" type="number" id="an" value="${h(C.anio)}" min="2015" max="${new Date().getFullYear()}"></div>
       ${C.tipo !== 'Realizado' ? '' : `<label class="small" style="display:flex;gap:6px;align-items:center;margin-top:12px;font-weight:700"><input type="checkbox" id="vcb" ${C.venceEl ? 'checked' : ''}> El certificado trae su propio vencimiento</label>
@@ -1764,6 +1772,7 @@ RUTAS.cargar = (main, a) => {
     C.fecha = $('#fe').value; C.soloAnio = $('#sa').checked; C.anio = +$('#an').value;
     const v = s => { const x = $(s); return x ? x.value.trim() : ''; };
     C.venceEl = $('#vcb') && $('#vcb').checked ? v('#vce') : '';
+    if ($('#corr')) C.corresponde = +$('#corr').value || '';
     main.querySelectorAll('[data-fx]').forEach(i => C.fechasExtra[+i.dataset.fx] = i.value);
     C.resultado = v('#re'); C.proveedor = v('#pr'); C.certificado = v('#ce'); C.cantidad = +v('#ca') || 1; C.observaciones = v('#ob');
   };
@@ -1797,7 +1806,21 @@ RUTAS.cargar = (main, a) => {
   const vinfo = () => { const vi = $('#vci'); if (!vi) return; const f = $('#fe').value, ve = $('#vce').value; if (!f || !ve || !(+tu.dias > 0)) { vi.textContent = ''; return; }
     const pf = addDays(f, +tu.dias); vi.innerHTML = `Por la frecuencia (${h(tu.frecuencia)}) vencería el ${fmtD(pf)}. Se usa la fecha del certificado: <b>${fmtD(ve)}</b>${ve < pf ? ', que es antes' : ve > pf ? ', que es después' : ''}.`; };
   if ($('#vcb')) { $('#vcb').onchange = () => { $('#vcw').classList.toggle('hidden', !$('#vcb').checked); vinfo(); }; $('#vce').oninput = vinfo; $('#fe').addEventListener('input', vinfo); vinfo(); }
-  $('#sa').onchange = () => { $('#anw').classList.toggle('hidden', !$('#sa').checked); $('#fe').disabled = $('#sa').checked; };
+  $('#sa').onchange = () => { $('#anw').classList.toggle('hidden', !$('#sa').checked); $('#fe').disabled = $('#sa').checked; pintarCorr(); };
+  // "Corresponde a otro año": la fecha real manda para el vencimiento; el año al que corresponde, para el cumplimiento anual y la carpeta.
+  const corrDe = () => { const f = $('#fe').value, fy = +f.slice(0, 4); if (!f || $('#sa').checked || C.multi) return '';
+    const c = C.corresponde || (C.anioSel && fy > C.anioSel ? C.anioSel : ''); return c && c < fy && c >= fy - 3 ? c : ''; };
+  const pintarCorr = () => { const w = $('#corrw'); if (!w) return; const f = $('#fe').value, fy = +f.slice(0, 4), c = corrDe();
+    if (!f || $('#sa').checked || C.multi) { w.innerHTML = ''; return; }
+    w.innerHTML = c || C.corrAbierto ? `<div class="sel small corrsel"><div class="grow">Corresponde al año <select class="i sm" id="corr">${[fy - 1, fy - 2, fy - 3].map(y => `<option ${y === c ? 'selected' : ''}>${y}</option>`).join('')}</select>
+        <div class="muted" style="margin-top:4px">Se hizo el ${fmtD(f)} (fuera de término). Cuenta como cumplido en ${c || fy - 1} y se guarda en la carpeta de ese año. El vencimiento se calcula desde la fecha real.</div></div>
+        <button type="button" class="btn sm ghost" id="corrq">Quitar</button></div>`
+      : `<a href="#" class="small" id="corra">Este documento corresponde a otro año (se hizo tarde)</a>`;
+    const a = $('#corra'); if (a) a.onclick = ev => { ev.preventDefault(); C.corrAbierto = true; C.corresponde = fy - 1; pintarCorr(); };
+    const q = $('#corrq'); if (q) q.onclick = () => { C.corrAbierto = false; C.corresponde = ''; C.anioSel = C.anioSel && C.anioSel >= fy ? C.anioSel : null; pintarCorr(); };
+    const sl = $('#corr'); if (sl) sl.onchange = () => { C.corresponde = +sl.value; C.corrAbierto = true; pintarCorr(); };
+  };
+  $('#fe').addEventListener('input', pintarCorr); pintarCorr();
   if (C.tipo === 'Realizado') docPicker($('#dp'), C.doc, { carpeta: t.carpeta, onExtras: L => { leer(); C.extras = C.extras.concat(L); setTimeout(() => RUTAS.cargar(main, [t.id]), 0); }, onChange: () => { C.doc.zipVer = null; sync(true); }, ver: i => sync(true, i), verZip: i => { C.doc.zipVer = i; sync(true); }, sugerido: () => ((($('#sa') && $('#sa').checked) ? $('#an').value : ($('#fe') && $('#fe').value)) || hoyISO()) + ' ' + t.tema });
   sync(false);
   $('#ok').onclick = async () => {
@@ -1806,7 +1829,8 @@ RUTAS.cargar = (main, a) => {
     const reg = { vence_el: C.tipo === 'Realizado' ? C.venceEl || '' : '', tema_id: t.id, tipo: C.tipo, resultado: C.tipo === 'No realizado' ? '' : C.resultado, proveedor: C.proveedor, certificado: C.certificado, cantidad: C.cantidad > 1 ? C.cantidad : '', observaciones: C.observaciones };
     if (C.soloAnio) { if (!(C.anio >= 2000 && C.anio <= new Date().getFullYear())) return toast('Poné un año válido.', true); reg.anio = C.anio; }
     else { if (!C.fecha) return toast('Poné la fecha de ejecución.', true); if (C.fecha > hoyISO()) return toast('La fecha no puede ser futura.', true);
-      if (C.anioSel && +C.fecha.slice(0, 4) !== C.anioSel && !confirm('La fecha es de ' + C.fecha.slice(0, 4) + ', no de ' + C.anioSel + '. ¿Guardar igual?')) return; reg.fecha = C.fecha; }
+      if (C.anioSel && +C.fecha.slice(0, 4) < C.anioSel && !confirm('La fecha es de ' + C.fecha.slice(0, 4) + ', no de ' + C.anioSel + '. ¿Guardar igual?')) return; reg.fecha = C.fecha;
+      const corr = corrDe(); if (corr) reg.corresponde = corr; }
     if (C.tipo === 'Realizado' && !tieneDoc(C.doc)) return toast('Falta el documento: sacá una foto, elegí un PDF o un archivo de Drive.', true);
     if (EDS.length > 1 && !edLista(C.ed).length) return toast('Elegí de qué edificio es el documento (CR, CIM o los dos).', true);
     if (EDS.length) reg.edificio = edLista(C.ed).join(',') || EDS[0];
@@ -1950,7 +1974,7 @@ RUTAS.matriz = main => {
     <div class="tw"><table class="t mx"><thead><tr><th>Tema</th>${Y.map(y => `<th style="text-align:center">${y}${y === 2022 ? '*' : ''}</th>`).join('')}</tr></thead><tbody>
     ${T.map(t => { const head = t.rubro !== rub ? (rub = t.rubro, `<tr><td colspan="${Y.length + 1}" style="background:var(--sea2);font-weight:800">${h(rub)}</td></tr>`) : '';
       return head + `<tr><td><a href="#tema/${hrefU(t)}">${h(t.tema)}</a>${edTag(t)}<div class="small muted">${h(t.frecuencia || 'sin frecuencia')}</div></td>` +
-        Y.map(y => { const c = anual(t, y); return `<td class="c" style="background:${y === 2022 ? 'var(--nab)' : colorPct(c.p)}">${c.esp == null ? (c.hechas ? c.hechas + ' reg.' : '–') : c.esp === 0 && !c.hechas ? 'en curso' : c.hechas + '/' + c.esp + '<br>' + pct(c.p)}${c.obs.length ? ` <span data-obs="${h(c.obs.join('\n'))}" style="cursor:pointer">✎</span>` : ''}</td>`; }).join('') + '</tr>'; }).join('')}
+        Y.map(y => { const c = anual(t, y); return `<td class="c" style="background:${y === 2022 ? 'var(--nab)' : colorPct(c.p)}">${c.esp == null ? (c.hechas ? c.hechas + ' reg.' : '–') : c.esp === 0 && !c.hechas ? 'en curso' : c.hechas + '/' + c.esp + '<br>' + pct(c.p)}${c.tarde ? '<br><span class="small" title="Se hizo después de terminado el año">fuera de término</span>' : ''}${c.obs.length ? ` <span data-obs="${h(c.obs.join('\n'))}" style="cursor:pointer">✎</span>` : ''}</td>`; }).join('') + '</tr>'; }).join('')}
     <tr><td><b>Cumplimiento del año</b></td>${Y.map(y => `<td class="c"><b>${y === 2022 ? 'inform.' : pct(cumplAnio(T, y))}</b></td>`).join('')}</tr></tbody></table></div>`;
   main.querySelectorAll('[data-obs]').forEach(x => x.onclick = () => modal('Observaciones', `<div style="white-space:pre-wrap">${h(x.dataset.obs)}</div>`));
 };
@@ -2121,6 +2145,7 @@ RUTAS.ayuda = main => {
       ${paso(5, 'Completá y guardá', 'La fecha que figura en el papel (no la de hoy), el resultado, el proveedor y el N° de certificado u OT.')}
       <div class="gbox"><b>¿No sabés la fecha exacta?</b> Tildá "No sé la fecha exacta, solo el año". Para un documento de otro año, entrá desde la ficha tocando ese año.</div>
       <div class="gbox"><b>Más de un archivo</b>: + Agregar otro archivo (informe técnico, mediciones, factura…). En un registro que ya existe: + Archivo.</div>
+      <div class="gbox"><b>Se hizo tarde</b>: si un documento de enero cumple con el año anterior, tocá "Este documento corresponde a otro año" debajo de la fecha. Cuenta para ese año como "fuera de término" y el vencimiento se calcula desde la fecha real.</div>
       <div class="gbox"><b>Arrastrar desde la PC</b>: en la computadora podés arrastrar el archivo (PDF, fotos, Excel, Word) y soltarlo en el recuadro del documento, o en el de "+ Agregar otro archivo".</div>
       <div class="gbox"><b>Un .zip con varios archivos</b>: si elegís un .zip de Drive, la app muestra lo que tiene adentro. Marcá el <b>Principal</b> (el protocolo o certificado) y tildá los que quieras agregar. Se copian sueltos en la misma carpeta y el .zip queda como otro archivo.</div>
       <div class="gbox"><b>¿De qué edificio es?</b> Si el tema se hace en CR y en CIM, al cargar elegís el edificio. Si un mismo informe cubre los dos, elegí "Los dos edificios".</div>
