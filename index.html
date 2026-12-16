@@ -117,7 +117,7 @@ textarea.i{min-height:80px;resize:vertical}
 .docopts .btn b{font-size:22px}
 .sel{background:var(--sea2);border:1.5px solid var(--sea);border-radius:10px;padding:10px 12px;margin-top:10px;display:flex;gap:10px;align-items:center}
 .toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;z-index:50;max-width:92vw;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.2)}
-.toast.err{background:var(--bad)}
+.toast.err{background:var(--bad);color:#fff;margin-top:0}
 .upd{position:fixed;left:12px;right:12px;bottom:calc(84px + var(--safe-b));z-index:45;background:var(--acc);color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:700}
 .upd button{background:#fff;color:var(--acc);border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer;white-space:nowrap}
 @media (min-width:900px){.upd{left:auto;right:24px;bottom:24px;max-width:420px}}
@@ -375,6 +375,16 @@ html.big .gsec summary{font-size:21px} html.big .gpaso>span{width:32px;height:32
 
 
 
+
+/* ===== ARRASTRAR Y SOLTAR ===== */
+.sel select.xet{width:auto;max-width:100%;min-height:0;padding:3px 6px;font-size:14px;font-weight:800}
+.dropzone{display:none;margin-top:8px;border:2px dashed var(--line);border-radius:12px;padding:12px;text-align:center;font-size:13px;color:var(--mut)}
+@media (min-width:700px),(pointer:fine){.dropzone{display:block}}
+.dropon{position:relative;outline:3px dashed var(--acc);outline-offset:4px;border-radius:12px;background:#fbeef5}
+.dropon .dropzone{display:block;border-color:var(--acc);color:var(--acc);font-weight:800;background:#fff}
+.dropzone .dz2,.dropon .dropzone .dz1{display:none}.dropon .dropzone .dz2{display:inline}
+html.big .dropzone{font-size:17px}
+
 /* ===== ZIP ===== */
 .zipbox{margin-top:10px;background:#f6f7f1;border:1px solid var(--line);border-radius:12px;padding:12px}
 .zipl{display:flex;flex-direction:column;gap:6px}
@@ -453,7 +463,7 @@ html.big .eqchip,html.big .gf{font-size:16px} html.big .eqqr{width:120px}
 // ============ CONFIGURACIÓN ============
 // La dirección del servidor se configura en config.js (más fácil de editar en GitHub).
 const API_URL = String(window.API_URL || '');
-const VERSION_APP = '3.3.1';
+const VERSION_APP = '3.3.4';
 // Modo de lectura: 'normal' o 'grande'. Lo elige cada persona y queda en el dispositivo.
 function modoLectura() { try { return localStorage.getItem('cumpl_modo') === 'grande' ? 'grande' : 'normal'; } catch (e) { return 'normal'; } }
 function setModoLectura(m) { try { localStorage.setItem('cumpl_modo', m); } catch (e) {} document.documentElement.classList.toggle('big', m === 'grande'); }
@@ -763,9 +773,10 @@ function docPicker(el, st, opciones) {
       <div class="docopts">
         <label class="btn sec"><b>📷</b>Sacar foto<input type="file" accept="image/*" capture="environment" class="hidden" data-in="cam"></label>
         <label class="btn sec"><b>🖼️</b>Fotos de la galería<input type="file" accept="image/*" multiple class="hidden" data-in="gal"></label>
-        <label class="btn sec"><b>📄</b>Archivo PDF<input type="file" accept="application/pdf,.pdf" class="hidden" data-in="pdf"></label>
+        <label class="btn sec"><b>📄</b>${opciones.onExtras ? 'Archivos de la PC' : 'Archivo de la PC'}<input type="file" ${opciones.onExtras ? 'multiple' : ''} class="hidden" data-in="pdf"></label>
         ${opciones.sinDrive ? '' : `<button class="btn sec" type="button" data-act="drive"><b>☁️</b>Elegir de Drive</button>`}
       </div>
+      <div class="dropzone"><span class="dz1">o arrastrá acá los archivos desde la PC (PDF, fotos, Excel, Word…)</span><span class="dz2">Soltá el archivo acá</span></div>
       ${f.length ? `<div class="row" style="margin-top:10px"><div class="small muted grow">${f.length} foto(s): se unen en un solo PDF en este orden. Podés sumar más hojas con "Sacar foto". Tocá una foto para verla grande.</div>
         <button class="btn sm sec" type="button" data-act="prevpdf">👁 Ver cómo queda el PDF</button></div>
         <div class="thumbs">${f.map((x, i) => `<div class="thumb"><img src="${x.url}" alt=""><span class="n">${i + 1}</span><div class="acts">
@@ -776,10 +787,16 @@ function docPicker(el, st, opciones) {
       ${tieneDoc(st) && !opciones.sinNombre && !esZipSt(st) ? `<label class="f">${st.drive ? 'Nombre del archivo en Drive (si lo cambiás, se renombra)' : 'Nombre con el que se guarda en Drive'}</label>
         <div class="row"><input class="i grow" data-nom value="${h(st.nombre)}" placeholder="Nombre del archivo"><span class="small muted">${h(extDe(st))}</span></div>
         ${opciones.sugerido ? '<div class="small"><a href="#" data-act="sug">Usar nombre sugerido</a></div>' : ''}` : ''}`;
+    if (!el._drop) { el._drop = 1; let n = 0;
+      el.addEventListener('dragenter', ev => { if (!hayArchivos(ev)) return; ev.preventDefault(); ev.stopPropagation(); n++; el.classList.add('dropon'); });
+      el.addEventListener('dragover', ev => { if (!hayArchivos(ev)) return; ev.preventDefault(); ev.stopPropagation(); ev.dataTransfer.dropEffect = 'copy'; });
+      el.addEventListener('dragleave', ev => { if (!hayArchivos(ev)) return; ev.stopPropagation(); if (--n <= 0) { n = 0; el.classList.remove('dropon'); } });
+      el.addEventListener('drop', ev => { if (!hayArchivos(ev)) return; ev.preventDefault(); ev.stopPropagation(); n = 0; el.classList.remove('dropon'); recibir([...ev.dataTransfer.files]); });
+    }
     el.querySelectorAll('input[type=file]').forEach(inp => inp.onchange = () => {
       const files = [...inp.files]; if (!files.length) return;
       const habia = tieneDoc(st);
-      if (inp.dataset.in === 'pdf') { st.pdf = files[0]; st.fotos = []; st.drive = null; st.nombre = sinExt(files[0].name); }
+      if (inp.dataset.in === 'pdf') return recibir(files);
       else { st.pdf = null; st.drive = null; st.fotos = (st.fotos || []).concat(files.map(b => ({ blob: b, url: URL.createObjectURL(b) }))); if (!habia || !st.nombre) st.nombre = opciones.sugerido ? opciones.sugerido() : ''; }
       pintar(); if (opciones.onChange) opciones.onChange();
     });
@@ -812,9 +829,38 @@ function docPicker(el, st, opciones) {
       drivePicker({ carpetaInicial: opciones.carpeta, onFile: f => { st.drive = f; st.fotos = []; st.pdf = null; st.nombre = sinExt(f.nombre); pintar(); if (opciones.onChange) opciones.onChange(); } });
     });
   };
+  // Archivos soltados (arrastrar y soltar): fotos se suman; un PDF u otro archivo reemplaza al documento.
+  const recibir = files => {
+    files = files.filter(f => f.size > 0); if (!files.length) return toast('No llegó ningún archivo. Si arrastraste una carpeta, arrastrá los archivos.', true);
+    const grande = files.find(f => f.size > MAX_SUBIR_MB * 1048576);
+    if (grande) return toast(grande.name + ' pesa más de ' + MAX_SUBIR_MB + ' MB. Subilo a Drive y elegilo con "Elegir de Drive".', true);
+    const fotos = files.filter(f => /^image\/(jpeg|png|webp|gif|heic|heif)/i.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name));
+    const otros = files.filter(f => fotos.indexOf(f) < 0);
+    const habia = tieneDoc(st);
+    if (otros.length) {
+      const f = otros.find(x => /pdf/i.test(x.type) || /\.pdf$/i.test(x.name)) || otros[0];
+      st.pdf = f; st.fotos = []; st.drive = null; st.nombre = sinExt(f.name);
+      const resto = otros.filter(x => x !== f);
+      if (opciones.onExtras && (resto.length || fotos.length)) {
+        opciones.onExtras(resto.map(x => ({ etiqueta: etiquetaDe(x.name), st: { fotos: [], pdf: x, nombre: sinExt(x.name) } }))
+          .concat(fotos.length ? [{ etiqueta: 'Fotos', st: { fotos: fotos.map(b => ({ blob: b, url: URL.createObjectURL(b) })), nombre: '' } }] : []));
+        toast(opciones.esExtra ? 'Se van a agregar ' + (1 + resto.length + (fotos.length ? 1 : 0)) + ' archivos. Después podés cambiar qué es cada uno.' : f.name + ' quedó como documento principal y ' + (resto.length + (fotos.length ? 1 : 0)) + ' más en "Otros archivos del mismo trabajo". Revisá qué es cada uno.');
+      } else if (files.length > 1) toast('Se usó ' + f.name + '. Los demás sumalos con "+ Agregar otro archivo".', true);
+    } else {
+      st.pdf = null; st.drive = null; st.fotos = (st.fotos || []).concat(fotos.map(b => ({ blob: b, url: URL.createObjectURL(b) })));
+      if (!habia || !st.nombre) st.nombre = opciones.sugerido ? opciones.sugerido() : '';
+    }
+    pintar(); if (opciones.onChange) opciones.onChange();
+  };
   pintar();
   return pintar;
 }
+const MAX_SUBIR_MB = 25;
+const etiquetaDe = n => /factura|remito/i.test(n) ? 'Factura / remito' : /calibr/i.test(n) ? 'Certificado de calibración' : /medici|planilla|\.xlsx?$|\.csv$/i.test(n) ? 'Planilla de mediciones' : /informe/i.test(n) ? 'Informe técnico' : /\.(jpe?g|png|heic|webp)$/i.test(n) ? 'Fotos' : 'Otro';
+const hayArchivos = ev => ev.dataTransfer && [...(ev.dataTransfer.types || [])].indexOf('Files') >= 0;
+// Un archivo soltado fuera de un lugar para subir no tiene que abrirse ni descargarse en el navegador.
+window.addEventListener('dragover', ev => { if (hayArchivos(ev)) { ev.preventDefault(); ev.dataTransfer.dropEffect = 'none'; } });
+window.addEventListener('drop', ev => { if (hayArchivos(ev)) { ev.preventDefault(); if (!ev.target.closest || !ev.target.closest('.docpick,[data-dp],#dp')) toast('Soltalo en el recuadro del documento ("o arrastrá acá el archivo").'); } });
 const tieneDoc = st => (st.fotos && st.fotos.length) || st.pdf || st.drive;
 const esZipSt = st => !!(st.drive && /\.zip$/i.test(st.drive.nombre));
 const zipListo = st => esZipSt(st) && st.zip && st.zip.id === st.drive.id && st.zip.entradas && st.zip.principal != null;
@@ -915,8 +961,8 @@ function crearDock(el, wrap, E) {
         if (/^image\//.test(blob.type)) { cont.innerHTML = `<img src="${u}" alt="">`; I.textContent = Math.round(blob.size / 1024) + ' KB'; return; }
         await dibujarPdf(cont, blob, I).catch(() => {
           if (t !== tok) return;
-          cont.innerHTML = matchMedia('(pointer:coarse)').matches ? '<div class="muted small" style="padding:10px">No se pudo mostrar la vista previa en este teléfono.</div>'
-            : `<iframe src="${u}" style="width:100%;height:70vh;border:0;border-radius:6px;background:#fff" title="Documento"></iframe>`;
+          cont.innerHTML = /pdf/.test(blob.type) ? '<div class="muted small" style="padding:10px">No se pudo mostrar la vista previa acá. Usá <b>Abrir en pestaña</b>.</div>'
+            : '<div class="muted small" style="padding:10px">No hay vista previa para este tipo de archivo. Usá <b>Abrir en pestaña</b>.</div>';
           I.textContent = Math.round(blob.size / 1024) + ' KB';
         });
       } catch (e) { if (t === tok) { I.textContent = ''; cont.innerHTML = `<div class="err" style="padding:10px">${h(e.red ? 'Para ver documentos de Drive hace falta conexión.' : e.message)}</div>${spec.drive && /pesa más/.test(e.message) ? '<div style="padding:0 10px 10px">' + linkAbrirDrive(spec.drive.id) + '</div>' : ''}`; } }
@@ -1019,8 +1065,7 @@ function mostrarDoc(blob, nombre, titulo) {
       dibujarPdf(v, blob, av).catch(e => {
         // plan B: el visor propio del navegador (anda en PC); en el celular queda el botón Abrir
         const tactil = matchMedia('(pointer:coarse)').matches;
-        v.innerHTML = tactil ? '<div class="muted small" style="padding:10px">No se pudo mostrar la vista previa (' + h(e.message || e) + '). Tocá Abrir para verlo.</div>'
-          : '<iframe src="' + url + '" style="width:100%;height:60vh;border:0;border-radius:8px;background:#fff" title="Vista previa"></iframe>';
+        v.innerHTML = '<div class="muted small" style="padding:10px">No se pudo mostrar la vista previa (' + h(e.message || e) + '). Tocá Abrir para verlo.</div>';
         av.textContent = Math.round(blob.size / 1024) + ' KB';
       });
     }
@@ -1681,7 +1726,7 @@ RUTAS.cargar = (main, a) => {
       <div class="seg" style="margin-top:10px">${['Realizado', 'Realizado sin documento', 'No realizado'].map(x => `<button type="button" data-tipo="${x}" class="${C.tipo === x ? 'on' : ''}">${x === 'Realizado' ? 'Se hizo, con documento' : x === 'Realizado sin documento' ? 'Se hizo, sin papel' : 'No se hizo'}</button>`).join('')}</div></div>
     <div class="card ${C.tipo === 'Realizado' ? '' : 'hidden'}"><b>2 · Documento</b><div class="small muted">Sacale una foto a cada hoja del certificado, elegí el PDF o un archivo que ya esté en Drive.</div><div id="dp" style="margin-top:10px"></div>
       <div class="extras"><div class="small" style="font-weight:700;margin-top:12px">Otros archivos del mismo trabajo <span class="muted" style="font-weight:400">(opcional: informe técnico, mediciones, factura…)</span></div>
-        ${C.extras.map((x, i) => `<div class="sel">${ic('clip')}<div class="grow"><b>${h(x.etiqueta)}</b><div class="small muted">${h(x.st.pdf ? x.st.pdf.name : x.st.drive ? x.st.drive.nombre : x.st.fotos.length + ' foto(s)')}</div></div><button class="btn sm ghost" type="button" data-qx="${i}">Quitar</button></div>`).join('')}
+        ${C.extras.map((x, i) => `<div class="sel">${ic('clip')}<div class="grow"><select class="i sm xet" data-xet="${i}" aria-label="Qué es">${ETIQUETAS.map(e => `<option ${e === x.etiqueta ? 'selected' : ''}>${e}</option>`).join('')}</select><div class="small muted">${h(x.st.pdf ? x.st.pdf.name : x.st.drive ? x.st.drive.nombre : x.st.fotos.length + ' foto(s)')}</div></div><button class="btn sm ghost" type="button" data-qx="${i}">Quitar</button></div>`).join('')}
         <button class="btn sm sec" type="button" id="addx" style="margin-top:8px">+ Agregar otro archivo</button></div></div>
     ${C.tipo === 'Realizado' ? `<div class="card ${C.multi ? 'multi' : ''}"><label style="display:flex;gap:8px;align-items:center;font-weight:800"><input type="checkbox" id="mult" ${C.multi ? 'checked' : ''} ${C.soloAnio ? 'disabled' : ''}> Este documento incluye varias fechas o vale para otros temas</label>
       ${C.multi ? `<div class="small muted" style="margin:6px 0">Se crea un registro por fecha y por tema, todos con este mismo archivo.</div>
@@ -1737,20 +1782,23 @@ RUTAS.cargar = (main, a) => {
   main.querySelectorAll('[data-qot]').forEach(b => b.onclick = () => { leer(); C.otrosTemas.splice(+b.dataset.qot, 1); re(); });
   const aot = $('#addot'); if (aot) aot.onchange = () => { leer(); if (aot.value) C.otrosTemas.push(aot.value); re(); };
   main.querySelectorAll('[data-fx]').forEach(i => i.oninput = () => { C.fechasExtra[+i.dataset.fx] = i.value; });
+  main.querySelectorAll('[data-xet]').forEach(sl => sl.onchange = () => { C.extras[+sl.dataset.xet].etiqueta = sl.value; });
   main.querySelectorAll('[data-qx]').forEach(b => b.onclick = () => { leer(); C.extras.splice(+b.dataset.qx, 1); RUTAS.cargar(main, [t.id]); });
   const ax = $('#addx'); if (ax) ax.onclick = () => { leer(); const st = { fotos: [] };
     modal('Agregar otro archivo', `<label class="f">¿Qué es?</label><select class="i" data-et>${ETIQUETAS.map(x => `<option>${x}</option>`).join('')}</select><div data-dp style="margin-top:10px"></div>
       <button class="btn acc block" style="margin-top:14px" data-ok disabled>Agregar</button>`, (mb, cerrar) => {
       const ok = mb.querySelector('[data-ok]'), et = mb.querySelector('[data-et]');
-      docPicker(mb.querySelector('[data-dp]'), st, { carpeta: t.carpeta, onChange: () => ok.disabled = !tieneDoc(st), sugerido: () => (C.fecha || hoyISO()) + ' ' + t.tema + ' - ' + et.value });
-      ok.onclick = () => { C.extras.push({ etiqueta: et.value, st: st }); cerrar(); RUTAS.cargar(main, [t.id]); };
+      const pend = [];
+      docPicker(mb.querySelector('[data-dp]'), st, { carpeta: t.carpeta, onChange: () => ok.disabled = !tieneDoc(st), sugerido: () => (C.fecha || hoyISO()) + ' ' + t.tema + ' - ' + et.value,
+        esExtra: true, onExtras: L => { pend.push(...L); } });
+      ok.onclick = () => { C.extras.push({ etiqueta: et.value, st: st }, ...pend); cerrar(); RUTAS.cargar(main, [t.id]); };
     }); };
   const fa = $('#fa'); if (fa) fa.onclick = () => { leer(); editarFrecAvisos(tu, () => { if (location.hash.indexOf('#cargar') === 0) RUTAS.cargar(main, [t.id]); }); };
   const vinfo = () => { const vi = $('#vci'); if (!vi) return; const f = $('#fe').value, ve = $('#vce').value; if (!f || !ve || !(+tu.dias > 0)) { vi.textContent = ''; return; }
     const pf = addDays(f, +tu.dias); vi.innerHTML = `Por la frecuencia (${h(tu.frecuencia)}) vencería el ${fmtD(pf)}. Se usa la fecha del certificado: <b>${fmtD(ve)}</b>${ve < pf ? ', que es antes' : ve > pf ? ', que es después' : ''}.`; };
   if ($('#vcb')) { $('#vcb').onchange = () => { $('#vcw').classList.toggle('hidden', !$('#vcb').checked); vinfo(); }; $('#vce').oninput = vinfo; $('#fe').addEventListener('input', vinfo); vinfo(); }
   $('#sa').onchange = () => { $('#anw').classList.toggle('hidden', !$('#sa').checked); $('#fe').disabled = $('#sa').checked; };
-  if (C.tipo === 'Realizado') docPicker($('#dp'), C.doc, { carpeta: t.carpeta, onChange: () => { C.doc.zipVer = null; sync(true); }, ver: i => sync(true, i), verZip: i => { C.doc.zipVer = i; sync(true); }, sugerido: () => ((($('#sa') && $('#sa').checked) ? $('#an').value : ($('#fe') && $('#fe').value)) || hoyISO()) + ' ' + t.tema });
+  if (C.tipo === 'Realizado') docPicker($('#dp'), C.doc, { carpeta: t.carpeta, onExtras: L => { leer(); C.extras = C.extras.concat(L); setTimeout(() => RUTAS.cargar(main, [t.id]), 0); }, onChange: () => { C.doc.zipVer = null; sync(true); }, ver: i => sync(true, i), verZip: i => { C.doc.zipVer = i; sync(true); }, sugerido: () => ((($('#sa') && $('#sa').checked) ? $('#an').value : ($('#fe') && $('#fe').value)) || hoyISO()) + ' ' + t.tema });
   sync(false);
   $('#ok').onclick = async () => {
     leer();
@@ -2073,6 +2121,7 @@ RUTAS.ayuda = main => {
       ${paso(5, 'Completá y guardá', 'La fecha que figura en el papel (no la de hoy), el resultado, el proveedor y el N° de certificado u OT.')}
       <div class="gbox"><b>¿No sabés la fecha exacta?</b> Tildá "No sé la fecha exacta, solo el año". Para un documento de otro año, entrá desde la ficha tocando ese año.</div>
       <div class="gbox"><b>Más de un archivo</b>: + Agregar otro archivo (informe técnico, mediciones, factura…). En un registro que ya existe: + Archivo.</div>
+      <div class="gbox"><b>Arrastrar desde la PC</b>: en la computadora podés arrastrar el archivo (PDF, fotos, Excel, Word) y soltarlo en el recuadro del documento, o en el de "+ Agregar otro archivo".</div>
       <div class="gbox"><b>Un .zip con varios archivos</b>: si elegís un .zip de Drive, la app muestra lo que tiene adentro. Marcá el <b>Principal</b> (el protocolo o certificado) y tildá los que quieras agregar. Se copian sueltos en la misma carpeta y el .zip queda como otro archivo.</div>
       <div class="gbox"><b>¿De qué edificio es?</b> Si el tema se hace en CR y en CIM, al cargar elegís el edificio. Si un mismo informe cubre los dos, elegí "Los dos edificios".</div>
       <div class="gbox"><b>Equipos (calderas, grupos, tableros)</b>: si el tema se lleva por equipo, elegí a cuáles corresponde el documento: <b>Todos</b> si es un solo certificado para todos, o el equipo puntual. Si el equipo no está, + Equipo nuevo. Cada equipo tiene su ficha (Más → Equipos) con sus datos técnicos y su propio QR.</div>
