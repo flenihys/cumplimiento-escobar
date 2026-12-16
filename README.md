@@ -39,3 +39,10 @@ Novedades:
 - Arriba de todo: Edificio CR | Edificio CIM | Todo. Cambia Hoy, Temas, Matriz, Plan, Informe, Carpeta para inspección y Etiquetas.
 - Al cargar un tema que se hace en los dos: se elige el edificio (o "Los dos edificios" si un mismo informe cubre ambos). Gestiones, no conformidades y equipos también llevan edificio.
 - Mails de aviso: a todos, de los dos edificios, marcando [Edificio CR] o [Edificio CIM].
+
+## 3.3.1 (app 3.3.1 · servidor 3.3.1) · Archivos .zip
+- Instalación: reemplazar Code.gs, Nueva versión, y subir index.html + sw.js. No hace falta ejecutar instalar().
+- Al elegir un .zip de Drive, la app muestra lo que tiene adentro (hasta 45 MB el .zip). Se marca el documento principal (protocolo, certificado) y los demás que se quieran agregar.
+- Al guardar, esos archivos se copian sueltos en la misma carpeta del .zip (si ya estaban, se reusan); el principal queda como documento del registro y los otros, más el .zip original, como "otros archivos". El .zip no se mueve ni se renombra.
+- Ver un .zip ya cargado muestra la lista de su contenido para abrir cada archivo.
+- Archivos de más de 15 MB: el administrador tiene el botón "Abrir en Drive".

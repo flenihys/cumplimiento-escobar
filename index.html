@@ -374,6 +374,16 @@ html.big nav.bot a b .ico{width:30px;height:30px}
 html.big .gsec summary{font-size:21px} html.big .gpaso>span{width:32px;height:32px;font-size:16px}
 
 
+
+/* ===== ZIP ===== */
+.zipbox{margin-top:10px;background:#f6f7f1;border:1px solid var(--line);border-radius:12px;padding:12px}
+.zipl{display:flex;flex-direction:column;gap:6px}
+.zipe{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.zipe.on{border:2px solid var(--acc)}
+.zipe .zn{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zpr{display:flex;flex-direction:column;align-items:center;gap:0;flex:none}
+.zipsel{padding:0 0 8px}.zipsel select{width:100%}
+
 /* ===== EDIFICIOS ===== */
 header.top{flex-wrap:wrap}
 .edbar{flex-basis:100%;display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:12px;padding:4px;margin-top:2px}
@@ -443,7 +453,7 @@ html.big .eqchip,html.big .gf{font-size:16px} html.big .eqqr{width:120px}
 // ============ CONFIGURACIÓN ============
 // La dirección del servidor se configura en config.js (más fácil de editar en GitHub).
 const API_URL = String(window.API_URL || '');
-const VERSION_APP = '3.3.0';
+const VERSION_APP = '3.3.1';
 // Modo de lectura: 'normal' o 'grande'. Lo elige cada persona y queda en el dispositivo.
 function modoLectura() { try { return localStorage.getItem('cumpl_modo') === 'grande' ? 'grande' : 'normal'; } catch (e) { return 'normal'; } }
 function setModoLectura(m) { try { localStorage.setItem('cumpl_modo', m); } catch (e) {} document.documentElement.classList.toggle('big', m === 'grande'); }
@@ -762,7 +772,8 @@ function docPicker(el, st, opciones) {
           <button type="button" data-mv="${i}" data-d="-1" aria-label="Mover antes">◀</button><button type="button" data-rm="${i}" aria-label="Quitar">✕</button><button type="button" data-mv="${i}" data-d="1" aria-label="Mover después">▶</button></div></div>`).join('')}</div>` : ''}
       ${st.pdf ? `<div class="sel">📄<div class="grow"><b>${h(st.pdf.name)}</b><div class="small muted">${Math.round(st.pdf.size / 1024)} KB</div>${usosDeArchivo(null, st.pdf.name).length ? `<div class="yausado">⚠ Ya hay un archivo con este nombre en: ${h(usosDeArchivo(null, st.pdf.name).join(' / '))}. Revisá que no sea el mismo.</div>` : ''}</div><button class="btn sm sec" type="button" data-act="vpdf">👁 Ver</button><button class="btn sm ghost" type="button" data-act="qpdf">Quitar</button></div>` : ''}
       ${st.drive ? `<div class="sel">☁️<div class="grow"><b>${h(st.drive.nombre)}</b><div class="small muted">${h(st.drive.ruta || 'Cumplimiento tecnico')}</div>${usosDeArchivo(st.drive.id).length ? `<div class="yausado">⚠ Este archivo ya está cargado en: ${h(usosDeArchivo(st.drive.id).join(' / '))}</div>` : ''}</div><button class="btn sm sec" type="button" data-act="vdrive">👁 Ver</button><button class="btn sm ghost" type="button" data-act="qdrive">Quitar</button></div>` : ''}
-      ${tieneDoc(st) && !opciones.sinNombre ? `<label class="f">${st.drive ? 'Nombre del archivo en Drive (si lo cambiás, se renombra)' : 'Nombre con el que se guarda en Drive'}</label>
+      ${esZipSt(st) ? `<div class="zipbox" data-zip>${htmlZip(st)}</div>` : ''}
+      ${tieneDoc(st) && !opciones.sinNombre && !esZipSt(st) ? `<label class="f">${st.drive ? 'Nombre del archivo en Drive (si lo cambiás, se renombra)' : 'Nombre con el que se guarda en Drive'}</label>
         <div class="row"><input class="i grow" data-nom value="${h(st.nombre)}" placeholder="Nombre del archivo"><span class="small muted">${h(extDe(st))}</span></div>
         ${opciones.sugerido ? '<div class="small"><a href="#" data-act="sug">Usar nombre sugerido</a></div>' : ''}` : ''}`;
     el.querySelectorAll('input[type=file]').forEach(inp => inp.onchange = () => {
@@ -783,6 +794,19 @@ function docPicker(el, st, opciones) {
     q('[data-act=sug]', () => { st.nombre = opciones.sugerido(); const n = el.querySelector('[data-nom]'); if (n) n.value = st.nombre; return false; });
     q('[data-act=qpdf]', () => { st.pdf = null; pintar(); if (opciones.onChange) opciones.onChange(); });
     q('[data-act=qdrive]', () => { st.drive = null; pintar(); if (opciones.onChange) opciones.onChange(); });
+    const zb = el.querySelector('[data-zip]');
+    if (zb) {
+      if (!st.zip || st.zip.id !== st.drive.id) { st.zip = { id: st.drive.id, cargando: true }; api('zip_listar', { drive_id: st.drive.id }).then(z => {
+        if (!st.drive || st.drive.id !== z.id) return;
+        const E = z.entradas, pdfs = E.filter(x => /pdf/.test(x.mime)), pri = pdfs.find(x => /protocolo|medici|informe|certific|ensayo/i.test(x.nombre)) || pdfs[0] || E[0];
+        st.zip = { id: z.id, mb: z.mb, entradas: E, principal: pri ? pri.i : null, extras: E.filter(x => !pri || x.i !== pri.i).map(x => x.i), guardarZip: true };
+        pintar(); if (opciones.onChange) opciones.onChange();
+      }).catch(e => { st.zip = { id: st.drive.id, error: e.red ? 'Para ver qué tiene el .zip hace falta conexión.' : e.message }; pintar(); }); }
+      zb.querySelectorAll('[data-zp]').forEach(r => r.onchange = () => { st.zip.principal = +r.dataset.zp; st.zip.extras = st.zip.extras.filter(i => i !== st.zip.principal); pintar(); if (opciones.onChange) opciones.onChange(); });
+      zb.querySelectorAll('[data-zx]').forEach(c => c.onchange = () => { const i = +c.dataset.zx; st.zip.extras = c.checked ? st.zip.extras.concat([i]) : st.zip.extras.filter(x => x !== i); });
+      zb.querySelectorAll('[data-zv]').forEach(b => b.onclick = () => opciones.verZip ? opciones.verZip(+b.dataset.zv) : verZipEntrada(st.zip.id, +b.dataset.zv, (st.zip.entradas.find(x => x.i === +b.dataset.zv) || {}).nombre));
+      const zg = zb.querySelector('[data-zg]'); if (zg) zg.onchange = () => { st.zip.guardarZip = zg.checked; };
+    }
     q('[data-act=drive]', () => {
       if (!S.online && !navigator.onLine) return toast('Para elegir de Drive hace falta conexión.', true);
       drivePicker({ carpetaInicial: opciones.carpeta, onFile: f => { st.drive = f; st.fotos = []; st.pdf = null; st.nombre = sinExt(f.nombre); pintar(); if (opciones.onChange) opciones.onChange(); } });
@@ -792,10 +816,33 @@ function docPicker(el, st, opciones) {
   return pintar;
 }
 const tieneDoc = st => (st.fotos && st.fotos.length) || st.pdf || st.drive;
+const esZipSt = st => !!(st.drive && /\.zip$/i.test(st.drive.nombre));
+const zipListo = st => esZipSt(st) && st.zip && st.zip.id === st.drive.id && st.zip.entradas && st.zip.principal != null;
+function htmlZip(st) {
+  const z = st.zip || {};
+  if (z.error) return `<b>Archivo comprimido (.zip)</b><div class="err small">${h(z.error)}</div><div class="small muted">Se puede guardar igual: el registro queda vinculado al .zip.${esAdmin() ? ` <a href="https://drive.google.com/file/d/${h(st.drive.id)}/view" target="_blank" rel="noopener">Abrir en Drive</a>` : ' Para verlo, pedíselo al administrador.'}</div>`;
+  if (!z.entradas) return '<b>Archivo comprimido (.zip)</b><div class="small muted">Mirando qué tiene adentro…</div>';
+  if (!z.entradas.length) return '<b>Archivo comprimido (.zip)</b><div class="small muted">El .zip está vacío. Se guarda vinculado al .zip.</div>';
+  return `<b>Adentro del .zip hay ${z.entradas.length} archivo(s)</b>
+    <div class="small muted" style="margin:2px 0 6px">Elegí el <b>documento principal</b> (el protocolo o certificado). Los tildados se guardan como "otros archivos del mismo trabajo". Se copian sueltos en la misma carpeta; el .zip no se toca.</div>
+    <div class="zipl">${z.entradas.map(x => `<div class="zipe ${z.principal === x.i ? 'on' : ''}"><label class="zpr" title="Documento principal"><input type="radio" name="zp-${h(z.id)}" data-zp="${x.i}" ${z.principal === x.i ? 'checked' : ''}> <span class="small">Principal</span></label>
+      <div class="grow" style="min-width:0"><b class="zn">${h(x.nombre)}</b><div class="small muted">${x.kb} KB${x.ruta !== x.nombre ? ' · ' + h(x.ruta.replace(/\/[^/]*$/, '')) : ''}</div></div>
+      ${z.principal === x.i ? '<span class="small" style="font-weight:800">documento</span>' : `<label class="small" style="display:flex;gap:4px;align-items:center;white-space:nowrap"><input type="checkbox" data-zx="${x.i}" ${z.extras.indexOf(x.i) >= 0 ? 'checked' : ''}> agregar</label>`}
+      <button type="button" class="btn sm ghost" data-zv="${x.i}" aria-label="Ver ${h(x.nombre)}">👁</button></div>`).join('')}</div>
+    <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" data-zg ${z.guardarZip !== false ? 'checked' : ''}> Guardar también el .zip original como otro archivo</label>`;
+}
+async function verZipEntrada(id, i, nombre) {
+  let cerrar = modal(nombre || 'Archivo del .zip', '<div class="muted">Abriendo…</div>', async mb => {
+    try { const r = await api('zip_ver', { drive_id: id, i: i }); cerrar(); mostrarDoc(b64ToBlob(r.b64, r.mime), r.nombre, r.nombre); }
+    catch (e) { mb.innerHTML = `<div class="err">${h(e.red ? 'Hace falta conexión.' : e.message)}</div>`; }
+  });
+}
+const linkAbrirDrive = id => esAdmin() ? ` <a class="btn sm sec" href="https://drive.google.com/file/d/${h(id)}/view" target="_blank" rel="noopener">Abrir en Drive</a>` : '<div class="small muted" style="margin-top:6px">Para abrirlo, pedíselo al administrador (está en su Drive).</div>';
 const sinExt = n => String(n || '').replace(/\.[a-z0-9]{2,5}$/i, '');
 const extDe = st => st.drive ? ((st.drive.nombre.match(/\.[a-z0-9]{2,5}$/i) || [''])[0]) : st.pdf ? ((st.pdf.name.match(/\.[a-z0-9]{2,5}$/i) || ['.pdf'])[0]) : '.pdf';
 async function docPayload(st, nombreBase) {
   const nom = String(st.nombre || '').trim();
+  if (zipListo(st)) return { zip: { id: st.zip.id, principal: st.zip.principal, extras: st.zip.extras.map(i => ({ i: i, etiqueta: 'Del .zip' })), guardar_zip: st.zip.guardarZip !== false } };
   if (st.drive) return Object.assign({ drive_id: st.drive.id }, nom && nom !== sinExt(st.drive.nombre) ? { nombre_archivo: nom } : {});
   const base = nom || nombreBase || 'documento';
   if (st.pdf) return { nombre_archivo: base, archivo: { nombre: st.pdf.name, mime: st.pdf.type || 'application/pdf', b64: await blobToB64(st.pdf) } };
@@ -840,8 +887,27 @@ function crearDock(el, wrap, E) {
           return;
         }
         let blob = spec.pdf;
+        if (spec.drive && /\.zip$/i.test(spec.drive.nombre)) {
+          const zl = spec.zipLista;
+          if (!zl || !zl.length) { I.textContent = ''; cont.innerHTML = `<div class="small" style="padding:10px">Es un archivo comprimido (.zip). ${spec.zipError ? '<div class="err">' + h(spec.zipError) + '</div>' : 'Mirando qué tiene adentro…'}${spec.zipError ? linkAbrirDrive(spec.drive.id) : ''}</div>`; return; }
+          const sel = spec.zipSel != null ? spec.zipSel : zl[0].i, ent = zl.find(x => x.i === sel) || zl[0];
+          el.querySelector('[data-n]').textContent = ent.nombre;
+          const bar = document.createElement('div'); bar.className = 'zipsel';
+          bar.innerHTML = `<select class="i" aria-label="Archivo del .zip">${zl.map(x => `<option value="${x.i}" ${x.i === ent.i ? 'selected' : ''}>${h(x.nombre)}</option>`).join('')}</select>`;
+          cont.appendChild(bar); bar.querySelector('select').onchange = ev => { spec.zipSel = +ev.target.value; this.mostrar(spec); };
+          const ZB = spec.drive._zb = spec.drive._zb || {};
+          if (!ZB[ent.i]) { const r = await api('zip_ver', { drive_id: spec.drive.id, i: ent.i }); ZB[ent.i] = b64ToBlob(r.b64, r.mime); }
+          blob = ZB[ent.i];
+          const c2 = document.createElement('div'); cont.appendChild(c2);
+          if (t !== tok) return;
+          const u2 = URL.createObjectURL(blob); urls.push(u2); tab.href = u2; tab.style.display = '';
+          if (/^image\//.test(blob.type)) { c2.innerHTML = `<img src="${u2}" alt="">`; I.textContent = 'Del .zip · ' + Math.round(blob.size / 1024) + ' KB'; return; }
+          if (!/pdf/.test(blob.type)) { c2.innerHTML = '<div class="small muted" style="padding:10px">No hay vista previa para este tipo de archivo. Usá Abrir en pestaña.</div>'; I.textContent = 'Del .zip'; return; }
+          await dibujarPdf(c2, blob, I).catch(() => { c2.innerHTML = '<div class="small muted" style="padding:10px">No se pudo mostrar la vista previa.</div>'; });
+          return;
+        }
         if (spec.drive) {
-          if (!spec.drive._blob) { const r = await api('doc', { ref: 'file:' + spec.drive.id }); spec.drive._blob = b64ToBlob(r.b64, r.mime); }
+          if (!spec.drive._blob) { const r = await api('doc', { ref: 'file:' + spec.drive.id }); if (r.zip) throw new Error('Es un .zip.'); spec.drive._blob = b64ToBlob(r.b64, r.mime); }
           blob = spec.drive._blob;
         }
         if (t !== tok) return;
@@ -853,7 +919,7 @@ function crearDock(el, wrap, E) {
             : `<iframe src="${u}" style="width:100%;height:70vh;border:0;border-radius:6px;background:#fff" title="Documento"></iframe>`;
           I.textContent = Math.round(blob.size / 1024) + ' KB';
         });
-      } catch (e) { if (t === tok) { I.textContent = ''; cont.innerHTML = `<div class="err" style="padding:10px">${h(e.red ? 'Para ver documentos de Drive hace falta conexión.' : e.message)}</div>`; } }
+      } catch (e) { if (t === tok) { I.textContent = ''; cont.innerHTML = `<div class="err" style="padding:10px">${h(e.red ? 'Para ver documentos de Drive hace falta conexión.' : e.message)}</div>${spec.drive && /pesa más/.test(e.message) ? '<div style="padding:0 10px 10px">' + linkAbrirDrive(spec.drive.id) + '</div>' : ''}`; } }
     },
     ocultar() { tok++; libres(); P.innerHTML = ''; el.classList.add('hidden'); aplicar(); }
   };
@@ -863,7 +929,7 @@ function crearDock(el, wrap, E) {
 function usosDeArchivo(id, nombre) {
   if (!S.data) return [];
   const nom = String(nombre || '').toLowerCase();
-  return S.data.regs.filter(r => (id && r.link === 'file:' + id) || (!id && nom && String(r.archivo || '').toLowerCase() === nom))
+  return S.data.regs.filter(r => (id && (r.link === 'file:' + id || String(r.adjuntos || '').indexOf('file:' + id + '"') >= 0)) || (!id && nom && String(r.archivo || '').toLowerCase() === nom))
     .map(r => { const t = tema(r.tema_id); return (t ? t.tema : r.tema_id) + ' · ' + (r.fecha ? fmtD(r.fecha) : r.anio); });
 }
 // ============ NAVEGADOR DE DRIVE ============
@@ -969,6 +1035,13 @@ async function verDoc(ref, titulo) {
   let cerrar = modal(titulo || 'Documento', '<div class="muted">Descargando…</div>', async (mb) => {
     try {
       const r = await api('doc', { ref: ref });
+      if (r.zip) {
+        const z = r.zip;
+        mb.innerHTML = `<div class="small muted">Es un archivo comprimido (${h(z.nombre)}, ${z.mb >= 1 ? z.mb + ' MB' : 'menos de 1 MB'}) con ${z.entradas.length} archivo(s). Elegí cuál ver:</div><div class="list" style="margin-top:8px">` +
+          z.entradas.map(a => `<div class="li" data-zi="${a.i}">${/pdf/.test(a.mime) ? '📄' : /image/.test(a.mime) ? '🖼️' : '📎'}<div class="nm"><b>${h(a.nombre)}</b><span>${a.kb} KB</span></div>›</div>`).join('') + '</div>';
+        mb.querySelectorAll('[data-zi]').forEach(x => x.onclick = () => { cerrar(); verZipEntrada(z.id, +x.dataset.zi, x.querySelector('b').textContent); });
+        return;
+      }
       if (r.carpeta) {
         mb.innerHTML = `<div class="small muted">Este registro está vinculado a una carpeta con ${r.carpeta.archivos.length} archivo(s). Elegí cuál ver:</div><div class="list" style="margin-top:8px">` +
           r.carpeta.archivos.map(a => `<div class="li" data-id="${a.id}">📄<div class="nm"><b>${h(a.nombre)}</b><span>${a.kb} KB</span></div>›</div>`).join('') + '</div>';
@@ -976,7 +1049,7 @@ async function verDoc(ref, titulo) {
         return;
       }
       cerrar(); mostrarDoc(b64ToBlob(r.b64, r.mime), r.nombre, titulo || 'Documento');
-    } catch (e) { mb.innerHTML = `<div class="err">${h(e.red ? 'Para ver documentos hace falta conexión.' : e.message)}</div>`; }
+    } catch (e) { mb.innerHTML = `<div class="err">${h(e.red ? 'Para ver documentos hace falta conexión.' : e.message)}</div>${/pesa más/.test(e.message) && /^file:/.test(ref) ? '<div style="margin-top:10px">' + linkAbrirDrive(ref.slice(5)) + '</div>' : ''}`; }
   });
 }
 
@@ -1640,7 +1713,7 @@ RUTAS.cargar = (main, a) => {
     <aside class="docdock hidden" id="dock" aria-label="Documento"></aside></div>`;
   C.dockE = C.dockE || {};
   const dock = crearDock($('#dock'), $('#cw'), C.dockE);
-  const specDe = d => d.pdf ? { pdf: d.pdf, nombre: d.pdf.name } : d.drive ? { drive: d.drive, nombre: d.drive.nombre } : { fotos: d.fotos, nombre: d.fotos.length === 1 ? '1 foto' : d.fotos.length + ' fotos' };
+  const specDe = d => d.pdf ? { pdf: d.pdf, nombre: d.pdf.name } : d.drive ? { drive: d.drive, nombre: d.drive.nombre, zipLista: d.zip && d.zip.entradas, zipError: d.zip && d.zip.error, zipSel: d.zipVer != null ? d.zipVer : d.zip && d.zip.principal } : { fotos: d.fotos, nombre: d.fotos.length === 1 ? '1 foto' : d.fotos.length + ' fotos' };
   const sync = (abrir, irA) => { if (C.tipo === 'Realizado' && tieneDoc(C.doc)) dock.mostrar(specDe(C.doc), abrir, irA); else dock.ocultar(); };
   const leer = () => {
     C.fecha = $('#fe').value; C.soloAnio = $('#sa').checked; C.anio = +$('#an').value;
@@ -1677,7 +1750,7 @@ RUTAS.cargar = (main, a) => {
     const pf = addDays(f, +tu.dias); vi.innerHTML = `Por la frecuencia (${h(tu.frecuencia)}) vencería el ${fmtD(pf)}. Se usa la fecha del certificado: <b>${fmtD(ve)}</b>${ve < pf ? ', que es antes' : ve > pf ? ', que es después' : ''}.`; };
   if ($('#vcb')) { $('#vcb').onchange = () => { $('#vcw').classList.toggle('hidden', !$('#vcb').checked); vinfo(); }; $('#vce').oninput = vinfo; $('#fe').addEventListener('input', vinfo); vinfo(); }
   $('#sa').onchange = () => { $('#anw').classList.toggle('hidden', !$('#sa').checked); $('#fe').disabled = $('#sa').checked; };
-  if (C.tipo === 'Realizado') docPicker($('#dp'), C.doc, { carpeta: t.carpeta, onChange: () => sync(true), ver: i => sync(true, i), sugerido: () => ((($('#sa') && $('#sa').checked) ? $('#an').value : ($('#fe') && $('#fe').value)) || hoyISO()) + ' ' + t.tema });
+  if (C.tipo === 'Realizado') docPicker($('#dp'), C.doc, { carpeta: t.carpeta, onChange: () => { C.doc.zipVer = null; sync(true); }, ver: i => sync(true, i), verZip: i => { C.doc.zipVer = i; sync(true); }, sugerido: () => ((($('#sa') && $('#sa').checked) ? $('#an').value : ($('#fe') && $('#fe').value)) || hoyISO()) + ' ' + t.tema });
   sync(false);
   $('#ok').onclick = async () => {
     leer();
@@ -2000,6 +2073,7 @@ RUTAS.ayuda = main => {
       ${paso(5, 'Completá y guardá', 'La fecha que figura en el papel (no la de hoy), el resultado, el proveedor y el N° de certificado u OT.')}
       <div class="gbox"><b>¿No sabés la fecha exacta?</b> Tildá "No sé la fecha exacta, solo el año". Para un documento de otro año, entrá desde la ficha tocando ese año.</div>
       <div class="gbox"><b>Más de un archivo</b>: + Agregar otro archivo (informe técnico, mediciones, factura…). En un registro que ya existe: + Archivo.</div>
+      <div class="gbox"><b>Un .zip con varios archivos</b>: si elegís un .zip de Drive, la app muestra lo que tiene adentro. Marcá el <b>Principal</b> (el protocolo o certificado) y tildá los que quieras agregar. Se copian sueltos en la misma carpeta y el .zip queda como otro archivo.</div>
       <div class="gbox"><b>¿De qué edificio es?</b> Si el tema se hace en CR y en CIM, al cargar elegís el edificio. Si un mismo informe cubre los dos, elegí "Los dos edificios".</div>
       <div class="gbox"><b>Equipos (calderas, grupos, tableros)</b>: si el tema se lleva por equipo, elegí a cuáles corresponde el documento: <b>Todos</b> si es un solo certificado para todos, o el equipo puntual. Si el equipo no está, + Equipo nuevo. Cada equipo tiene su ficha (Más → Equipos) con sus datos técnicos y su propio QR.</div>
       <div class="gbox"><b>Un PDF con varias fechas o que sirve para varios temas</b>: tildá "Este documento incluye varias fechas o vale para otros temas", agregá las fechas y los temas. Se crea un registro por cada uno, todos con el mismo archivo.</div>

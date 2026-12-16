@@ -14,7 +14,7 @@
  */
 
 // ===================== CONFIGURACIÓN =====================
-const VERSION = '3.3.0';
+const VERSION = '3.3.1';
 const CARPETA_RAIZ_ID = '1zhGKQ03UQ300YvbeFsWZ3W9Ie2YHyLOQ';   // carpeta "Cumplimiento tecnico" en Drive
 const SHEETS_ID_MANUAL = '';                                  // opcional: ID de la planilla, si instalar() no la encuentra sola
 const NOMBRE_SHEETS = 'Cumplimiento técnico - FLENI Escobar (base de datos)';
@@ -25,6 +25,7 @@ const MAX_FALLOS = 5;            // intentos de clave antes de bloquear
 const BLOQUEO_MIN = 15;
 const MAX_SUBIDA_MB = 20;        // tamaño máximo de un archivo subido desde la app
 const MAX_VER_MB = 15;           // tamaño máximo de un archivo para verlo en la app
+const MAX_ZIP_MB = 45;           // tamaño máximo de un .zip para abrirlo en el servidor (límite de Google)
 const CARPETA_NC = '_No conformidades';
 
 const HOJAS = {
@@ -85,6 +86,8 @@ const API = {
   guardar_equipo: r => guardarEquipo_(r),
   guardar_tipos: r => guardarTipos_(r),
   guardar_edificios: r => guardarEdificios_(r),
+  zip_listar: r => { sesion_(r.token); return zipListar_(r.drive_id); },
+  zip_ver: r => zipVer_(r),
   clasificar_registros: r => clasificarRegistros_(r),
   borrar_nota: r => borrarNota_(r),
   agregar_adjunto: r => agregarAdjunto_(r),
@@ -423,7 +426,7 @@ function guardarRegistro_(r) {
   if (reg.fecha && reg.fecha > hoy_()) throw new Error('La fecha no puede ser futura.');
   const anio = reg.fecha ? reg.fecha.slice(0, 4) : String(+reg.anio || '');
   if (!/^\d{4}$/.test(anio)) throw new Error('Poné la fecha de ejecución o, si no la sabés, el año.');
-  if (reg.tipo === 'Realizado' && !r.archivo && !r.drive_id) throw new Error('Falta el documento.');
+  if (reg.tipo === 'Realizado' && !r.archivo && !r.drive_id && !(r.zip && r.zip.id)) throw new Error('Falta el documento.');
   if (reg.vence_el && (!fechaOk_(reg.vence_el) || reg.vence_el <= (reg.fecha || anio + '-01-01'))) throw new Error('La fecha "válido hasta" tiene que ser posterior a la de ejecución.');
   const EDt = edsT_(t);
   let edReg = edLista_(reg.edificio);
@@ -441,10 +444,17 @@ function guardarRegistro_(r) {
   const eqDe = x => String(x.tipo_equipo || '') && String(x.tipo_equipo) === String(t.tipo_equipo) ? String(reg.equipos || '') : (x === t ? String(reg.equipos || '') : '');
   const edDe = x => { const E = edsT_(x); if (String(x.id).trim() === String(t.id).trim()) return reg.edificio; if (!E.length) return ''; const c = edReg.filter(y => E.indexOf(y) >= 0); return (c.length ? c : E.length === 1 ? E : []).join(','); };
   const combos = []; temasC.forEach(x => fechasC.forEach(f => combos.push({ t: x, fecha: f, anio: f ? f.slice(0, 4) : anio, eq: eqDe(x), ed: edDe(x) })));
-  const dupDe = regs => { for (const c of combos) { const d = duplicado_(regs, c.t.id, c.fecha, c.anio, null, null, c.eq, c.ed); if (d) return (combos.length > 1 ? '"' + c.t.tema + '" · ' : '') + d; } return r.drive_id ? duplicado_(regs, '', '', '', r.drive_id) : ''; };
+  const dupDe = regs => { for (const c of combos) { const d = duplicado_(regs, c.t.id, c.fecha, c.anio, null, null, c.eq, c.ed); if (d) return (combos.length > 1 ? '"' + c.t.tema + '" · ' : '') + d; } return r.drive_id ? duplicado_(regs, '', '', '', r.drive_id) : r.zip && r.zip._pid ? duplicado_(regs, '', '', '', r.zip._pid) : ''; };
   if (!r.forzar) { const d = dupDe(leer_('Registros')); if (d) throw rechazar(d); }
   let link = '', nombre = '', ruta = '', subido = null;
-  if (r.archivo) {
+  let zipX = null;
+  if (r.zip && r.zip.id && !r.archivo && !r.drive_id) {
+    zipX = extraerZip_(r.zip);
+    r.zip._pid = zipX.principal.file.getId();
+    link = 'file:' + zipX.principal.file.getId(); nombre = zipX.principal.file.getName(); ruta = zipX.ruta;
+    if (zipX.principal.nuevo) subido = zipX.principal.file.getId();
+    log_(u.nombre, 'Sacó archivos de un .zip', zipX.zipNombre + ' → ' + [nombre].concat(zipX.extras.filter(a => a.subido).map(a => a.archivo)).join(', '));
+  } else if (r.archivo) {
     ruta = destino_(t, anio);
     const s = subir_(r.archivo, ruta, r.nombre_archivo || (reg.fecha || anio) + ' ' + t.tema);
     link = 'file:' + s.id; nombre = s.nombre; subido = s.id;
@@ -455,7 +465,7 @@ function guardarRegistro_(r) {
     if (nombre !== antes) log_(u.nombre, 'Renombró archivo', antes + ' → ' + nombre);
     link = 'file:' + p.file.getId(); ruta = rutaRel_(p.carpeta);
   }
-  const adj = subirExtras_(r.extras, t, ruta || destino_(t, anio), reg.fecha || anio);
+  const adj = subirExtras_(r.extras, t, ruta || destino_(t, anio), reg.fecha || anio).concat(zipX ? zipX.extras : []);
   return conLock_(() => {
     const regs = leer_('Registros');
     if (!r.forzar) {   // otra persona pudo haber guardado lo mismo mientras se subía el archivo
@@ -593,11 +603,57 @@ function doc_(r) {
   if (!m) throw new Error('Este registro no tiene documento vinculado.');
   if (m[1] === 'folder') return { carpeta: listar_({ token: r.token, folder_id: m[2] }) };
   const p = archivoPermitido_(m[2]), f = p.file;
+  if (esZip_(f)) return { zip: zipListar_(f.getId()) };
   if (f.getSize() > MAX_VER_MB * 1024 * 1024) throw new Error('El archivo pesa más de ' + MAX_VER_MB + ' MB y no se puede abrir desde la app. Abrilo desde Drive.');
   const g = String(f.getMimeType()).indexOf('application/vnd.google-apps') === 0;
   const blob = g ? f.getAs('application/pdf') : f.getBlob();
   log_(u.nombre, 'Abrió documento', f.getName());
   return { nombre: f.getName() + (g ? '.pdf' : ''), mime: blob.getContentType(), b64: Utilities.base64Encode(blob.getBytes()) };
+}
+// ---- Archivos .zip: ver qué tienen adentro y usar sus archivos sueltos ----
+const esZip_ = f => /\.zip$/i.test(f.getName()) || /zip/i.test(String(f.getMimeType()));
+const MIMES_ = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', xls: 'application/vnd.ms-excel',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', txt: 'text/plain', csv: 'text/csv', dwg: 'application/acad' };
+const mimeDe_ = n => MIMES_[(String(n).match(/\.([a-z0-9]+)$/i) || [, ''])[1].toLowerCase()] || 'application/octet-stream';
+function abrirZip_(id) {
+  const p = archivoPermitido_(id), f = p.file;
+  if (!esZip_(f)) throw new Error('Ese archivo no es un .zip.');
+  if (f.getSize() > MAX_ZIP_MB * 1024 * 1024) throw new Error('El .zip pesa más de ' + MAX_ZIP_MB + ' MB y el servidor no lo puede abrir. Abrilo desde Drive.');
+  const b = f.getBlob(); try { b.setContentType('application/zip'); } catch (e) {}
+  let L; try { L = Utilities.unzip(b); } catch (e) { throw new Error('No se pudo abrir el .zip (puede estar dañado o tener clave).'); }
+  const E = L.map((x, i) => ({ i: i, b: x, nombre: String(x.getName() || '') }))
+    .filter(x => x.nombre && !/\/$/.test(x.nombre) && !/(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db)/i.test(x.nombre));
+  return { p: p, f: f, E: E };
+}
+function zipListar_(id) {
+  const z = abrirZip_(id);
+  return { id: z.f.getId(), nombre: z.f.getName(), mb: Math.round(z.f.getSize() / 1048576 * 10) / 10,
+    entradas: z.E.map(x => ({ i: x.i, nombre: x.nombre.split('/').pop(), ruta: x.nombre, kb: Math.round(x.b.getBytes().length / 1024), mime: mimeDe_(x.nombre) })) };
+}
+function zipVer_(r) {
+  sesion_(r.token);
+  const z = abrirZip_(r.drive_id), x = z.E.find(y => String(y.i) === String(r.i));
+  if (!x) throw new Error('Ese archivo no está en el .zip.');
+  const by = x.b.getBytes();
+  if (by.length > MAX_VER_MB * 1024 * 1024) throw new Error('Ese archivo pesa más de ' + MAX_VER_MB + ' MB y no se puede ver desde la app.');
+  return { nombre: x.nombre.split('/').pop(), mime: mimeDe_(x.nombre), b64: Utilities.base64Encode(by) };
+}
+// Saca archivos del .zip como archivos sueltos en la misma carpeta (no toca el .zip). Si ya hay uno igual, lo reusa.
+function extraerZip_(zip) {
+  const z = abrirZip_(zip.id), carpeta = z.f.getParents().next(), out = { principal: null, extras: [] };
+  const sacar = x => {
+    const nombre = limpiarNombre_(x.nombre.split('/').pop()), by = x.b.getBytes(), it = carpeta.getFilesByName(nombre);
+    while (it.hasNext()) { const y = it.next(); if (y.getSize() === by.length) return { file: y, nuevo: false }; }
+    return { file: carpeta.createFile(Utilities.newBlob(by, mimeDe_(nombre), nombre)), nuevo: true };
+  };
+  const pr = z.E.find(y => String(y.i) === String(zip.principal));
+  if (!pr) throw new Error('Elegí el documento principal dentro del .zip.');
+  out.principal = sacar(pr);
+  (zip.extras || []).slice(0, 15).forEach(e => { const x = z.E.find(y => String(y.i) === String(e.i)); if (!x || x === pr) return;
+    const r = sacar(x); out.extras.push({ link: 'file:' + r.file.getId(), archivo: r.file.getName(), etiqueta: String(e.etiqueta || 'Del .zip').slice(0, 60), subido: r.nuevo }); });
+  if (zip.guardar_zip !== false) out.extras.push({ link: 'file:' + z.f.getId(), archivo: z.f.getName(), etiqueta: 'Archivo comprimido original (.zip)' });
+  out.ruta = rutaRel_(z.p.carpeta); out.zipNombre = z.f.getName();
+  return out;
 }
 // Navegador de la carpeta de Drive (para elegir documentos que ya existen).
 function listar_(r) {
