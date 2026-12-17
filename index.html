@@ -376,10 +376,19 @@ html.big .gsec summary{font-size:21px} html.big .gpaso>span{width:32px;height:32
 
 
 
+.mxc{cursor:pointer}.mxc:hover{outline:2px solid var(--ink);outline-offset:-2px}
 .tarde{display:inline-block;background:var(--warnb);color:var(--warn);border-radius:8px;padding:1px 7px;font-size:12px;font-weight:800}
 .corrw{margin-top:6px}.corrsel{display:flex;gap:8px;align-items:flex-start;background:var(--warnb);border-color:var(--warn)}.corrsel select{width:auto;display:inline-block;min-height:0;padding:3px 6px}
 html.big .tarde{font-size:15px}
 
+
+/* ===== RESUMEN POR AÑO ===== */
+.eabar{display:flex;border-radius:7px;overflow:hidden;background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.eabar span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;min-width:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ealeg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.ealeg i,.eadot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.eay{display:flex;gap:12px;align-items:center;margin:6px 0}.eay b{width:52px}
+.mxy{cursor:pointer;text-decoration:underline dotted}
+html.big .ealeg{font-size:16px}
 /* ===== ARCHIVOS DE DRIVE (3.4) ===== */
 .uso{display:inline-block;font-size:11.5px;font-weight:800;color:var(--ok);background:var(--okb);border-radius:8px;padding:0 7px;white-space:nowrap;margin-top:2px}
 .ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -517,7 +526,7 @@ html.big .eqchip,html.big .gf{font-size:16px} html.big .eqqr{width:120px}
 // ============ CONFIGURACIÓN ============
 // La dirección del servidor se configura en config.js (más fácil de editar en GitHub).
 const API_URL = String(window.API_URL || '');
-const VERSION_APP = '3.4.0';
+const VERSION_APP = '3.4.2';
 // Modo de lectura: 'normal' o 'grande'. Lo elige cada persona y queda en el dispositivo.
 function modoLectura() { try { return localStorage.getItem('cumpl_modo') === 'grande' ? 'grande' : 'normal'; } catch (e) { return 'normal'; } }
 function setModoLectura(m) { try { localStorage.setItem('cumpl_modo', m); } catch (e) {} document.documentElement.classList.toggle('big', m === 'grande'); }
@@ -645,7 +654,9 @@ async function mostrarConflictos() {
   if (it) decidirConflicto(it, mostrarConflictos);
 }
 async function sincronizar(silencioso) {
-  if (S.sync || !S.ses) return;
+  if (S.sync) { S.otraVez = true; return; }   // llegó algo nuevo mientras se sincronizaba: se repite al terminar
+  if (!S.ses) return;
+  S.otraVez = false;
   S.sync = true; pintarSync();
   try {
     await procesarCola();
@@ -661,6 +672,7 @@ async function sincronizar(silencioso) {
   } finally {
     S.sync = false; S.cola = await DB.all(); pintarSync(); render();
     setTimeout(mostrarConflictos, 300);
+    if (S.otraVez && S.online) { S.otraVez = false; setTimeout(() => sincronizar(true), 200); }
   }
 }
 function pintarSync() {
@@ -1611,13 +1623,18 @@ function agregarAdjunto(t, r) {
   const st = { fotos: [] };
   modal('Agregar archivo', `<div class="small muted">${h(t.tema)} · ${r.fecha ? fmtD(r.fecha) : 'año ' + h(r.anio)}</div>
     <label class="f">¿Qué es?</label><select class="i" data-et>${ETIQUETAS.map(x => `<option>${x}</option>`).join('')}</select>
-    <div data-dp style="margin-top:10px"></div><button class="btn acc block" style="margin-top:14px" data-ok disabled>Agregar</button>`, (mb, cerrar) => {
-    const ok = mb.querySelector('[data-ok]'), et = mb.querySelector('[data-et]');
-    docPicker(mb.querySelector('[data-dp]'), st, { carpeta: t.carpeta, onChange: () => ok.disabled = !tieneDoc(st), sugerido: () => (r.fecha || r.anio) + ' ' + t.tema + ' - ' + et.value });
+    <div data-dp style="margin-top:10px"></div><div data-pend></div><button class="btn acc block" style="margin-top:14px" data-ok disabled>Agregar</button>`, (mb, cerrar) => {
+    const ok = mb.querySelector('[data-ok]'), et = mb.querySelector('[data-et]'), pend = [];
+    const pintarPend = () => { mb.querySelector('[data-pend]').innerHTML = pend.length ? `<div class="small" style="font-weight:800;margin-top:10px">Y además (${pend.length}):</div>` + pend.map((x, i) => `<div class="sel small">${ic('clip')}<div class="grow"><b>${h(x.etiqueta)}</b> · ${h(x.st.pdf ? x.st.pdf.name : x.st.drive ? x.st.drive.nombre : x.st.fotos.length + ' foto(s)')}</div><button class="btn sm ghost" data-qp="${i}">Quitar</button></div>`).join('') : '';
+      mb.querySelectorAll('[data-qp]').forEach(b => b.onclick = () => { pend.splice(+b.dataset.qp, 1); pintarPend(); }); ok.disabled = !tieneDoc(st); ok.textContent = pend.length ? 'Agregar ' + (pend.length + 1) + ' archivos' : 'Agregar'; };
+    docPicker(mb.querySelector('[data-dp]'), st, { carpeta: t.carpeta, onChange: () => pintarPend(), sugerido: () => (r.fecha || r.anio) + ' ' + t.tema + ' - ' + et.value,
+      esExtra: true, onExtras: L => { pend.push(...L); pintarPend(); } });
     ok.onclick = async () => {
       ok.disabled = true; ok.textContent = 'Preparando…';
-      try { const p = await docPayload(st, (r.fecha || r.anio) + ' ' + t.tema + ' - ' + et.value);
-        await encolar('agregar_adjunto', Object.assign({ n: r.n, etiqueta: et.value }, p), et.value + ' · ' + t.tema); cerrar(); toast('Listo. Se envía en segundo plano.'); }
+      try { const todos = [{ etiqueta: et.value, st: st }].concat(pend);
+        for (const x of todos) { const p = await docPayload(x.st, (r.fecha || r.anio) + ' ' + t.tema + ' - ' + x.etiqueta);
+          await encolar('agregar_adjunto', Object.assign({ n: r.n, etiqueta: x.etiqueta }, p), x.etiqueta + ' · ' + t.tema); }
+        cerrar(); toast(todos.length > 1 ? todos.length + ' archivos agregados. Se envían en segundo plano.' : 'Listo. Se envía en segundo plano.'); }
       catch (e) { toast(e.message, true); ok.disabled = false; ok.textContent = 'Agregar'; }
     };
   });
@@ -1663,7 +1680,7 @@ RUTAS.tema = async (main, a) => {
       <div class="list">${(e.eqs || []).map(x => `<a class="li" href="#equipo/${encodeURIComponent(x.eq.id)}">${pill(x.est)}<div class="nm"><b>${h(x.eq.nombre)}</b><span>${h(x.eq.ubicacion || x.eq.id)}${x.last ? ' · último ' + (x.exacta ? fmtD(x.last.fecha) : x.last.anio) : ''}${x.prox ? ' · vence ' + fmtD(x.prox) : ''}</span></div>›</a>`).join('') || `<div class="li muted">Todavía no hay equipos de tipo ${h(t.tipo_equipo || '—')}.</div>`}</div>
       ${puedeCargar() ? '<button class="btn sm sec" id="neq" style="margin-bottom:8px">+ Equipo</button>' : ''}` : ''}
     <h2>Cumplimiento por año</h2>
-    <div class="yrs">${AÑOS().map(y => { const c = anual(t, y); return `<button type="button" data-anio="${y}" style="background:${y === 2022 ? 'var(--nab)' : colorPct(c.p)}" aria-label="Ver ${y}"><span>${y}</span><b>${c.esp == null ? (c.hechas || '–') : pct(c.p)}</b><span class="small">${c.esp == null ? '' : c.hechas + '/' + c.esp}${c.obs.length ? ' ✎' : ''}${c.tarde ? ' · tarde' : ''}</span></button>`; }).join('')}</div>
+    <div class="yrs">${AÑOS().map(y => { const c = anual(t, y); return `<button type="button" data-anio="${y}" style="background:${y === 2022 ? 'var(--nab)' : colorPct(c.p)}" aria-label="Ver ${y}"><span>${y}</span><b>${c.esp == null ? (c.hechas || '–') : pct(c.p)}</b><span class="small">${c.esp == null ? '' : c.esp === 0 ? (c.hechas ? c.hechas + ' hecho' + (c.hechas > 1 ? 's' : '') : 'en curso') : c.hechas + '/' + c.esp}${c.obs.length ? ' ✎' : ''}${c.tarde ? ' · tarde' : ''}</span></button>`; }).join('')}</div>
     <div class="small muted" style="margin-top:6px">Tocá un año para ver sus documentos o cargar uno.</div>
     <h2>Historial</h2>
     <div class="card">
@@ -2054,12 +2071,12 @@ RUTAS.cargar = (main, a) => {
   main.querySelectorAll('[data-xet]').forEach(sl => sl.onchange = () => { C.extras[+sl.dataset.xet].etiqueta = sl.value; });
   main.querySelectorAll('[data-qx]').forEach(b => b.onclick = () => { leer(); C.extras.splice(+b.dataset.qx, 1); RUTAS.cargar(main, [t.id]); });
   const ax = $('#addx'); if (ax) ax.onclick = () => { leer(); const st = { fotos: [] };
-    modal('Agregar otro archivo', `<label class="f">¿Qué es?</label><select class="i" data-et>${ETIQUETAS.map(x => `<option>${x}</option>`).join('')}</select><div data-dp style="margin-top:10px"></div>
+    modal('Agregar otro archivo', `<label class="f">¿Qué es?</label><select class="i" data-et>${ETIQUETAS.map(x => `<option>${x}</option>`).join('')}</select><div data-dp style="margin-top:10px"></div><div data-pend></div>
       <button class="btn acc block" style="margin-top:14px" data-ok disabled>Agregar</button>`, (mb, cerrar) => {
       const ok = mb.querySelector('[data-ok]'), et = mb.querySelector('[data-et]');
       const pend = [];
       docPicker(mb.querySelector('[data-dp]'), st, { carpeta: t.carpeta, onChange: () => ok.disabled = !tieneDoc(st), sugerido: () => (C.fecha || hoyISO()) + ' ' + t.tema + ' - ' + et.value,
-        esExtra: true, onExtras: L => { pend.push(...L); } });
+        esExtra: true, onExtras: L => { pend.push(...L); mb.querySelector('[data-pend]').innerHTML = `<div class="small" style="margin-top:8px"><b>Y además ${pend.length} archivo(s):</b> ${pend.map(x => h(x.st.pdf ? x.st.pdf.name : x.st.drive ? x.st.drive.nombre : 'fotos')).join(', ')}</div>`; ok.textContent = 'Agregar ' + (pend.length + 1) + ' archivos'; } });
       ok.onclick = () => { C.extras.push({ etiqueta: et.value, st: st }, ...pend); cerrar(); RUTAS.cargar(main, [t.id]); };
     }); };
   const fa = $('#fa'); if (fa) fa.onclick = () => { leer(); editarFrecAvisos(tu, () => { if (location.hash.indexOf('#cargar') === 0) RUTAS.cargar(main, [t.id]); }); };
@@ -2227,17 +2244,57 @@ RUTAS.mas = async main => {
   };
 };
 
+// ============ RESUMEN POR AÑO: en qué estado terminó cada tema ese año ============
+const EST_ANIO = [
+  { k: 'cumplido', n: 'Cumplido', c: '#2e7d32' }, { k: 'tarde', n: 'Cumplido fuera de término', c: '#7cb98a' },
+  { k: 'parcial', n: 'Parcial', c: '#e0b400' }, { k: 'gestion', n: 'En gestión', c: '#1f5f99' },
+  { k: 'sinpapel', n: 'Se hizo, sin papel', c: '#c96a10' }, { k: 'nohizo', n: 'No se hizo', c: '#b3261e' }, { k: 'sinreg', n: 'Sin registro', c: '#9aa09a' }];
+function estadoAnio(t, y) {
+  if (y === 2022) return null;
+  const c = anual(t, y); if (c.esp == null) return null;
+  if (c.esp === 0) return c.hechas ? 'cumplido' : null;          // todavía no corresponde este año
+  if (c.p >= 1) return c.tarde ? 'tarde' : 'cumplido';
+  if (c.hechas > 0) return 'parcial';
+  const G = ((S.data && S.data.gestiones) || []).filter(g => sid(g.tema_id) === sid(t.id) && aplicaEd(g, t._ed) &&
+    [g.creado_el, g.fecha_prevista, g.cerrada_el].some(f => f && String(f).slice(0, 4) === String(y)));
+  if (G.length) return 'gestion';
+  const R = regsDeU(t).filter(r => anioReg(r) === y);
+  if (R.some(r => r.tipo === 'Realizado sin documento')) return 'sinpapel';
+  if (R.some(r => r.tipo === 'No realizado')) return 'nohizo';
+  return 'sinreg';
+}
+function resumenAnio(T, y) {
+  const L = T.map(t => ({ t: t, k: estadoAnio(t, y) })).filter(x => x.k), n = L.length, cnt = {};
+  EST_ANIO.forEach(e => cnt[e.k] = L.filter(x => x.k === e.k).length);
+  return { L: L, n: n, cnt: cnt };
+}
+const barraAnio = (r, alto) => `<div class="eabar" style="height:${alto || 26}px">${EST_ANIO.filter(e => r.cnt[e.k]).map(e => `<span style="flex:${r.cnt[e.k]};background:${e.c}" title="${e.n}: ${r.cnt[e.k]}">${r.cnt[e.k] / r.n >= .07 ? Math.round(r.cnt[e.k] / r.n * 100) + '%' : ''}</span>`).join('')}</div>`;
+const leyendaAnio = (r, compacta) => `<div class="ealeg">${EST_ANIO.filter(e => !compacta || r.cnt[e.k]).map(e => `<span><i style="background:${e.c}"></i>${e.n} <b>${r.cnt[e.k]}</b>${r.n ? ' · ' + Math.round(r.cnt[e.k] / r.n * 100) + '%' : ''}</span>`).join('')}</div>`;
+function verResumenAnio(y) {
+  const T = temas(), r = resumenAnio(T, y);
+  modal('Resumen ' + y + (EDI === 'Todo' ? '' : ' · Edificio ' + EDI), `<div class="small muted">${r.n} temas con exigencia en ${y}${y === +HOY().slice(0, 4) ? ' (a la fecha)' : ''}. Cumplimiento del año: <b>${pct(cumplAnio(T, y))}</b>.</div>
+    <div style="margin:10px 0">${barraAnio(r, 30)}</div>${leyendaAnio(r)}
+    ${EST_ANIO.filter(e => r.cnt[e.k]).map(e => `<h2 style="margin-top:14px"><i class="eadot" style="background:${e.c}"></i>${e.n} (${r.cnt[e.k]})</h2><div class="list">${r.L.filter(x => x.k === e.k).map(x => { const c = anual(x.t, y); return `<div class="li" data-ty="${h(sid(x.t.id) + '|' + (x.t._ed || '') + '|' + y)}"><div class="nm"><b>${h(x.t.tema)}${edTag(x.t)}</b><span>${h(x.t.rubro)} · ${h(x.t.frecuencia || '')}${c.esp ? ' · ' + c.hechas + '/' + c.esp : ''}</span></div>›</div>`; }).join('')}</div>`).join('')}`, (mb, cerrar) => {
+    mb.querySelectorAll('[data-ty]').forEach(x => x.onclick = async () => { const [id, ed, yy] = x.dataset.ty.split('|'), t = temaU(id, ed);
+      const cola = (await DB.all()).filter(q => q.accion === 'guardar_registro' && q.payload.reg.tema_id === t.id); cerrar(); verAnio(t, +yy, cola); });
+  });
+}
 // ============ PANTALLA: MATRIZ ============
 RUTAS.matriz = main => {
   const T = temas(), Y = AÑOS();
   let rub = '';
-  main.innerHTML = `<h1>Cumplimiento por año</h1><div class="small muted" style="margin-bottom:10px">Hechas con documento / esperadas según la frecuencia. El año en curso cuenta hasta hoy. 2022 es informativo. Tocá ✎ para ver observaciones.</div>
-    <div class="tw"><table class="t mx"><thead><tr><th>Tema</th>${Y.map(y => `<th style="text-align:center">${y}${y === 2022 ? '*' : ''}</th>`).join('')}</tr></thead><tbody>
+  main.innerHTML = `<h1>Cumplimiento por año</h1><div class="small muted" style="margin-bottom:10px">Hechas con documento / esperadas según la frecuencia. El año en curso cuenta hasta hoy. 2022 es informativo. Tocá un año arriba para ver su resumen, o una celda para ver o cargar ese año. ✎ = observaciones.</div>
+    <div class="tw"><table class="t mx"><thead><tr><th>Tema</th>${Y.map(y => `<th style="text-align:center" ${y === 2022 ? '' : `class="mxy" data-ry="${y}" title="Ver el resumen de ${y}"`}>${y}${y === 2022 ? '*' : ' ›'}</th>`).join('')}</tr></thead><tbody>
     ${T.map(t => { const head = t.rubro !== rub ? (rub = t.rubro, `<tr><td colspan="${Y.length + 1}" style="background:var(--sea2);font-weight:800">${h(rub)}</td></tr>`) : '';
       return head + `<tr><td><a href="#tema/${hrefU(t)}">${h(t.tema)}</a>${edTag(t)}<div class="small muted">${h(t.frecuencia || 'sin frecuencia')}</div></td>` +
-        Y.map(y => { const c = anual(t, y); return `<td class="c" style="background:${y === 2022 ? 'var(--nab)' : colorPct(c.p)}">${c.esp == null ? (c.hechas ? c.hechas + ' reg.' : '–') : c.esp === 0 && !c.hechas ? 'en curso' : c.hechas + '/' + c.esp + '<br>' + pct(c.p)}${c.tarde ? '<br><span class="small" title="Se hizo después de terminado el año">fuera de término</span>' : ''}${c.obs.length ? ` <span data-obs="${h(c.obs.join('\n'))}" style="cursor:pointer">✎</span>` : ''}</td>`; }).join('') + '</tr>'; }).join('')}
+        Y.map(y => { const c = anual(t, y); return `<td class="c mxc" data-ty="${h(sid(t.id) + '|' + (t._ed || '') + '|' + y)}" title="Ver ${y}${puedeCargar() ? ' o cargar un documento' : ''}" style="background:${y === 2022 ? 'var(--nab)' : colorPct(c.p)}">${c.esp == null ? (c.hechas ? c.hechas + ' reg.' : '–') : c.esp === 0 ? (c.hechas ? c.hechas + ' hecho' + (c.hechas > 1 ? 's' : '') + '<br>' + pct(c.p) : 'en curso') : c.hechas + '/' + c.esp + '<br>' + pct(c.p)}${c.tarde ? '<br><span class="small" title="Se hizo después de terminado el año">fuera de término</span>' : ''}${c.obs.length ? ` <span data-obs="${h(c.obs.join('\n'))}" style="cursor:pointer">✎</span>` : ''}</td>`; }).join('') + '</tr>'; }).join('')}
     <tr><td><b>Cumplimiento del año</b></td>${Y.map(y => `<td class="c"><b>${y === 2022 ? 'inform.' : pct(cumplAnio(T, y))}</b></td>`).join('')}</tr></tbody></table></div>`;
-  main.querySelectorAll('[data-obs]').forEach(x => x.onclick = () => modal('Observaciones', `<div style="white-space:pre-wrap">${h(x.dataset.obs)}</div>`));
+  main.querySelectorAll('[data-ry]').forEach(x => x.onclick = () => verResumenAnio(+x.dataset.ry));
+  main.querySelectorAll('[data-obs]').forEach(x => x.onclick = ev => { ev.stopPropagation(); modal('Observaciones', `<div style="white-space:pre-wrap">${h(x.dataset.obs)}</div>`); });
+  // Tocar una celda abre ese año de ese tema: ver lo cargado o cargar un documento de ese año.
+  main.querySelectorAll('[data-ty]').forEach(td => td.onclick = async () => { const [id, ed, y] = td.dataset.ty.split('|'), t = temaU(id, ed); if (!t) return;
+    const cola = (await DB.all()).filter(x => x.accion === 'guardar_registro' && x.payload.reg.tema_id === t.id && aplicaEd(x.payload.reg, t._ed));
+    verAnio(t, +y, cola); });
 };
 
 // ============ PANTALLA: PLAN 12 MESES ============
@@ -2485,6 +2542,10 @@ RUTAS.informe = main => {
       </div>
       <div class="small" style="margin-top:10px">Vigentes ${cnt('Vigente')} · Por vencer ${cnt('Por vencer')} · Vencidos ${cnt('Vencido')}${E.filter(x => x.e.est === 'Vencido' && x.e.g).length ? ' (' + E.filter(x => x.e.est === 'Vencido' && x.e.g).length + ' en gestión con fecha prevista)' : ''} · Falta documento ${cnt('Falta documento')} · Sin registro ${cnt('Sin registro')} · Sin frecuencia ${cnt('Sin frecuencia')} · No conformidades abiertas ${ncA.length}</div></div>
     ${htmlEvolucion(T)}
+    <h2>Estado por año</h2>
+    <div class="card eaanios">${Y.map(y => { const r = resumenAnio(T, y); return `<div class="eay"><b>${y}${y === +hoy.slice(0, 4) ? '*' : ''}</b><div class="grow">${barraAnio(r, 24)}</div><span class="small muted">${r.n} temas</span></div>`; }).join('')}
+      <div style="margin-top:10px"><div class="ealeg">${EST_ANIO.map(e => `<span><i style="background:${e.c}"></i>${e.n}</span>`).join('')}</div></div>
+      <div class="small muted" style="margin-top:6px">Cada barra muestra en qué estado terminó cada tema ese año. ${Y.indexOf(+hoy.slice(0, 4)) >= 0 ? '* Año en curso: a la fecha.' : ''}</div></div>
     <h2>Por rubro</h2>
     <div class="tw"><table class="t"><thead><tr><th>Rubro</th><th>Temas</th><th>Hoy</th>${Y.map(y => `<th>${y}</th>`).join('')}</tr></thead><tbody>
       ${rubros.map(r => { const L = T.filter(t => t.rubro === r); return `<tr><td>${h(r)}</td><td>${L.length}</td><td style="background:${colorPct(cumplHoy(L))}">${pct(cumplHoy(L))}</td>${Y.map(y => { const v = cumplAnio(L, y); return `<td style="background:${colorPct(v)}">${pct(v)}</td>`; }).join('')}</tr>`; }).join('')}
