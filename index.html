@@ -379,6 +379,57 @@ html.big .gsec summary{font-size:21px} html.big .gpaso>span{width:32px;height:32
 .tarde{display:inline-block;background:var(--warnb);color:var(--warn);border-radius:8px;padding:1px 7px;font-size:12px;font-weight:800}
 .corrw{margin-top:6px}.corrsel{display:flex;gap:8px;align-items:flex-start;background:var(--warnb);border-color:var(--warn)}.corrsel select{width:auto;display:inline-block;min-height:0;padding:3px 6px}
 html.big .tarde{font-size:15px}
+
+/* ===== ARCHIVOS DE DRIVE (3.4) ===== */
+.uso{display:inline-block;font-size:11.5px;font-weight:800;color:var(--ok);background:var(--okb);border-radius:8px;padding:0 7px;white-space:nowrap;margin-top:2px}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dxbg .modal.dxm{max-width:1280px;width:100%;height:92vh;display:flex;flex-direction:column;padding:0}
+.dxm .mh{padding:12px 16px;margin:0;border-bottom:1px solid var(--line)}
+.dxm .mb{flex:1;min-height:0;display:flex;flex-direction:column}
+.dx{flex:1;min-height:0;display:flex;flex-direction:column}
+.dxtop{padding:10px 14px;border-bottom:1px solid var(--line)}
+.dxbody{flex:1;min-height:0;display:flex}
+.dxtree{width:250px;flex:none;border-right:1px solid var(--line);overflow:auto;padding:8px 6px;font-size:14px;display:none}
+.dn{display:flex;gap:6px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer;min-width:0}
+.dn:hover{background:#f1f1ea}.dn.on{background:#e6f4f8;font-weight:800}.dn .tw{width:10px;font-size:10px;color:var(--mut);flex:none}.dnc{color:var(--mut);font-weight:800;margin-top:6px}
+.dn svg{width:16px;height:16px;flex:none}
+.dxmain{flex:1;min-width:0;display:flex;flex-direction:column}
+.dxcr{display:flex;gap:8px;align-items:center;padding:10px 14px;flex-wrap:wrap}.dxcr a{cursor:pointer}
+.dxlist{flex:1;overflow:auto}
+.dxh,.dxr{display:grid;grid-template-columns:28px 24px minmax(0,1fr) 40px;gap:8px;align-items:center;padding:8px 12px}
+.dxh{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.dxr{border-top:1px solid var(--line);cursor:pointer}.dxr:hover{background:#f6f7f1}.dxr.sel{background:#fbeef5}.dxr.pv{box-shadow:inset 3px 0 0 var(--acc)}
+.dxr svg{width:20px;height:20px}
+.dxf,.dxs{display:none}
+.dxr.dxc{grid-template-columns:28px 24px minmax(0,1fr) 40px}
+.ck{display:flex;align-items:center;justify-content:center}.ck input{width:18px;height:18px}
+.dxbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--ink);color:#fff}
+.dxbar .btn.ghost{color:#fff}.btn.danger-o{background:#fff;color:var(--bad);border:1.5px solid var(--bad)}
+.dxpv{display:none;width:340px;flex:none;border-left:1px solid var(--line);background:#f6f7f1;flex-direction:column;min-height:0}
+.dxpvh{padding:10px 14px;border-bottom:1px solid var(--line)}.dxpvc{flex:1;overflow:auto;padding:10px}.dxpvc canvas,.vvc canvas{width:100%;display:block;margin-bottom:6px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.dtree{max-height:50vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px}.dtree .dn.on{background:var(--acc);color:#fff}.dtree .dn.act{color:var(--mut)}
+.delwarn{display:block;background:var(--badb,#fde2e0);border-color:var(--bad);margin-top:10px}
+@media (min-width:760px){.dxh,.dxr,.dxr.dxc{grid-template-columns:28px 24px minmax(0,1fr) 92px 74px 40px}.dxf,.dxs{display:block}.dxs{text-align:right}}
+@media (min-width:900px){.dxtree{display:block}}
+@media (min-width:1150px){.dxpv{display:flex}}
+@media (max-width:699px){.dxbg .modal.dxm{height:100%;max-height:100%;border-radius:0}.dxbg{padding:0}}
+.vvbg .modal.vvm{max-width:1400px;width:100%;height:94vh;display:flex;flex-direction:column}
+.vvm .mb{flex:1;min-height:0;display:flex;flex-direction:column}.vv{flex:1;min-height:0;display:flex;flex-direction:column}
+.vvtop{display:flex;gap:10px;align-items:flex-end;border-bottom:1px solid var(--line);margin:0 -16px;padding:0 16px}
+.vvtabs{display:flex;gap:3px;flex:1;min-width:0;overflow-x:auto}
+.vvt{display:flex;gap:6px;align-items:center;max-width:240px;border:1px solid transparent;border-bottom:0;background:none;border-radius:10px 10px 0 0;padding:8px 10px;font:inherit;font-size:13.5px;color:var(--mut);cursor:pointer}
+.vvt.on{background:#fff;border-color:var(--line);color:var(--ink);font-weight:800;margin-bottom:-1px}.vvt svg{width:15px;height:15px;flex:none}.vvx{color:var(--mut);padding:0 2px}
+.vvmodo{margin-bottom:6px;flex:none}.vvmodo button{padding:6px 10px;font-size:13px;white-space:nowrap}
+.dxr .uso{display:block;width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.vvnav{display:flex;align-items:center;justify-content:space-between;width:100%;padding:6px 0}
+.vvps{flex:1;min-height:0;display:flex;gap:12px;padding-top:12px}
+.vvp{flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.vvh{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.vvc{flex:1;overflow:auto;background:#eef0e8;padding:10px}
+.vva{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line)}
+@media (max-width:699px){.vvbg .modal.vvm{height:100%;max-height:100%;border-radius:0}.vvbg{padding:0}}
+html.big .dxr,html.big .dn{font-size:17px}html.big .uso{font-size:14px}
+
 /* ===== ARRASTRAR Y SOLTAR ===== */
 .sel select.xet{width:auto;max-width:100%;min-height:0;padding:3px 6px;font-size:14px;font-weight:800}
 .dropzone{display:none;margin-top:8px;border:2px dashed var(--line);border-radius:12px;padding:12px;text-align:center;font-size:13px;color:var(--mut)}
@@ -466,7 +517,7 @@ html.big .eqchip,html.big .gf{font-size:16px} html.big .eqqr{width:120px}
 // ============ CONFIGURACIÓN ============
 // La dirección del servidor se configura en config.js (más fácil de editar en GitHub).
 const API_URL = String(window.API_URL || '');
-const VERSION_APP = '3.3.5';
+const VERSION_APP = '3.4.0';
 // Modo de lectura: 'normal' o 'grande'. Lo elige cada persona y queda en el dispositivo.
 function modoLectura() { try { return localStorage.getItem('cumpl_modo') === 'grande' ? 'grande' : 'normal'; } catch (e) { return 'normal'; } }
 function setModoLectura(m) { try { localStorage.setItem('cumpl_modo', m); } catch (e) {} document.documentElement.classList.toggle('big', m === 'grande'); }
@@ -831,7 +882,8 @@ function docPicker(el, st, opciones) {
     }
     q('[data-act=drive]', () => {
       if (!S.online && !navigator.onLine) return toast('Para elegir de Drive hace falta conexión.', true);
-      drivePicker({ carpetaInicial: opciones.carpeta, onFile: f => { st.drive = f; st.fotos = []; st.pdf = null; st.nombre = sinExt(f.nombre); pintar(); if (opciones.onChange) opciones.onChange(); } });
+      drivePicker({ carpetaInicial: opciones.carpeta, onFile: f => { st.drive = f; st.fotos = []; st.pdf = null; st.nombre = sinExt(f.nombre); pintar(); if (opciones.onChange) opciones.onChange(); },
+        onExtra: opciones.onExtras ? f => opciones.onExtras([{ etiqueta: etiquetaDe(f.nombre), st: { fotos: [], drive: f, nombre: sinExt(f.nombre) } }]) : null });
     });
   };
   // Archivos soltados (arrastrar y soltar): fotos se suman; un PDF u otro archivo reemplaza al documento.
@@ -984,7 +1036,213 @@ function usosDeArchivo(id, nombre) {
     .map(r => { const t = tema(r.tema_id); return (t ? t.tema : r.tema_id) + ' · ' + (r.fecha ? fmtD(r.fecha) : r.anio); });
 }
 // ============ NAVEGADOR DE DRIVE ============
-function drivePicker(o) {
+// ============ ARCHIVOS DE DRIVE (3.4): elegir, ver varios, mover, eliminar, subir ============
+function drivePicker(o) { if (o.soloCarpeta) return drivePickerCarpeta(o); return driveExplorer(o); }
+const DRV = { arbol: null };
+const icArch = a => /pdf/.test(a.mime) ? 'doc' : /image/.test(a.mime) ? 'image' : /zip/.test(a.mime) || /\.zip$/i.test(a.nombre) ? 'zip' : 'doc';
+const usoCorto = id => S.data.regs.filter(r => r.link === 'file:' + id || String(r.adjuntos || '').indexOf('file:' + id + '"') >= 0)
+  .map(r => ({ doc: r.link === 'file:' + id, t: (tema(r.tema_id) || { tema: r.tema_id }).tema + ' · ' + (r.fecha ? fmtD(r.fecha) : r.anio) }));
+const chipUso = id => usoCorto(id).slice(0, 2).map(u => `<span class="uso">✓ ${u.doc ? '' : 'adjunto en '}${h(u.t)}</span>`).join(' ');
+const mbTxt = kb => kb >= 1024 ? (Math.round(kb / 102.4) / 10).toString().replace('.', ',') + ' MB' : kb + ' KB';
+async function arbolDrive(fresco) { if (!DRV.arbol || fresco) DRV.arbol = await api('arbol', fresco ? { fresco: 1 } : {}); return DRV.arbol; }
+// Vista previa de un archivo de Drive dentro de un contenedor.
+const PVCACHE = new Map();
+async function previewDrive(cont, a, info) {
+  cont.innerHTML = '<div class="muted small" style="padding:10px">Abriendo…</div>';
+  try {
+    let r = PVCACHE.get(a.id);
+    if (!r) { r = await api('doc', { ref: 'file:' + a.id }); PVCACHE.set(a.id, r); if (PVCACHE.size > 12) PVCACHE.delete(PVCACHE.keys().next().value); }
+    if (!cont.isConnected) return;
+    if (r.zip) { cont.innerHTML = `<div class="small" style="padding:10px"><b>Archivo comprimido</b> con ${r.zip.entradas.length} archivo(s):</div><div class="list">${r.zip.entradas.map(x => `<div class="li" data-zi="${x.i}">${ic(/image/.test(x.mime) ? 'image' : 'doc')}<div class="nm"><b>${h(x.nombre)}</b><span>${x.kb} KB</span></div>›</div>`).join('')}</div>`;
+      cont.querySelectorAll('[data-zi]').forEach(x => x.onclick = () => verZipEntrada(r.zip.id, +x.dataset.zi, x.querySelector('b').textContent)); if (info) info.textContent = 'Archivo .zip'; return; }
+    const blob = b64ToBlob(r.b64, r.mime), u = URL.createObjectURL(blob);
+    cont.innerHTML = ''; cont.dataset.url = u;
+    if (/^image\//.test(r.mime)) { cont.innerHTML = `<img src="${u}" alt="" style="max-width:100%;display:block;margin:auto">`; if (info) info.textContent = 'Imagen · ' + mbTxt(Math.round(blob.size / 1024)); return; }
+    if (!/pdf/.test(r.mime)) { cont.innerHTML = '<div class="muted small" style="padding:10px">No hay vista previa para este tipo de archivo. Usá ↗ para abrirlo.</div>'; return; }
+    await dibujarPdf(cont, blob, info || document.createElement('span')).catch(() => { cont.innerHTML = '<div class="muted small" style="padding:10px">No se pudo mostrar la vista previa. Usá ↗ para abrirlo.</div>'; });
+  } catch (e) { cont.innerHTML = `<div class="err small" style="padding:10px">${h(e.red ? 'Hace falta conexión.' : e.message)}</div>${/pesa más/.test(e.message) ? '<div style="padding:0 10px">' + linkAbrirDrive(a.id) + '</div>' : ''}`; }
+}
+// Elegir carpeta destino (para mover)
+function elegirDestino(titulo, actual, alElegir) {
+  modal(titulo, `<div class="small muted">Elegí la carpeta. Los registros que usan estos archivos siguen funcionando.</div><div class="dtree" data-t style="margin-top:8px"><div class="muted">Cargando carpetas…</div></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm ghost" data-nc>+ Nueva carpeta acá</button><span class="grow"></span><button class="btn acc" data-ok disabled>Mover</button></div>`, async (mb, cerrar) => {
+    let sel = null; const t = mb.querySelector('[data-t]'), ok = mb.querySelector('[data-ok]');
+    const pintar = async fresco => { try { const A = await arbolDrive(fresco);
+      t.innerHTML = `<div class="dn ${sel === A.raiz ? 'on' : ''}" data-id="${A.raiz}" style="padding-left:6px">${ic('folder')} Cumplimiento tecnico</div>` + A.carpetas.map(c => `<div class="dn ${sel === c.id ? 'on' : ''} ${c.id === actual ? 'act' : ''}" data-id="${c.id}" style="padding-left:${22 + c.nivel * 16}px">${ic('folder')} ${h(c.nombre)}${c.id === actual ? ' <span class="small muted">(está acá)</span>' : ''}</div>`).join('');
+      t.querySelectorAll('[data-id]').forEach(x => x.onclick = () => { sel = x.dataset.id; const c = A.carpetas.find(y => y.id === sel); ok.disabled = sel === actual; ok.textContent = 'Mover a ' + (c ? c.nombre : 'Cumplimiento tecnico'); pintar(); });
+      const on = t.querySelector('.on'); if (on && !t._scr) { on.scrollIntoView({ block: 'center' }); t._scr = 1; }
+    } catch (e) { t.innerHTML = `<div class="err">${h(e.message)}</div>`; } };
+    pintar();
+    mb.querySelector('[data-nc]').onclick = () => nuevaCarpetaEn(sel || (DRV.arbol && DRV.arbol.raiz), async c => { sel = c.id; await pintar(true); ok.disabled = false; ok.textContent = 'Mover a ' + c.nombre; });
+    ok.onclick = () => { cerrar(); alElegir(sel); };
+  });
+}
+function nuevaCarpetaEn(padre, alCrear) {
+  if (!padre) return toast('Elegí primero dónde crearla.', true);
+  modal('Nueva carpeta', `<label class="f">Nombre</label><input class="i" data-n placeholder="Ej.: PAT 2026"><button class="btn acc block" style="margin-top:12px" data-ok>Crear</button>`, (mb, cerrar) => {
+    const i = mb.querySelector('[data-n]'); i.focus();
+    mb.querySelector('[data-ok]').onclick = async () => { const n = i.value.trim(); if (!n) return;
+      try { const c = await api('nueva_carpeta', { padre: padre, nombre: n }); cerrar(); toast('Carpeta "' + c.nombre + '" creada.'); DRV.arbol = null; alCrear(c); } catch (e) { toast(e.red ? 'Hace falta conexión.' : e.message, true); } };
+  });
+}
+async function moverDrive(arch, actual, listo) {
+  elegirDestino('Mover ' + (arch.length === 1 ? arch[0].nombre : arch.length + ' archivos'), actual, async dest => {
+    try { const r = await api('mover_archivos', { ids: arch.map(a => a.id), destino: dest }); toast(r.n ? (r.n === 1 ? 'Archivo movido.' : r.n + ' archivos movidos.') : 'Ya estaban en esa carpeta.'); sincronizar(true); listo && listo(); }
+    catch (e) { toast(e.red ? 'Para mover hace falta conexión.' : e.message, true); }
+  });
+}
+function eliminarDrive(arch, listo) {
+  if (!esAdmin()) return toast('Solo el administrador puede eliminar archivos.', true);
+  const usos = [].concat(...arch.map(a => usoCorto(a.id).map(u => ({ a: a, u: u }))));
+  modal(arch.length === 1 ? '¿Eliminar ' + arch[0].nombre + '?' : '¿Eliminar ' + arch.length + ' archivos?', `<div class="small">Van a la papelera de Drive. Se pueden recuperar durante 30 días desde Drive.</div>
+    ${arch.length > 1 ? `<ul class="small" style="margin:8px 0;padding-left:18px">${arch.map(a => `<li>${h(a.nombre)}</li>`).join('')}</ul>` : ''}
+    ${usos.length ? `<div class="sel delwarn"><div><b>${usos.length === 1 ? 'Este archivo está en uso' : 'Hay archivos en uso'}</b>${usos.map(x => `<div class="small">${h(x.a.nombre)}: ${x.u.doc ? 'es el documento de <b>' + h(x.u.t) + '</b>, que queda sin documento' : 'es adjunto en ' + h(x.u.t)}</div>`).join('')}</div></div>
+      <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-ent> Entiendo que ${usos.some(x => x.u.doc) ? 'esos registros quedan sin documento' : 'se quitan de esos registros'}</label>` : ''}
+    <div class="row" style="margin-top:14px"><span class="grow"></span><button class="btn ghost" data-no>Cancelar</button><button class="btn danger" data-ok ${usos.length ? 'disabled' : ''}>Eliminar</button></div>`, (mb, cerrar) => {
+    const ok = mb.querySelector('[data-ok]'), en = mb.querySelector('[data-ent]'); if (en) en.onchange = () => ok.disabled = !en.checked;
+    mb.querySelector('[data-no]').onclick = cerrar;
+    ok.onclick = async () => { ok.disabled = true; ok.textContent = 'Eliminando…';
+      try { const r = await api('eliminar_archivos', { ids: arch.map(a => a.id), confirmar: !!usos.length }); cerrar(); arch.forEach(a => PVCACHE.delete(a.id)); toast(r.n === 1 ? 'Archivo enviado a la papelera de Drive.' : r.n + ' archivos enviados a la papelera de Drive.'); sincronizar(true); listo && listo(); }
+      catch (e) { ok.disabled = false; ok.textContent = 'Eliminar'; toast(e.red ? 'Hace falta conexión.' : e.message, true); } };
+  });
+}
+// Ver varios archivos: pestañas (y dos lado a lado en la PC); en el celular, de a uno deslizando.
+function visorVarios(arch, o, alCambiar) {
+  let L = arch.slice(), act = 0, dos = false, der = Math.min(1, L.length - 1);
+  const ancho = () => innerWidth >= 1000;
+  modal(L.length + ' archivo(s)', '<div class="vv" data-vv></div>', (mb, cerrar, bg) => {
+    bg.classList.add('vvbg'); bg.querySelector('.modal').classList.add('vvm');
+    const ttl = bg.querySelector('.mh b');
+    const acciones = a => { const usado = o.onFile && usoCorto(a.id).length && o._actual === a.id;
+      return `${o.onFile ? `<button class="btn sm acc" data-x="usar">✓ Usar como documento</button>` : ''}${o.onExtra ? `<button class="btn sm sec" data-x="extra">${ic('clip')} Otro archivo</button>` : ''}
+        ${puedeCargar() ? `<button class="btn sm sec" data-x="mover">Mover a…</button>` : ''}${esAdmin() ? `<button class="btn sm danger-o" data-x="eliminar">Eliminar</button>` : ''}`; };
+    const panel = (a, i) => `<div class="vvp" data-i="${i}"><div class="vvh"><div class="grow" style="min-width:0"><b class="ell">${h(a.nombre)}</b><div class="small muted"><span data-inf>${mbTxt(a.kb || 0)}</span> ${chipUso(a.id)}</div></div><a class="btn sm ghost" data-tab title="Abrir en pestaña" aria-label="Abrir en pestaña">↗</a></div>
+      <div class="vvc" data-c></div><div class="vva">${acciones(a)}</div></div>`;
+    const pintar = () => {
+      if (!L.length) return cerrar();
+      act = Math.min(act, L.length - 1); der = Math.min(der, L.length - 1);
+      ttl.textContent = L.length === 1 ? L[0].nombre : L.length + ' archivos abiertos';
+      const w = ancho(), mostrar = w && dos && L.length > 1 ? [act, der === act ? (act + 1) % L.length : der] : [act];
+      mb.querySelector('[data-vv]').innerHTML = `<div class="vvtop">${w ? `<div class="vvtabs">${L.map((a, i) => `<button class="vvt ${mostrar.indexOf(i) >= 0 ? 'on' : ''}" data-t="${i}">${ic(icArch(a))}<span class="ell">${h(a.nombre)}</span><span class="vvx" data-q="${i}" aria-label="Cerrar">✕</span></button>`).join('')}</div>
+          ${L.length > 1 ? `<div class="seg vvmodo"><button data-m="1" class="${!dos ? 'on' : ''}">Uno</button><button data-m="2" class="${dos ? 'on' : ''}">Dos lado a lado</button></div>` : ''}`
+        : `<div class="vvnav"><button class="btn sm ghost" data-p ${act ? '' : 'disabled'}>‹</button><span class="small"><b>${act + 1} de ${L.length}</b> · deslizá para pasar</span><button class="btn sm ghost" data-n ${act < L.length - 1 ? '' : 'disabled'}>›</button></div>`}</div>
+        <div class="vvps ${mostrar.length > 1 ? 'dos' : ''}">${mostrar.map(i => panel(L[i], i)).join('')}</div>`;
+      mb.querySelectorAll('.vvp').forEach(pn => { const i = +pn.dataset.i, a = L[i], c = pn.querySelector('[data-c]');
+        previewDrive(c, a, pn.querySelector('[data-inf]')).then(() => { const t = pn.querySelector('[data-tab]'); if (c.dataset.url) { t.href = c.dataset.url; t.target = '_blank'; } else t.style.display = 'none'; });
+        pn.querySelectorAll('[data-x]').forEach(b => b.onclick = () => {
+          const x = b.dataset.x;
+          if (x === 'usar') { if (usoCorto(a.id).length && !confirm('Este archivo ya está cargado en:\n' + usoCorto(a.id).map(u => u.t).join('\n') + '\n\n¿Usarlo igual?')) return; cerrar(); o.cerrarTodo && o.cerrarTodo(); o.onFile({ id: a.id, nombre: a.nombre, ruta: a.ruta }); }
+          if (x === 'extra') { o.onExtra({ id: a.id, nombre: a.nombre, ruta: a.ruta }); toast(a.nombre + ' agregado como otro archivo del mismo trabajo.'); b.disabled = true; b.textContent = '✓ Agregado'; }
+          if (x === 'mover') moverDrive([a], a.carpeta, () => { alCambiar && alCambiar(); });
+          if (x === 'eliminar') eliminarDrive([a], () => { L.splice(i, 1); alCambiar && alCambiar(); pintar(); });
+        }); });
+      mb.querySelectorAll('[data-t]').forEach(b => b.onclick = ev => { if (ev.target.closest('[data-q]')) return; const i = +b.dataset.t; if (dos && i !== act) der = i; else act = i; pintar(); });
+      mb.querySelectorAll('[data-q]').forEach(b => b.onclick = ev => { ev.stopPropagation(); L.splice(+b.dataset.q, 1); if (act >= L.length) act = 0; pintar(); });
+      mb.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { dos = b.dataset.m === '2'; if (dos && der === act) der = (act + 1) % L.length; pintar(); });
+      const pv = mb.querySelector('[data-p]'), nx = mb.querySelector('[data-n]');
+      if (pv) pv.onclick = () => { act--; pintar(); }; if (nx) nx.onclick = () => { act++; pintar(); };
+    };
+    let x0 = null; mb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    mb.addEventListener('touchend', e => { if (x0 == null || ancho()) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 70) { if (dx < 0 && act < L.length - 1) act++; else if (dx > 0 && act > 0) act--; else return; pintar(); } }, { passive: true });
+    pintar();
+  });
+}
+function driveExplorer(o) {
+  const st = { cur: null, ruta: [], carpetas: [], archivos: [], sel: new Set(), pv: null, q: '', primera: true };
+  modal(o.onFile ? 'Elegir de Drive' : 'Archivos de Drive', `<div class="dx">
+      <div class="dxtop"><input class="i" placeholder="🔍 Buscar en todas las carpetas…" data-q></div>
+      <div class="dxbody"><aside class="dxtree" data-tree><div class="muted small">Cargando…</div></aside>
+        <section class="dxmain"><div class="dxcr" data-cr></div><div class="dxlist" data-l><div class="muted">Cargando…</div></div><div class="dxbar hidden" data-bar></div></section>
+        <aside class="dxpv" data-pv><div class="muted small" style="padding:14px">Tocá un archivo para verlo acá.</div></aside></div></div>
+      <input type="file" multiple class="hidden" data-up>`, (mb, cerrar, bg) => {
+    bg.classList.add('dxbg'); bg.querySelector('.modal').classList.add('dxm');
+    const $$ = s2 => mb.querySelector(s2);
+    o.cerrarTodo = cerrar;
+    const sel = () => st.archivos.filter(a => st.sel.has(a.id));
+    const recargar = () => abrir(st.cur, st.q);
+    const pintarArbol = async () => { const T = $$('[data-tree]');
+      try { const A = await arbolDrive(); const abiertos = new Set(st.ruta.map(c => c.id));
+        const vis = A.carpetas.filter(c => c.nivel === 0 || abiertos.has(c.padre));
+        T.innerHTML = `<div class="dn ${st.cur === A.raiz || (!st.cur && !st.q) ? 'on' : ''}" data-f="${A.raiz}">${ic('folder')} Cumplimiento tecnico</div>` + vis.map(c => `<div class="dn ${st.ruta.length && st.ruta[st.ruta.length - 1].id === c.id ? 'on' : ''}" data-f="${c.id}" style="padding-left:${20 + c.nivel * 14}px"><span class="tw">${A.carpetas.some(y => y.padre === c.id) ? (abiertos.has(c.id) ? '▾' : '▸') : ''}</span>${ic('folder')} <span class="ell">${h(c.nombre)}</span></div>`).join('') +
+          (puedeCargar() ? '<div class="dn dnc" data-nc>+ Nueva carpeta</div>' : '');
+        T.querySelectorAll('[data-f]').forEach(x => x.onclick = () => abrir(x.dataset.f));
+        const nc = T.querySelector('[data-nc]'); if (nc) nc.onclick = () => nuevaCarpetaEn(st.cur || A.raiz, async () => { await arbolDrive(true); recargar(); });
+      } catch (e) { T.innerHTML = ''; } };
+    const verPv = a => { st.pv = a ? a.id : null; const P = $$('[data-pv]'); if (getComputedStyle(P).display === 'none') return a && visorVarios([a], o, recargar);
+      if (!a) { P.innerHTML = '<div class="muted small" style="padding:14px">Tocá un archivo para verlo acá.</div>'; return; }
+      P.innerHTML = `<div class="dxpvh"><b class="ell">${h(a.nombre)}</b><div class="small muted"><span data-inf>${mbTxt(a.kb)}</span> · ${fmtD(a.fecha)}</div>${usoCorto(a.id).length ? '<div style="margin-top:4px">' + chipUso(a.id) + '</div>' : ''}</div><div class="dxpvc" data-c></div>`;
+      previewDrive(P.querySelector('[data-c]'), a, P.querySelector('[data-inf]'));
+      pintarLista(); };
+    const barra = () => { const B = $$('[data-bar]'), L = sel();
+      if (!L.length) { B.classList.add('hidden'); return; }
+      B.classList.remove('hidden');
+      B.innerHTML = `<b>${L.length === 1 ? '1 seleccionado' : L.length + ' seleccionados'}</b><button class="btn sm ghost" data-b="limpiar">Quitar selección</button><span class="grow"></span>
+        <button class="btn sm sec" data-b="ver">Ver ${L.length > 1 ? 'los ' + L.length : 'en grande'}</button>
+        ${puedeCargar() ? '<button class="btn sm sec" data-b="mover">Mover a…</button>' : ''}${esAdmin() ? '<button class="btn sm danger-o" data-b="eliminar">Eliminar</button>' : ''}
+        ${o.onFile && L.length === 1 ? '<button class="btn acc" data-b="usar">✓ Usar este documento</button>' : ''}
+        ${o.onExtra && L.length > 1 ? `<button class="btn acc" data-b="usarvarios">Usar: el 1° como documento y el resto como otros archivos</button>` : ''}`;
+      B.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const x = b.dataset.b;
+        if (x === 'limpiar') { st.sel.clear(); pintarLista(); }
+        if (x === 'ver') visorVarios(L, o, recargar);
+        if (x === 'mover') moverDrive(L, st.cur, () => { st.sel.clear(); DRV.arbol = null; recargar(); });
+        if (x === 'eliminar') eliminarDrive(L, () => { st.sel.clear(); recargar(); });
+        if (x === 'usar') usar(L[0]);
+        if (x === 'usarvarios') { const pri = L.find(a => /pdf/.test(a.mime)) || L[0]; cerrar(); o.onFile({ id: pri.id, nombre: pri.nombre, ruta: pri.ruta }); L.filter(a => a !== pri).forEach(a => o.onExtra({ id: a.id, nombre: a.nombre, ruta: a.ruta })); toast(pri.nombre + ' como documento y ' + (L.length - 1) + ' como otros archivos.'); }
+      }); };
+    const usar = a => { const u = usoCorto(a.id); if (u.length && !confirm('Este archivo ya está cargado en:\n' + u.map(x => x.t).join('\n') + '\n\n¿Usarlo igual?')) return; cerrar(); o.onFile({ id: a.id, nombre: a.nombre, ruta: a.ruta }); };
+    const menu = a => modal(a.nombre, `<div class="small muted" style="margin-bottom:8px">${mbTxt(a.kb)} · ${fmtD(a.fecha)} ${chipUso(a.id)}</div><div class="list">
+        ${o.onFile ? '<div class="li" data-m="usar">✓<div class="nm"><b>Usar este documento</b></div></div>' : ''}
+        ${o.onExtra ? '<div class="li" data-m="extra">' + ic('clip') + '<div class="nm"><b>Agregar como otro archivo</b></div></div>' : ''}
+        <div class="li" data-m="ver">👁<div class="nm"><b>Ver</b></div></div>
+        ${puedeCargar() ? '<div class="li" data-m="mover">' + ic('folder') + '<div class="nm"><b>Mover a otra carpeta</b></div></div>' : ''}
+        ${esAdmin() ? '<div class="li" data-m="eliminar" style="color:var(--bad)">🗑<div class="nm"><b>Eliminar</b></div></div>' : ''}</div>`, (m2, c2) => {
+      m2.querySelectorAll('[data-m]').forEach(x => x.onclick = () => { c2(); const k = x.dataset.m;
+        if (k === 'usar') usar(a); if (k === 'ver') visorVarios([a], o, recargar);
+        if (k === 'extra') { o.onExtra({ id: a.id, nombre: a.nombre, ruta: a.ruta }); toast(a.nombre + ' agregado como otro archivo.'); }
+        if (k === 'mover') moverDrive([a], st.cur, () => { DRV.arbol = null; recargar(); });
+        if (k === 'eliminar') eliminarDrive([a], recargar); }); });
+    const pintarLista = () => {
+      const Lc = $$('[data-l]');
+      Lc.innerHTML = (st.q ? '' : `<div class="dxh"><label class="ck"><input type="checkbox" data-all ${st.archivos.length && st.sel.size === st.archivos.length ? 'checked' : ''} aria-label="Seleccionar todos"></label><span></span><span>Nombre</span><span class="dxf">Fecha</span><span class="dxs">Tamaño</span><span></span></div>`) +
+        st.carpetas.map(c => `<div class="dxr dxc" data-f="${c.id}"><span></span>${ic('folder')}<span class="ell"><b>${h(c.nombre)}</b>${c.ruta ? `<span class="small muted"> · ${h(c.ruta)}</span>` : ''}</span><span class="dxf"></span><span class="dxs"></span><span class="muted">›</span></div>`).join('') +
+        st.archivos.map(a => `<div class="dxr ${st.sel.has(a.id) ? 'sel' : ''} ${st.pv === a.id ? 'pv' : ''}" data-a="${a.id}"><label class="ck"><input type="checkbox" data-ck="${a.id}" ${st.sel.has(a.id) ? 'checked' : ''} aria-label="Seleccionar ${h(a.nombre)}"></label>${ic(icArch(a))}
+          <span style="min-width:0"><b class="ell" style="display:block">${h(a.nombre)}</b>${st.q && a.ruta ? `<span class="small muted">${h(a.ruta)}</span> ` : ''}${chipUso(a.id)}</span><span class="dxf small muted">${fmtD(a.fecha)}</span><span class="dxs small muted">${mbTxt(a.kb)}</span><button class="btn sm ghost" data-dots="${a.id}" aria-label="Más acciones">⋯</button></div>`).join('') +
+        (!st.carpetas.length && !st.archivos.length ? '<div class="muted" style="padding:14px">Vacío.</div>' : '');
+      Lc.querySelectorAll('[data-f]').forEach(x => x.onclick = () => abrir(x.dataset.f));
+      Lc.querySelectorAll('[data-ck]').forEach(c => { c.onclick = ev => ev.stopPropagation(); c.onchange = () => { c.checked ? st.sel.add(c.dataset.ck) : st.sel.delete(c.dataset.ck); pintarLista(); }; });
+      const all = Lc.querySelector('[data-all]'); if (all) all.onchange = () => { if (all.checked) st.archivos.forEach(a => st.sel.add(a.id)); else st.sel.clear(); pintarLista(); };
+      Lc.querySelectorAll('[data-a]').forEach(x => x.onclick = ev => { if (ev.target.closest('label,button')) return; if (!(ev.ctrlKey || ev.metaKey)) st.sel = new Set([x.dataset.a]); else st.sel.add(x.dataset.a); verPv(st.archivos.find(a => a.id === x.dataset.a)); if (getComputedStyle($$('[data-pv]')).display === 'none') pintarLista(); });
+      Lc.querySelectorAll('[data-a]').forEach(x => x.ondblclick = ev => { if (ev.target.closest('label,button') || !o.onFile) return; usar(st.archivos.find(a => a.id === x.dataset.a)); });
+      Lc.querySelectorAll('[data-dots]').forEach(b => b.onclick = ev => { ev.stopPropagation(); menu(st.archivos.find(a => a.id === b.dataset.dots)); });
+      barra();
+    };
+    const abrir = async (folderId, q) => {
+      st.q = q || ''; $$('[data-l]').innerHTML = '<div class="muted" style="padding:14px">Cargando…</div>';
+      try {
+        const r = await api('listar', q ? { q: q } : folderId ? { folder_id: folderId } : st.primera && o.carpetaInicial ? { ruta: o.carpetaInicial } : {});
+        st.primera = false;
+        if (!q) { st.cur = r.id || (r.ruta.length ? r.ruta[r.ruta.length - 1].id : null); st.ruta = r.ruta; }
+        st.carpetas = r.carpetas; st.archivos = r.archivos.map(a => Object.assign(a, { carpeta: a.carpeta || st.cur })); st.sel = new Set([...st.sel].filter(id => st.archivos.some(a => a.id === id)));
+        $$('[data-cr]').innerHTML = q ? `<span>Resultados para "<b>${h(q)}</b>"</span><span class="grow"></span><button class="btn sm ghost" data-vol>Volver a la carpeta</button>`
+          : `<span class="crumbs">${r.ruta.map((c, i) => `${i ? ' › ' : ''}<a data-cf="${c.id}">${i === r.ruta.length - 1 ? '<b>' + h(c.nombre) + '</b>' : h(c.nombre)}</a>`).join('')}</span><span class="grow"></span>${puedeCargar() ? `<button class="btn sm ghost dxnc" data-nc2>+ Carpeta</button><button class="btn sm sec" data-sub>⇡ Subir aquí</button>` : ''}`;
+        mb.querySelectorAll('[data-cf]').forEach(x => x.onclick = () => abrir(x.dataset.cf));
+        const vol = $$('[data-vol]'); if (vol) vol.onclick = () => { $$('[data-q]').value = ''; abrir(st.cur); };
+        const sb = $$('[data-sub]'); if (sb) sb.onclick = () => $$('[data-up]').click();
+        const n2 = $$('[data-nc2]'); if (n2) n2.onclick = () => nuevaCarpetaEn(st.cur, async () => { await arbolDrive(true); recargar(); });
+        pintarLista(); pintarArbol();
+      } catch (e) { $$('[data-l]').innerHTML = `<div class="err" style="padding:14px">${h(e.red ? 'Para ver Drive hace falta conexión.' : e.message)}</div>`; }
+    };
+    $$('[data-up]').onchange = async ev => { const F = [...ev.target.files]; ev.target.value = ''; if (!F.length) return;
+      const g = F.find(f => f.size > MAX_SUBIR_MB * 1048576); if (g) return toast(g.name + ' pesa más de ' + MAX_SUBIR_MB + ' MB. Subilo desde Drive.', true);
+      let ok = 0; for (const f of F) { toast('Subiendo ' + f.name + '…');
+        try { await api('subir_aqui', { folder_id: st.cur, archivo: { b64: await blobToB64(f), mime: f.type || 'application/octet-stream', nombre: f.name } }); ok++; } catch (e) { toast(f.name + ': ' + (e.red ? 'sin conexión' : e.message), true); } }
+      if (ok) { toast(ok === 1 ? 'Archivo subido.' : ok + ' archivos subidos.'); recargar(); } };
+    let qt; $$('[data-q]').oninput = e => { clearTimeout(qt); const v = e.target.value.trim(); qt = setTimeout(() => v.length >= 2 ? abrir(null, v) : abrir(st.cur), 450); };
+    abrir(null);
+  });
+}
+function drivePickerCarpeta(o) {
   let cerrar;
   cerrar = modal(o.soloCarpeta ? 'Elegir carpeta' : 'Elegir documento de Drive', `<input class="i" placeholder="Buscar por nombre en toda la carpeta…" data-q>
     <div data-body style="margin-top:10px"><div class="muted">Cargando…</div></div>`, (mb) => {
@@ -1106,6 +1364,7 @@ async function verDoc(ref, titulo) {
 
 // ============ ÍCONOS (línea, se ven igual en todos los teléfonos) ============
 const ICO = {
+  zip: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 3v2h2v2h-2v2h2v2h-2"/>',
   home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
   list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -1177,7 +1436,7 @@ function shell(vista) {
     <a href="#temas" class="${on('temas') || on('tema')}"><b>📋</b>Temas${nvenc ? `<span class="badge">${nvenc}</span>` : ''}</a>
     ${puedeCargar() ? `<a href="#cargar" class="plus ${on('cargar')}"><b>+</b>Cargar</a>` : `<a href="#plan" class="${on('plan')}"><b>📅</b>Plan</a>`}
     <a href="#nc" class="${on('nc')}"><b>⚠️</b>NC${ncv ? `<span class="badge">${ncv}</span>` : ''}</a>
-    <a href="#mas" class="${['mas', 'matriz', 'plan', 'informe', 'inspeccion', 'admin', 'qr', 'etiquetas', 'ayuda', 'equipos', 'equipo'].indexOf(vista) >= 0 ? 'on' : ''}"><b>☰</b>Más</a>
+    <a href="#mas" class="${['mas', 'matriz', 'plan', 'informe', 'inspeccion', 'admin', 'qr', 'etiquetas', 'ayuda', 'equipos', 'equipo', 'drive'].indexOf(vista) >= 0 ? 'on' : ''}"><b>☰</b>Más</a>
   </nav>`;
 }
 function render() {
@@ -1570,6 +1829,7 @@ function bindNotas(cont, id, nombre, repintar) {
 
 // ============ EQUIPOS ============
 let FEQ = '';
+RUTAS.drive = main => { main.innerHTML = '<h1>Archivos de Drive</h1><div class="card">Elegí, mirá, mové o eliminá los archivos de la carpeta Cumplimiento tecnico.<button class="btn acc block" style="margin-top:12px" id="abr">Abrir Archivos de Drive</button></div>'; $('#abr').onclick = () => driveExplorer({}); driveExplorer({}); };
 RUTAS.equipos = (main, a) => {
   if (a[0]) return RUTAS.equipo(main, a);
   const pintar = () => {
@@ -1943,6 +2203,7 @@ RUTAS.mas = async main => {
       <a class="li" href="#qr">📷<div class="nm"><b>Escanear QR de un equipo</b></div>›</a>
       <a class="li" href="#matriz">🗓️<div class="nm"><b>Matriz de cumplimiento por año</b></div>›</a>
       <a class="li" href="#plan">📅<div class="nm"><b>Plan de vencimientos 12 meses</b></div>›</a>
+      <a class="li" href="#drive">☁️<div class="nm"><b>Archivos de Drive</b><span>Ver varios, mover, eliminar, subir</span></div>›</a>
       <a class="li" href="#equipos">🏭<div class="nm"><b>Equipos</b><span>Calderas, grupos electrógenos, tableros…</span></div>›</a>
       <a class="li" href="#ayuda">📋<div class="nm"><b>Guía de uso</b><span>Cómo usar la app, según tu rol</span></div>›</a>
       <a class="li" href="#inspeccion">🗂️<div class="nm"><b>Carpeta para inspección</b><span>PDF con el estado y los documentos de cada tema</span></div>›</a>
@@ -2145,6 +2406,7 @@ RUTAS.ayuda = main => {
       ${paso(5, 'Completá y guardá', 'La fecha que figura en el papel (no la de hoy), el resultado, el proveedor y el N° de certificado u OT.')}
       <div class="gbox"><b>¿No sabés la fecha exacta?</b> Tildá "No sé la fecha exacta, solo el año". Para un documento de otro año, entrá desde la ficha tocando ese año.</div>
       <div class="gbox"><b>Más de un archivo</b>: + Agregar otro archivo (informe técnico, mediciones, factura…). En un registro que ya existe: + Archivo.</div>
+      <div class="gbox"><b>Archivos de Drive</b>: en "Elegir de Drive" (o Más → Archivos de Drive) tildá varios y tocá <b>Ver</b> para abrirlos en pestañas, o dos lado a lado en la PC. Desde ahí, o con ⋯ en cada archivo: usarlo como documento, agregarlo como otro archivo, moverlo a otra carpeta o subir archivos a la carpeta. Eliminar lo hace solo el administrador (va a la papelera de Drive).</div>
       <div class="gbox"><b>Se hizo tarde</b>: si un documento de enero cumple con el año anterior, tocá "Este documento corresponde a otro año" debajo de la fecha. Cuenta para ese año como "fuera de término" y el vencimiento se calcula desde la fecha real.</div>
       <div class="gbox"><b>Arrastrar desde la PC</b>: en la computadora podés arrastrar el archivo (PDF, fotos, Excel, Word) y soltarlo en el recuadro del documento, o en el de "+ Agregar otro archivo".</div>
       <div class="gbox"><b>Un .zip con varios archivos</b>: si elegís un .zip de Drive, la app muestra lo que tiene adentro. Marcá el <b>Principal</b> (el protocolo o certificado) y tildá los que quieras agregar. Se copian sueltos en la misma carpeta y el .zip queda como otro archivo.</div>
